@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konark Sun Temple - Heritage Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .heritage-article {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .heritage-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .heritage-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .heritage-meta {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .heritage-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .main-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .main-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+        }
+        .main-content p {
+            margin-bottom: 1.5rem;
+        }
+        .sidebar {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .sidebar li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #e67e22;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #e67e22;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .heritage-content {
+                grid-template-columns: 1fr;
+            }
+            .heritage-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="heritage-article">
+        <header class="heritage-header">
+            <h1 class="heritage-title">Konark Sun Temple</h1>
+            <div class="heritage-meta">
+                <p>Location: Odisha | UNESCO World Heritage Site | Built in 13th century</p>
+            </div>
+            <img src="../../images/heritage/konark.jpg" alt="Konark Sun Temple" class="heritage-image">
+        </header>
+
+        <div class="heritage-content">
+            <div class="main-content">
+                <h2>Architectural Marvel of the Sun God</h2>
+                <p>The Konark Sun Temple, also known as the Black Pagoda, is a 13th-century temple dedicated to the Sun God. This architectural masterpiece represents the pinnacle of Kalinga architecture and stands as a testament to the artistic and engineering brilliance of ancient India.</p>
+
+                <h2>Architectural Brilliance</h2>
+                <p>The temple is designed as a colossal chariot of the Sun God, with 12 pairs of elaborately carved stone wheels and seven horses. The entire structure is oriented towards the east, allowing the first rays of the sun to fall on the main entrance. The temple's architecture follows the Kalinga style, characterized by its intricate carvings and precise geometric patterns.</p>
+
+                <h2>Artistic Significance</h2>
+                <p>The temple's walls are adorned with exquisite sculptures depicting various aspects of life, mythology, and celestial bodies. The carvings include scenes from daily life, celestial bodies, animals, and various deities. The temple's design incorporates advanced architectural principles, including the use of iron beams and a sophisticated drainage system.</p>
+
+                <h2>Cultural Heritage</h2>
+                <p>The Konark Sun Temple is not just an architectural wonder but also a significant cultural landmark. It represents the deep connection between art, science, and spirituality in ancient India. The temple's design incorporates astronomical principles, with the wheels serving as sundials and the entire structure aligned with the movement of the sun.</p>
+
+                <h2>Conservation Efforts</h2>
+                <p>Recognized as a UNESCO World Heritage Site, the temple has undergone extensive conservation work to preserve its architectural integrity and artistic heritage. The Archaeological Survey of India continues to work on preserving the temple's delicate stone carvings and structural elements.</p>
+            </div>
+
+            <aside class="sidebar">
+                <h3>Quick Facts</h3>
+                <ul>
+                    <li>Built by King Narasimhadeva I of the Eastern Ganga Dynasty</li>
+                    <li>Height: 229 feet (70 meters)</li>
+                    <li>UNESCO World Heritage Site since 1984</li>
+                    <li>Known as the Black Pagoda by European sailors</li>
+                </ul>
+
+                <h3>Architectural Features</h3>
+                <ul>
+                    <li>12 pairs of stone wheels</li>
+                    <li>Seven horses pulling the chariot</li>
+                    <li>Intricate stone carvings</li>
+                    <li>Advanced drainage system</li>
+                </ul>
+
+                <h3>Best Time to Visit</h3>
+                <ul>
+                    <li>October to March</li>
+                    <li>Early morning for sunrise views</li>
+                    <li>Avoid monsoon season</li>
+                </ul>
+            </aside>
+        </div>
+
+        <a href="../index.html#heritage" class="back-link">← Back to Heritage Sites</a>
+    </article>
+</body>
+</html>

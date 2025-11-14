@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nirmal Paintings | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>...</header>
+    <section class="product-detail">
+        <div class="product-container">
+            <div class="product-grid">
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg" alt="Nirmal Paintings - Front view" class="main-image" id="mainImage">
+                        <div class="image-navigation">
+                            <button class="nav-btn prev-btn" onclick="navigateImage(-1)"><i class="fas fa-chevron-left"></i></button>
+                            <button class="nav-btn next-btn" onclick="navigateImage(1)"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-grid">
+                        <img src="https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg" alt="Front view" class="thumbnail active" onclick="changeImage(0)">
+                        <img src="https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg" alt="Detail view" class="thumbnail" onclick="changeImage(1)">
+                        <img src="https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg" alt="Side view" class="thumbnail" onclick="changeImage(2)">
+                        <img src="https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg" alt="Border view" class="thumbnail" onclick="changeImage(3)">
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h1 class="product-title">Nirmal Paintings</h1>
+                    <div class="product-price">₹4,200</div>
+                    <p class="product-description">Intricate paintings on wooden artifacts with natural colors.</p>
+                    <div class="artisan-info">
+                        <h3>Artisan Information</h3>
+                        <p>Artisan: Lakshmi</p>
+                        <p>Experience: 15 years</p>
+                        <p>Location: Nirmal</p>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1" id="quantity">
+                        <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('nirmal-paintings')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <div class="historical-significance">
+                <h2>Historical Significance</h2>
+                <div class="historical-content">
+                    <div class="historical-text" id="historicalText">
+                        Nirmal paintings originated in the town of Nirmal in Telangana during the 14th century. The art form combines Persian and Indian styles, creating unique wooden artifacts decorated with intricate paintings. The process involves treating the wood with a special paste made from tamarind seeds and sawdust, followed by multiple layers of painting using natural colors. The art form gained royal patronage during the Nizam's rule and continues to be a symbol of the region's rich artistic heritage.
+                    </div>
+                    <img src="https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg" alt="Nirmal Paintings - History" class="historical-image" id="historicalImage">
+                </div>
+            </div>
+            <div class="reviews-section">
+                <div class="reviews-header">
+                    <h2>Customer Reviews</h2>
+                    <div class="rating-summary">
+                        <div class="average-rating" id="averageRating">4.5</div>
+                        <div class="total-reviews" id="totalReviews">(120 reviews)</div>
+                    </div>
+                </div>
+                <div class="review-form">
+                    <h3>Write a Review</h3>
+                    <div class="rating-input" id="ratingInput">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <textarea class="review-textarea" placeholder="Share your experience with this product..."></textarea>
+                    <div class="review-images-section">
+                        <div class="image-upload-container">
+                            <label for="reviewImages" class="image-upload-label">
+                                <i class="fas fa-camera"></i>
+                                <span>Add Photos</span>
+                                <small>Upload up to 4 images</small>
+                            </label>
+                            <input type="file" id="reviewImages" multiple accept="image/*" class="image-upload-input" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="uploaded-images" id="uploadedImages"></div>
+                    </div>
+                    <button class="submit-review" onclick="submitReview()">Submit Review</button>
+                </div>
+                <div class="reviews-list" id="reviewsList"></div>
+            </div>
+        </div>
+    </section>
+    <footer>...</footer>
+    <script src="../js/products.js"></script>
+</body>
+</html> 

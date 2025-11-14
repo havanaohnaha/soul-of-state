@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Story Title] - Cultural Story | Soul of State</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Rozha+One&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .story-header {
+            background-color: #f8f4f0;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .story-title {
+            font-family: 'Rozha One', serif;
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .story-meta {
+            display: flex;
+            gap: 2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .story-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .story-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #2c3e50;
+            border-left: 4px solid #e67e22;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .story-tags {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .story-tag {
+            background-color: #f0f0f0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .related-stories {
+            background-color: #f8f4f0;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .related-stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .related-story-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .related-story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .related-story-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-story-content {
+            padding: 1.5rem;
+        }
+
+        .related-story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .related-story-excerpt {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <img src="../../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="/#states">All States</a>
+                    <a href="/#categories">Categories</a>
+                    <a href="/#stories">Cultural Stories</a>
+                    <a href="/#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="/login.html" class="btn-login">Login</a>
+                        <a href="/signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Story Header -->
+    <section class="story-header">
+        <div class="container">
+            <div class="story-content">
+                <h1 class="story-title">[Story Title]</h1>
+                <div class="story-meta">
+                    <span>By [Author Name]</span>
+                    <span>Published on [Date]</span>
+                    <span>[Reading Time] min read</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Story Content -->
+    <main class="story-content">
+        <img src="[Story Image Path]" alt="[Story Title]" class="story-image">
+        
+        <article class="story-text">
+            <p>[Introduction paragraph]</p>
+            
+            <div class="story-quote">
+                "[Featured Quote from the Story]"
+            </div>
+            
+            <p>[Main content paragraphs]</p>
+            
+            <h2>[Section Title]</h2>
+            <p>[Section content]</p>
+            
+            <h2>[Section Title]</h2>
+            <p>[Section content]</p>
+            
+            <div class="story-tags">
+                <span class="story-tag">[Category]</span>
+                <span class="story-tag">[State]</span>
+                <span class="story-tag">[Culture]</span>
+            </div>
+        </article>
+    </main>
+
+    <!-- Related Stories -->
+    <section class="related-stories">
+        <div class="container">
+            <h2 class="section-heading">Related Stories</h2>
+            <div class="related-stories-grid">
+                <!-- Related Story Card 1 -->
+                <a href="#" class="related-story-card">
+                    <img src="[Related Story Image]" alt="[Related Story Title]" class="related-story-image">
+                    <div class="related-story-content">
+                        <h3 class="related-story-title">[Related Story Title]</h3>
+                        <p class="related-story-excerpt">[Brief excerpt from the related story]</p>
+                    </div>
+                </a>
+                
+                <!-- Related Story Card 2 -->
+                <a href="#" class="related-story-card">
+                    <img src="[Related Story Image]" alt="[Related Story Title]" class="related-story-image">
+                    <div class="related-story-content">
+                        <h3 class="related-story-title">[Related Story Title]</h3>
+                        <p class="related-story-excerpt">[Brief excerpt from the related story]</p>
+                    </div>
+                </a>
+                
+                <!-- Related Story Card 3 -->
+                <a href="#" class="related-story-card">
+                    <img src="[Related Story Image]" alt="[Related Story Title]" class="related-story-image">
+                    <div class="related-story-content">
+                        <h3 class="related-story-title">[Related Story Title]</h3>
+                        <p class="related-story-excerpt">[Brief excerpt from the related story]</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <!-- Footer content from index.html -->
+    </footer>
+
+    <!-- Return to Top Button -->
+    <a href="#" class="return-btn">↑</a>
+
+    <!-- Scripts -->
+    <script src="../../js/script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail | Soul of State</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Update and add these styles */
+        :root {
+            --primary-color: #E67E22;
+            --primary-light: #F39C12;
+            --primary-dark: #D35400;
+            --accent-color: #8E44AD;
+            --text-color: #2C3E50;
+            --text-light: #7F8C8D;
+            --background-light: #F5F6FA;
+            --background-white: #FFFFFF;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), #9B59B6);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 20px;
+        }
+
+        .product-detail {
+            padding: 4rem 0;
+            background: var(--background-light);
+            min-height: 100vh;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            background: var(--background-white);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-gallery {
+            position: relative;
+            background: var(--background-white);
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+        }
+
+        .main-image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.05);
+        }
+
+        .image-navigation .nav-btn {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .image-navigation .nav-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .image-navigation .nav-btn:hover i {
+            color: white;
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            padding: 0.5rem;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .thumbnail:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 2rem;
+            background: var(--background-white);
+            border-radius: var(--border-radius-md);
+            position: relative;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .product-price::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 30px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--background-light);
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .artisan-info {
+            background: var(--gradient-primary);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artisan-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h20v20H0V0zm10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm0-2a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .artisan-info h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .artisan-info p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+        }
+
+        .quantity-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .quantity-input {
+            width: 70px;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius-sm);
+            padding: 0.5rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .add-to-cart-btn:hover::before {
+            left: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .historical-significance {
+            background: var(--background-white);
+            padding: 3rem;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .historical-significance::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .historical-significance h2 {
+            color: var(--text-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .historical-significance h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .historical-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .historical-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            padding: 1.5rem;
+            background: var(--background-light);
+            border-radius: var(--border-radius-md);
+            position: relative;
+        }
+
+        .historical-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .historical-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .historical-image:hover {
+            transform: scale(1.02);
+        }
+
+        .reviews-section {
+            background: var(--background-white);
+            padding: 3rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--background-light);
+        }
+
+        .reviews-header h2 {
+            color: var(--text-color);
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--background-light);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius-md);
+        }
+
+        .average-rating {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .review-form {
+            background: var(--background-light);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(230, 126, 34, 0.1);
+        }
+
+        .review-form h3 {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-input i {
+            color: #ddd;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .rating-input i:hover {
+            transform: scale(1.2);
+        }
+
+        .rating-input i.active {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .review-textarea {
+            width: 100%;
+            height: 150px;
+            padding: 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 1.5rem;
+            resize: vertical;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .review-textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+        }
+
+        .submit-review {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-review:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .review-card {
+            background: var(--background-light);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(230, 126, 34, 0.1);
+        }
+
+        .review-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(230, 126, 34, 0.1);
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .review-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .review-rating {
+            color: #ffd700;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        .review-content {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-size: 1.1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius-sm);
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .historical-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .historical-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                padding: 0 1rem;
+            }
+
+            .main-image-container {
+                height: 350px;
+            }
+
+            .product-title {
+                font-size: 2rem;
+            }
+
+            .product-price {
+                font-size: 1.8rem;
+            }
+
+            .reviews-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .rating-summary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Same as other pages) -->
+    <header>
+        <!-- ... existing header code ... -->
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="product-container">
+            <div class="product-grid">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="" alt="" class="main-image" id="mainImage">
+                        <div class="image-navigation">
+                            <button class="nav-btn prev-btn" onclick="navigateImage(-1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="nav-btn next-btn" onclick="navigateImage(1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-grid">
+                        <!-- Thumbnails will be dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 class="product-title" id="productTitle"></h1>
+                    <div class="product-price" id="productPrice"></div>
+                    <p class="product-description" id="productDescription"></p>
+                    
+                    <div class="artisan-info">
+                        <h3>Artisan Information</h3>
+                        <p id="artisanName"></p>
+                        <p id="artisanExperience"></p>
+                        <p id="artisanLocation"></p>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1" id="quantity">
+                        <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+
+                    <button class="add-to-cart-btn" onclick="addToCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Historical Significance -->
+            <div class="historical-significance">
+                <h2>Historical Significance</h2>
+                <div class="historical-content">
+                    <div class="historical-text" id="historicalText">
+                        <!-- Historical content will be loaded here -->
+                    </div>
+                    <img src="" alt="" class="historical-image" id="historicalImage">
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <div class="reviews-header">
+                    <h2>Customer Reviews</h2>
+                    <div class="rating-summary">
+                        <div class="average-rating" id="averageRating">4.5</div>
+                        <div class="total-reviews" id="totalReviews">(120 reviews)</div>
+                    </div>
+                </div>
+
+                <!-- Review Form -->
+                <div class="review-form">
+                    <h3>Write a Review</h3>
+                    <div class="rating-input" id="ratingInput">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <textarea class="review-textarea" placeholder="Share your experience with this product..."></textarea>
+                    
+                    <!-- Image Upload Section -->
+                    <div class="review-images-section">
+                        <div class="image-upload-container">
+                            <label for="reviewImages" class="image-upload-label">
+                                <i class="fas fa-camera"></i>
+                                <span>Add Photos</span>
+                                <small>Upload up to 4 images</small>
+                            </label>
+                            <input type="file" id="reviewImages" multiple accept="image/*" class="image-upload-input" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="uploaded-images" id="uploadedImages">
+                            <!-- Uploaded images will appear here -->
+                        </div>
+                    </div>
+
+                    <button class="submit-review" onclick="submitReview()">Submit Review</button>
+                </div>
+
+                <!-- Reviews List -->
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as other pages) -->
+    <footer>
+        <!-- ... existing footer code ... -->
+    </footer>
+
+    <!-- Image Preview Modal -->
+    <div class="image-preview-modal" id="imagePreviewModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeImagePreview()">&times;</button>
+            <img src="" alt="Preview" id="previewImage">
+        </div>
+    </div>
+
+    <!-- Add these elements before the closing body tag -->
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <div class="cart-notification-title">Added to Cart</div>
+            <div class="cart-notification-message">Item has been added to your cart</div>
+        </div>
+    </div>
+
+    <div class="mini-cart" id="miniCart">
+        <div class="mini-cart-header">
+            <div class="mini-cart-title">Your Cart</div>
+            <button class="mini-cart-close" onclick="toggleMiniCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mini-cart-items" id="miniCartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="mini-cart-footer">
+            <div class="mini-cart-total">
+                <span>Total:</span>
+                <span id="miniCartTotal">₹0</span>
+            </div>
+            <div class="mini-cart-buttons">
+                <button class="mini-cart-button view-cart-btn" onclick="viewCart()">View Cart</button>
+                <button class="mini-cart-button checkout-btn" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Detail Page Scripts
+        let currentRating = 0;
+        let currentImageIndex = 0;
+        let productImages = [];
+        let uploadedImages = [];
+        const MAX_IMAGES = 4;
+        let cart = [];
+        let cartTimeout;
+
+        // Function to change main image
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+
+        // Function to handle quantity
+        function decreaseQuantity() {
+            const input = document.getElementById('quantity');
+            if (input.value > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('quantity');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        // Function to handle rating selection
+        document.querySelectorAll('.rating-input i').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.dataset.rating;
+                currentRating = rating;
+                
+                // Update stars
+                document.querySelectorAll('.rating-input i').forEach(s => {
+                    s.classList.toggle('active', s.dataset.rating <= rating);
+                });
+            });
+
+            star.addEventListener('mouseover', function() {
+                const rating = this.dataset.rating;
+                document.querySelectorAll('.rating-input i').forEach(s => {
+                    s.classList.toggle('active', s.dataset.rating <= rating);
+                });
+            });
+
+            star.addEventListener('mouseout', function() {
+                document.querySelectorAll('.rating-input i').forEach(s => {
+                    s.classList.toggle('active', s.dataset.rating <= currentRating);
+                });
+            });
+        });
+
+        // Function to handle image upload
+        function handleImageUpload(event) {
+            const files = event.target.files;
+            
+            if (uploadedImages.length + files.length > MAX_IMAGES) {
+                alert(`You can only upload up to ${MAX_IMAGES} images`);
+                return;
+            }
+
+            for (let file of files) {
+                if (!file.type.startsWith('image/')) {
+                    alert('Please upload only image files');
+                    continue;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages.push({
+                        file: file,
+                        preview: e.target.result
+                    });
+                    updateUploadedImagesDisplay();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Function to update the uploaded images display
+        function updateUploadedImagesDisplay() {
+            const container = document.getElementById('uploadedImages');
+            container.innerHTML = '';
+
+            uploadedImages.forEach((image, index) => {
+                const div = document.createElement('div');
+                div.className = 'uploaded-image';
+                div.innerHTML = `
+                    <img src="${image.preview}" alt="Review image">
+                    <button class="remove-image" onclick="removeImage(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Function to remove an uploaded image
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            updateUploadedImagesDisplay();
+        }
+
+        // Function to show image preview
+        function showImagePreview(src) {
+            const modal = document.getElementById('imagePreviewModal');
+            const previewImage = document.getElementById('previewImage');
+            previewImage.src = src;
+            modal.style.display = 'flex';
+        }
+
+        // Function to close image preview
+        function closeImagePreview() {
+            const modal = document.getElementById('imagePreviewModal');
+            modal.style.display = 'none';
+        }
+
+        // Function to submit review
+        function submitReview() {
+            const reviewText = document.querySelector('.review-textarea').value;
+            if (!currentRating) {
+                alert('Please select a rating');
+                return;
+            }
+            if (!reviewText.trim()) {
+                alert('Please write a review');
+                return;
+            }
+
+            // Here you would typically send the review and images to your backend
+            // For now, we'll just show an alert
+            const formData = new FormData();
+            formData.append('rating', currentRating);
+            formData.append('comment', reviewText);
+            uploadedImages.forEach((image, index) => {
+                formData.append(`image${index}`, image.file);
+            });
+
+            alert('Thank you for your review!');
+            
+            // Clear the form
+            document.querySelector('.review-textarea').value = '';
+            document.querySelectorAll('.rating-input i').forEach(s => s.classList.remove('active'));
+            currentRating = 0;
+            uploadedImages = [];
+            updateUploadedImagesDisplay();
+        }
+
+        // Function to create a review card
+        function createReviewCard(review) {
+            return `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="${review.userAvatar || '../images/default-avatar.png'}" alt="Reviewer" class="reviewer-avatar">
+                            <div>
+                                <div class="reviewer-name">${review.userName}</div>
+                                <div class="review-date">${review.date}</div>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            ${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}
+                        </div>
+                    </div>
+                    <div class="review-content">${review.comment}</div>
+                    ${review.images && review.images.length > 0 ? `
+                        <div class="review-images">
+                            ${review.images.map(image => `
+                                <div class="review-image" onclick="showImagePreview('${image}')">
+                                    <img src="${image}" alt="Review image">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('imagePreviewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeImagePreview();
+            }
+        });
+
+        // Load product data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            // Here you would typically fetch product data from your backend
+            // For now, we'll use dummy data
+            loadProductData(productId);
+        });
+
+        function loadProductData(productId) {
+            // Andhra Pradesh Traditional Art, Textiles, and Jewelry products data
+            const products = {
+                // --- Traditional Art (already present) ---
+                "kalamkari-painting": {
+                    title: "Kalamkari Painting",
+                    price: "₹3,500",
+                    description: "Hand-painted textile art using natural dyes, featuring mythological scenes.",
+                    artisan: {
+                        name: "Venkatesh",
+                        experience: "25 years",
+                        location: "Machilipatnam"
+                    },
+                    images: [
+                        {
+                            url: "https://i.pinimg.com/736x/4a/1b/34/4a1b34277f57d76ad39319bfa0c2f33c.jpg",
+                            alt: "Front view of Kalamkari Painting"
+                        }
+                    ],
+                    historicalSignificance: {
+                        text: "Kalamkari is an ancient art form that originated in Andhra Pradesh over 3000 years ago. The name 'Kalamkari' comes from the Persian words 'kalam' (pen) and 'kari' (craftsmanship). This art form was traditionally used to create narrative scrolls and temple hangings, depicting stories from Hindu mythology. The process involves 23 steps, including treating the cloth, drawing outlines, and applying natural dyes made from plants and minerals. Each piece can take up to 20 days to complete, making it a true labor of love and dedication to traditional craftsmanship.",
+                        image: "https://i.pinimg.com/736x/4a/1b/34/4a1b34277f57d76ad39319bfa0c2f33c.jpg"
+                    }
+                },
+                "cherial-scroll-painting": {
+                    title: "Cherial Scroll Painting",
+                    price: "₹2,800",
+                    description: "Narrative scroll painting depicting traditional folk tales.",
+                    artisan: {
+                        name: "Rajesh",
+                        experience: "20 years",
+                        location: "Cherial"
+                    },
+                    images: [
+                        {
+                            url: "https://i.pinimg.com/736x/b9/1e/a0/b91ea0821714c5d6f1209b7c972096d1.jpg",
+                            alt: "Cherial Scroll Painting"
+                        }
+                    ],
+                    historicalSignificance: {
+                        text: "Cherial scroll painting is a unique narrative art form from Telangana and Andhra Pradesh, used to depict stories from epics and folklore. Traditionally, these scrolls were used by storytellers to illustrate their tales, with each panel representing a different scene. The art is characterized by vibrant colors and intricate details, painted on khadi cloth using natural dyes.",
+                        image: "https://i.pinimg.com/736x/b9/1e/a0/b91ea0821714c5d6f1209b7c972096d1.jpg"
+                    }
+                },
+                "nirmal-paintings": {
+                    title: "Nirmal Paintings",
+                    price: "₹4,200",
+                    description: "Intricate paintings on wooden artifacts with natural colors.",
+                    artisan: {
+                        name: "Lakshmi",
+                        experience: "15 years",
+                        location: "Nirmal"
+                    },
+                    images: [
+                        {
+                            url: "https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg",
+                            alt: "Nirmal Paintings"
+                        }
+                    ],
+                    historicalSignificance: {
+                        text: "Nirmal paintings are a traditional art form from the town of Nirmal in Telangana, historically part of Andhra Pradesh. These paintings are known for their use of natural colors and gold, and are often created on wooden objects. The art form dates back to the 14th century and is influenced by Mughal miniatures.",
+                        image: "https://i.pinimg.com/736x/ae/69/84/ae698425f1eea854f811ee245b71fe3e.jpg"
+                    }
+                },
+                "tanjore-painting": {
+                    title: "Tanjore Painting",
+                    price: "₹5,500",
+                    description: "Richly colored painting with gold foil work and semi-precious stones.",
+                    artisan: {
+                        name: "Ganesh",
+                        experience: "30 years",
+                        location: "Tirupati"
+                    },
+                    images: [
+                        {
+                            url: "https://i.pinimg.com/736x/f8/e3/13/f8e313f0b06033aaf767f610eb4888eb.jpg",
+                            alt: "Tanjore Painting"
+                        }
+                    ],
+                    historicalSignificance: {
+                        text: "Tanjore painting is a classical South Indian painting style, originating from the town of Thanjavur (Tanjore) in Tamil Nadu, but also practiced in Andhra Pradesh. These paintings are known for their rich colors, surface richness, compact composition, and the use of gold foil and precious stones.",
+                        image: "https://i.pinimg.com/736x/f8/e3/13/f8e313f0b06033aaf767f610eb4888eb.jpg"
+                    }
+                },
+                "kondapalli-toys": {
+                    title: "Kondapalli Toys",
+                    price: "₹1,800",
+                    description: "Hand-carved wooden toys with vibrant colors and intricate details.",
+                    artisan: {
+                        name: "Krishna",
+                        experience: "18 years",
+                        location: "Kondapalli"
+                    },
+                    images: [
+                        {
+                            url: "https://i.pinimg.com/736x/de/a5/59/dea5598be79edb25a616c4063d8805cf.jpg",
+                            alt: "Kondapalli Toys"
+                        }
+                    ],
+                    historicalSignificance: {
+                        text: "Kondapalli toys are traditional wooden toys made in Kondapalli, Andhra Pradesh. The craft dates back over 400 years and uses a special softwood called 'Tella Poniki.' Artisans carve, assemble, and paint the toys by hand, often depicting animals, mythological figures, and rural life.",
+                        image: "https://i.pinimg.com/736x/de/a5/59/dea5598be79edb25a616c4063d8805cf.jpg"
+                    }
+                },
+                // --- Textiles ---
+                "mangalagiri-cotton-saree": {
+                    title: "Mangalagiri Cotton Saree",
+                    price: "₹2,800",
+                    description: "Handwoven cotton saree with distinctive Nizam border and temple designs.",
+                    artisan: {
+                        name: "Lakshmi",
+                        experience: "35 years",
+                        location: "Mangalagiri"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/8a/7b/3a/8a7b3a9f2e5d4c1b6f8e9d0c7b3a2f1e.jpg", alt: "Mangalagiri Cotton Saree" }
+                    ],
+                    historicalSignificance: {
+                        text: "Mangalagiri sarees are renowned for their durability, unique weaving style, and the use of pure cotton. The Nizam border and temple designs are iconic features of this Andhra handloom tradition.",
+                        image: "https://i.pinimg.com/736x/8a/7b/3a/8a7b3a9f2e5d4c1b6f8e9d0c7b3a2f1e.jpg"
+                    }
+                },
+                "uppada-silk-saree": {
+                    title: "Uppada Silk Saree",
+                    price: "₹12,000",
+                    description: "Luxurious silk saree with intricate jamdani work and gold zari borders.",
+                    artisan: {
+                        name: "Rama Devi",
+                        experience: "40 years",
+                        location: "Uppada"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg", alt: "Uppada Silk Saree" }
+                    ],
+                    historicalSignificance: {
+                        text: "Uppada silk sarees are famous for their lightweight texture and intricate jamdani weaving technique, a hallmark of Andhra Pradesh's textile heritage.",
+                        image: "https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg"
+                    }
+                },
+                "venkatagiri-cotton": {
+                    title: "Venkatagiri Cotton",
+                    price: "₹3,500",
+                    description: "Fine cotton fabric with intricate zari work and traditional motifs.",
+                    artisan: {
+                        name: "Surya",
+                        experience: "28 years",
+                        location: "Venkatagiri"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/18/cd/b8/18cdb88af0af54aa12d43757601e80e3.jpg", alt: "Venkatagiri Cotton" }
+                    ],
+                    historicalSignificance: {
+                        text: "Venkatagiri cottons are known for their fine weaving, soft texture, and the use of gold and silver zari. They are a symbol of Andhra's royal textile tradition.",
+                        image: "https://i.pinimg.com/736x/18/cd/b8/18cdb88af0af54aa12d43757601e80e3.jpg"
+                    }
+                },
+                "dharmavaram-silk": {
+                    title: "Dharmavaram Silk",
+                    price: "₹15,000",
+                    description: "Luxurious silk saree with rich zari work and traditional designs.",
+                    artisan: {
+                        name: "Krishna",
+                        experience: "45 years",
+                        location: "Dharmavaram"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/6e/5f/4c/6e5f4c3d2b1a0f9e8d7c6b5a4f3e2d1c.jpg", alt: "Dharmavaram Silk" }
+                    ],
+                    historicalSignificance: {
+                        text: "Dharmavaram silk sarees are celebrated for their broad borders, rich colors, and heavy pallu. They are a staple in South Indian weddings and festivities.",
+                        image: "https://i.pinimg.com/736x/6e/5f/4c/6e5f4c3d2b1a0f9e8d7c6b5a4f3e2d1c.jpg"
+                    }
+                },
+                "gadwal-cotton-silk": {
+                    title: "Gadwal Cotton Silk",
+                    price: "₹8,500",
+                    description: "Unique saree with cotton body and silk border, featuring intricate temple designs.",
+                    artisan: {
+                        name: "Padma",
+                        experience: "32 years",
+                        location: "Gadwal"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/5d/4e/3b/5d4e3b2a1f0e9d8c7b6a5f4e3d2c1b0a.jpg", alt: "Gadwal Cotton Silk" }
+                    ],
+                    historicalSignificance: {
+                        text: "Gadwal sarees are known for their unique interlocking weaving technique, combining cotton and silk. The temple border is a signature of this Andhra craft.",
+                        image: "https://i.pinimg.com/736x/5d/4e/3b/5d4e3b2a1f0e9d8c7b6a5f4e3d2c1b0a.jpg"
+                    }
+                },
+                // --- Jewelry ---
+                "temple-jewelry-set": {
+                    title: "Temple Jewelry Set",
+                    price: "₹12,999",
+                    description: "Traditional temple jewelry with antique finish.",
+                    artisan: {
+                        name: "Raju",
+                        experience: "30 years",
+                        location: "Tirupati"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/bd/92/9a/bd929a442d29e23437e9cea89a7d048c.jpg", alt: "Temple Jewelry Set" }
+                    ],
+                    historicalSignificance: {
+                        text: "Temple jewelry is inspired by the ornaments worn by deities in South Indian temples. It is characterized by intricate gold work and traditional motifs.",
+                        image: "https://i.pinimg.com/736x/bd/92/9a/bd929a442d29e23437e9cea89a7d048c.jpg"
+                    }
+                },
+                "silver-filigree-necklace": {
+                    title: "Silver Filigree Necklace",
+                    price: "₹9,999",
+                    description: "Intricate silver filigree work necklace.",
+                    artisan: {
+                        name: "Lakshmi",
+                        experience: "25 years",
+                        location: "Karimnagar"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/31/d4/bb/31d4bb8ecdcddd146c8c4a7d704eeca5.jpg", alt: "Silver Filigree Necklace" }
+                    ],
+                    historicalSignificance: {
+                        text: "Silver filigree is a delicate jewelry art form, with roots in Andhra and Telangana. Artisans twist and weave fine silver wires into beautiful patterns.",
+                        image: "https://i.pinimg.com/736x/31/d4/bb/31d4bb8ecdcddd146c8c4a7d704eeca5.jpg"
+                    }
+                },
+                "pearl-set": {
+                    title: "Pearl Set",
+                    price: "₹5,999",
+                    description: "Natural pearl jewelry set from Machilipatnam.",
+                    artisan: {
+                        name: "Krishna",
+                        experience: "20 years",
+                        location: "Machilipatnam"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/47/bb/8a/47bb8afc07be5f1038a66f04410de011.jpg", alt: "Pearl Set" }
+                    ],
+                    historicalSignificance: {
+                        text: "Pearl jewelry from Andhra Pradesh is prized for its natural luster and craftsmanship, especially in coastal regions like Machilipatnam.",
+                        image: "https://i.pinimg.com/736x/47/bb/8a/47bb8afc07be5f1038a66f04410de011.jpg"
+                    }
+                },
+                "gold-temple-earrings": {
+                    title: "Gold Temple Earrings",
+                    price: "₹2,999",
+                    description: "Traditional temple earrings with intricate work.",
+                    artisan: {
+                        name: "Ganesh",
+                        experience: "35 years",
+                        location: "Tirupati"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/47/bb/8a/47bb8afc07be5f1038a66f04410de011.jpg", alt: "Gold Temple Earrings" }
+                    ],
+                    historicalSignificance: {
+                        text: "Gold temple earrings are a staple in South Indian jewelry, known for their elaborate designs and religious significance.",
+                        image: "https://i.pinimg.com/736x/47/bb/8a/47bb8afc07be5f1038a66f04410de011.jpg"
+                    }
+                },
+                "silver-anklets": {
+                    title: "Silver Anklets",
+                    price: "₹3,999",
+                    description: "Traditional silver anklets with bells.",
+                    artisan: {
+                        name: "Padma",
+                        experience: "15 years",
+                        location: "Warangal"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/c9/62/ab/c962aba3374b8b22db490c6770106f4e.jpg", alt: "Silver Anklets" }
+                    ],
+                    historicalSignificance: {
+                        text: "Silver anklets are a traditional ornament in Andhra Pradesh, often worn by women and children for their pleasant sound and cultural symbolism.",
+                        image: "https://i.pinimg.com/736x/c9/62/ab/c962aba3374b8b22db490c6770106f4e.jpg"
+                    }
+                },
+                // --- Handicrafts ---
+                "bidriware-vase": {
+                    title: "Bidriware Vase",
+                    price: "₹4,999",
+                    description: "Traditional metal inlay work vase.",
+                    artisan: {
+                        name: "Mohammed",
+                        experience: "28 years",
+                        location: "Bidar"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/4a/0c/13/4a0c1320e459e6bca20ca4e588a343bc.jpg", alt: "Bidriware Vase" }
+                    ],
+                    historicalSignificance: {
+                        text: "Bidriware is a unique metal handicraft from the Deccan region, known for its striking silver inlay work on a blackened alloy of zinc and copper. It is prized for its beauty and craftsmanship.",
+                        image: "https://i.pinimg.com/736x/4a/0c/13/4a0c1320e459e6bca20ca4e588a343bc.jpg"
+                    }
+                },
+                "etikoppaka-toys": {
+                    title: "Etikoppaka Toys",
+                    price: "₹1,999",
+                    description: "Handcrafted wooden toys with natural dyes.",
+                    artisan: {
+                        name: "Krishna",
+                        experience: "20 years",
+                        location: "Etikoppaka"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/88/b0/69/88b0690cc34f8a0ca886709caa812358.jpg", alt: "Etikoppaka Toys" }
+                    ],
+                    historicalSignificance: {
+                        text: "Etikoppaka toys are made from softwood and colored with natural dyes. This craft is over a century old and is famous for its eco-friendly and vibrant toys.",
+                        image: "https://i.pinimg.com/736x/88/b0/69/88b0690cc34f8a0ca886709caa812358.jpg"
+                    }
+                },
+                "nirmal-paintings-box": {
+                    title: "Nirmal Paintings Box",
+                    price: "₹2,499",
+                    description: "Wooden box with traditional Nirmal paintings.",
+                    artisan: {
+                        name: "Lakshmi",
+                        experience: "15 years",
+                        location: "Nirmal"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/1b/75/0f/1b750f70769781247e98f201f4c77d1f.jpg", alt: "Nirmal Paintings Box" }
+                    ],
+                    historicalSignificance: {
+                        text: "Nirmal painting is a traditional art form from Telangana, often used to decorate wooden objects like boxes. The art is known for its bright colors and gold highlights.",
+                        image: "https://i.pinimg.com/736x/1b/75/0f/1b750f70769781247e98f201f4c77d1f.jpg"
+                    }
+                },
+                "brass-lamps": {
+                    title: "Brass Lamps",
+                    price: "₹3,999",
+                    description: "Traditional brass lamps with intricate designs.",
+                    artisan: {
+                        name: "Ganesh",
+                        experience: "25 years",
+                        location: "Tirupati"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/ae/9d/8f/ae9d8f0cbf6959e3aa712960c1b02618.jpg", alt: "Brass Lamps" }
+                    ],
+                    historicalSignificance: {
+                        text: "Brass lamps are an integral part of South Indian rituals and decor, known for their craftsmanship and spiritual significance.",
+                        image: "https://i.pinimg.com/736x/ae/9d/8f/ae9d8f0cbf6959e3aa712960c1b02618.jpg"
+                    }
+                },
+                "leather-puppets": {
+                    title: "Leather Puppets",
+                    price: "₹1,499",
+                    description: "Traditional leather shadow puppets.",
+                    artisan: {
+                        name: "Raju",
+                        experience: "18 years",
+                        location: "Anantapur"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/21/d3/e2/21d3e2b0bcb57032aa1201c75c2b1087.jpg", alt: "Leather Puppets" }
+                    ],
+                    historicalSignificance: {
+                        text: "Leather puppetry is a traditional performing art in Andhra Pradesh, used in shadow puppet theatre to narrate mythological stories.",
+                        image: "https://i.pinimg.com/736x/21/d3/e2/21d3e2b0bcb57032aa1201c75c2b1087.jpg"
+                    }
+                },
+                // --- Food ---
+                "gongura-pickle": {
+                    title: "Gongura Pickle",
+                    price: "₹299",
+                    description: "Traditional Andhra pickle made with sorrel leaves and spices.",
+                    artisan: {
+                        name: "Lakshmi",
+                        experience: "20 years",
+                        location: "Guntur"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/19/b9/aa/19b9aab9b6657f49962afa24e3c42457.jpg", alt: "Gongura Pickle" }
+                    ],
+                    historicalSignificance: {
+                        text: "Gongura pickle is a spicy and tangy delicacy from Andhra Pradesh, made from sorrel leaves and a blend of traditional spices.",
+                        image: "https://i.pinimg.com/736x/19/b9/aa/19b9aab9b6657f49962afa24e3c42457.jpg"
+                    }
+                },
+                "pootharekulu": {
+                    title: "Pootharekulu",
+                    price: "₹450",
+                    description: "Delicate paper-thin sweet made with rice flour and jaggery.",
+                    artisan: {
+                        name: "Krishna",
+                        experience: "25 years",
+                        location: "Atreyapuram"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/42/36/db/4236db7c3a6c617f0d0784490cbaf53f.jpg", alt: "Pootharekulu" }
+                    ],
+                    historicalSignificance: {
+                        text: "Pootharekulu is a famous sweet from Atreyapuram, Andhra Pradesh, known for its ultra-thin rice starch layers and sweet fillings.",
+                        image: "https://i.pinimg.com/736x/42/36/db/4236db7c3a6c617f0d0784490cbaf53f.jpg"
+                    }
+                },
+                "bobbatlu": {
+                    title: "Bobbatlu",
+                    price: "₹350",
+                    description: "Sweet flatbread stuffed with sweetened lentils.",
+                    artisan: {
+                        name: "Padma",
+                        experience: "15 years",
+                        location: "Vijayawada"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/b3/31/53/b33153977eaa9ff605801c20774d3568.jpg", alt: "Bobbatlu" }
+                    ],
+                    historicalSignificance: {
+                        text: "Bobbatlu is a traditional festive sweet in Andhra cuisine, made with chana dal and jaggery filling inside a soft flatbread.",
+                        image: "https://i.pinimg.com/736x/b3/31/53/b33153977eaa9ff605801c20774d3568.jpg"
+                    }
+                },
+                "bandar-laddu": {
+                    title: "Bandar Laddu",
+                    price: "₹400",
+                    description: "Famous sweet from Machilipatnam made with gram flour.",
+                    artisan: {
+                        name: "Ganesh",
+                        experience: "30 years",
+                        location: "Machilipatnam"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/2b/98/f3/2b98f319bd771a59ef53f98499e3ba31.jpg", alt: "Bandar Laddu" }
+                    ],
+                    historicalSignificance: {
+                        text: "Bandar Laddu is a signature sweet of Machilipatnam, Andhra Pradesh, known for its soft texture and rich taste.",
+                        image: "https://i.pinimg.com/736x/2b/98/f3/2b98f319bd771a59ef53f98499e3ba31.jpg"
+                    }
+                },
+                "mirapakaya-bajji": {
+                    title: "Mirapakaya Bajji",
+                    price: "₹250",
+                    description: "Spicy stuffed chili fritters, a popular snack.",
+                    artisan: {
+                        name: "Raju",
+                        experience: "18 years",
+                        location: "Guntur"
+                    },
+                    images: [
+                        { url: "https://i.pinimg.com/736x/ba/b6/9d/bab69db5933116c5ec06733466dc2b2b.jpg", alt: "Mirapakaya Bajji" }
+                    ],
+                    historicalSignificance: {
+                        text: "Mirapakaya Bajji is a beloved street snack in Andhra Pradesh, made by stuffing and deep-frying green chilies in gram flour batter.",
+                        image: "https://i.pinimg.com/736x/ba/b6/9d/bab69db5933116c5ec06733466dc2b2b.jpg"
+                    }
+                }
+            };
+
+            // --- Arunachal Pradesh ---
+            products["thangka-paintings"] = {
+                title: "Thangka Paintings",
+                price: "₹4,500",
+                description: "Traditional Buddhist scroll paintings with intricate details.",
+                artisan: {
+                    name: "Tenzin",
+                    experience: "25 years",
+                    location: "Tawang"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/d1/3b/9f/d13b9ff53fbc1103f8bb2e83dd739e86.jpg", alt: "Thangka Paintings" }
+                ],
+                historicalSignificance: {
+                    text: "Thangka paintings are a Tibetan Buddhist art form, popular in Arunachal Pradesh, used for meditation and religious teaching.",
+                    image: "https://i.pinimg.com/736x/d1/3b/9f/d13b9ff53fbc1103f8bb2e83dd739e86.jpg"
+                }
+            };
+            products["tribal-wall-hanging"] = {
+                title: "Tribal Wall Hanging",
+                price: "₹3,200",
+                description: "Handwoven wall decoration with tribal motifs.",
+                artisan: {
+                    name: "Nima",
+                    experience: "20 years",
+                    location: "Itanagar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/83/69/10/836910fe4eb9dfbd24663f067bc488e5.jpg", alt: "Tribal Wall Hanging" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal wall hangings are a common decorative art among Arunachal's tribes, featuring symbolic patterns and natural dyes.",
+                    image: "https://i.pinimg.com/736x/83/69/10/836910fe4eb9dfbd24663f067bc488e5.jpg"
+                }
+            };
+            products["wood-carving"] = {
+                title: "Wood Carving",
+                price: "₹5,500",
+                description: "Intricate tribal wood carvings with traditional designs.",
+                artisan: {
+                    name: "Dorjee",
+                    experience: "15 years",
+                    location: "Ziro"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/aa/02/2e/aa022e2821fdaf6596badb3589453e00.jpg", alt: "Wood Carving" }
+                ],
+                historicalSignificance: {
+                    text: "Wood carving is a traditional craft in Arunachal Pradesh, used for ritual objects, masks, and home decor.",
+                    image: "https://i.pinimg.com/736x/aa/02/2e/aa022e2821fdaf6596badb3589453e00.jpg"
+                }
+            };
+            products["bamboo-art"] = {
+                title: "Bamboo Art",
+                price: "₹2,800",
+                description: "Traditional bamboo craft with tribal patterns.",
+                artisan: {
+                    name: "Kipa",
+                    experience: "18 years",
+                    location: "Pasighat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/0e/65/7a/0e657aeb68e6a2f65ec4bfa84c7fb808.jpg", alt: "Bamboo Art" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo art is central to Arunachal's tribal culture, used for both utility and decoration, reflecting the region's natural resources.",
+                    image: "https://i.pinimg.com/736x/0e/65/7a/0e657aeb68e6a2f65ec4bfa84c7fb808.jpg"
+                }
+            };
+            products["tribal-mask"] = {
+                title: "Tribal Mask",
+                price: "₹3,500",
+                description: "Traditional tribal mask used in festivals.",
+                artisan: {
+                    name: "Tashi",
+                    experience: "22 years",
+                    location: "Bomdila"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/4e/d8/c8/4ed8c81ba9a87a0f448ce18afcd4517f.jpg", alt: "Tribal Mask" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal masks are used in dances and rituals, representing spirits, animals, or ancestors in Arunachal's festivals.",
+                    image: "https://i.pinimg.com/736x/4e/d8/c8/4ed8c81ba9a87a0f448ce18afcd4517f.jpg"
+                }
+            };
+            products["galo-shawl"] = {
+                title: "Galo Shawl",
+                price: "₹3,999",
+                description: "Traditional handwoven shawl with tribal patterns.",
+                artisan: {
+                    name: "Yami",
+                    experience: "25 years",
+                    location: "Aalo"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/37/ca/e8/37cae854d7443073f8d22b9b00eed592.jpg", alt: "Galo Shawl" }
+                ],
+                historicalSignificance: {
+                    text: "Galo shawls are a symbol of identity for the Galo tribe, known for their bold patterns and vibrant colors.",
+                    image: "https://i.pinimg.com/736x/37/ca/e8/37cae854d7443073f8d22b9b00eed592.jpg"
+                }
+            };
+            products["adi-skirt"] = {
+                title: "Adi Skirt",
+                price: "₹2,499",
+                description: "Traditional handwoven skirt with tribal designs.",
+                artisan: {
+                    name: "Leki",
+                    experience: "20 years",
+                    location: "Pasighat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/22/f9/14/22f9147e2eedbeda786e1916f6d3d0a4.jpg", alt: "Adi Skirt" }
+                ],
+                historicalSignificance: {
+                    text: "Adi skirts are worn by women of the Adi tribe, featuring geometric patterns and natural dyes.",
+                    image: "https://i.pinimg.com/736x/22/f9/14/22f9147e2eedbeda786e1916f6d3d0a4.jpg"
+                }
+            };
+            products["apatani-scarf"] = {
+                title: "Apatani Scarf",
+                price: "₹1,999",
+                description: "Handwoven scarf with traditional Apatani motifs.",
+                artisan: {
+                    name: "Nani",
+                    experience: "15 years",
+                    location: "Ziro"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/25/fa/9e/25fa9e91e3a4f194882600386437ac4b.jpg", alt: "Apatani Scarf" }
+                ],
+                historicalSignificance: {
+                    text: "Apatani scarves are known for their fine weaving and symbolic motifs, reflecting the Apatani tribe's heritage.",
+                    image: "https://i.pinimg.com/736x/25/fa/9e/25fa9e91e3a4f194882600386437ac4b.jpg"
+                }
+            };
+            products["monpa-shawl"] = {
+                title: "Monpa Shawl",
+                price: "₹4,500",
+                description: "Traditional Monpa handwoven shawl.",
+                artisan: {
+                    name: "Pema",
+                    experience: "28 years",
+                    location: "Tawang"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/10/91/1a/10911a07da3e44ce4acd6ecc2bbab572.jpg", alt: "Monpa Shawl" }
+                ],
+                historicalSignificance: {
+                    text: "Monpa shawls are woven by the Monpa tribe, known for their warmth and intricate patterns.",
+                    image: "https://i.pinimg.com/736x/10/91/1a/10911a07da3e44ce4acd6ecc2bbab572.jpg"
+                }
+            };
+            products["nyishi-bag"] = {
+                title: "Nyishi Bag",
+                price: "₹1,499",
+                description: "Traditional handwoven bag with tribal patterns.",
+                artisan: {
+                    name: "Tana",
+                    experience: "18 years",
+                    location: "Itanagar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/14/e0/b8/14e0b816b9d538b69b51a954ede03cfc.jpg", alt: "Nyishi Bag" }
+                ],
+                historicalSignificance: {
+                    text: "Nyishi bags are made by the Nyishi tribe, used for daily utility and as a symbol of tradition.",
+                    image: "https://i.pinimg.com/736x/14/e0/b8/14e0b816b9d538b69b51a954ede03cfc.jpg"
+                }
+            };
+            products["tribal-necklace"] = {
+                title: "Tribal Necklace",
+                price: "₹2,999",
+                description: "Traditional tribal necklace with beads and shells.",
+                artisan: {
+                    name: "Yana",
+                    experience: "20 years",
+                    location: "Aalo"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/4e/1f/c2/4e1fc22016a4f7eee56f6486a760d3d1.jpg", alt: "Tribal Necklace" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal necklaces are crafted with beads, shells, and stones, worn during festivals and ceremonies.",
+                    image: "https://i.pinimg.com/736x/4e/1f/c2/4e1fc22016a4f7eee56f6486a760d3d1.jpg"
+                }
+            };
+            products["silver-earrings"] = {
+                title: "Silver Earrings",
+                price: "₹1,499",
+                description: "Traditional silver tribal earrings.",
+                artisan: {
+                    name: "Kipa",
+                    experience: "15 years",
+                    location: "Pasighat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/78/cb/72/78cb728d11c62ffd8b010e9abc2a5e93.jpg", alt: "Silver Earrings" }
+                ],
+                historicalSignificance: {
+                    text: "Silver earrings are a popular ornament among Arunachal's tribes, often featuring unique tribal motifs.",
+                    image: "https://i.pinimg.com/736x/78/cb/72/78cb728d11c62ffd8b010e9abc2a5e93.jpg"
+                }
+            };
+            products["beaded-bracelet"] = {
+                title: "Beaded Bracelet",
+                price: "₹899",
+                description: "Colorful beaded tribal bracelet.",
+                artisan: {
+                    name: "Nima",
+                    experience: "12 years",
+                    location: "Itanagar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/99/29/ec/9929ecfb5b5587f7330f5ce4d6dabe4e.jpg", alt: "Beaded Bracelet" }
+                ],
+                historicalSignificance: {
+                    text: "Beaded bracelets are handmade by tribal artisans, symbolizing friendship and community.",
+                    image: "https://i.pinimg.com/736x/99/29/ec/9929ecfb5b5587f7330f5ce4d6dabe4e.jpg"
+                }
+            };
+            products["tribal-headgear"] = {
+                title: "Tribal Headgear",
+                price: "₹3,500",
+                description: "Traditional tribal headgear with feathers.",
+                artisan: {
+                    name: "Dorjee",
+                    experience: "25 years",
+                    location: "Ziro"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/5e/87/04/5e8704fe6c8da57299aacca4c5556334.jpg", alt: "Tribal Headgear" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal headgear is worn during festivals and rituals, often decorated with feathers and beads.",
+                    image: "https://i.pinimg.com/736x/5e/87/04/5e8704fe6c8da57299aacca4c5556334.jpg"
+                }
+            };
+            products["shell-necklace"] = {
+                title: "Shell Necklace",
+                price: "₹1,299",
+                description: "Traditional shell necklace with tribal beads.",
+                artisan: {
+                    name: "Tashi",
+                    experience: "18 years",
+                    location: "Bomdila"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/1d/3c/c7/1d3cc74b2293a06d5f5998450ca62097.jpg", alt: "Shell Necklace" }
+                ],
+                historicalSignificance: {
+                    text: "Shell necklaces are crafted with natural materials, symbolizing wealth and status in tribal society.",
+                    image: "https://i.pinimg.com/736x/1d/3c/c7/1d3cc74b2293a06d5f5998450ca62097.jpg"
+                }
+            };
+            products["bamboo-basket"] = {
+                title: "Bamboo Basket",
+                price: "₹1,499",
+                description: "Handcrafted bamboo basket with tribal patterns.",
+                artisan: {
+                    name: "Kipa",
+                    experience: "20 years",
+                    location: "Pasighat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/0b/1e/28/0b1e289db823f9813fb172da9f149509.jpg", alt: "Bamboo Basket" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo baskets are essential in daily tribal life, used for storage and carrying goods.",
+                    image: "https://i.pinimg.com/736x/0b/1e/28/0b1e289db823f9813fb172da9f149509.jpg"
+                }
+            };
+            products["cane-chair"] = {
+                title: "Cane Chair",
+                price: "₹4,999",
+                description: "Traditional cane chair with tribal designs.",
+                artisan: {
+                    name: "Dorjee",
+                    experience: "25 years",
+                    location: "Ziro"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/65/2e/38/652e38e834087997c007c5e45b5adfd9.jpg", alt: "Cane Chair" }
+                ],
+                historicalSignificance: {
+                    text: "Cane chairs are handcrafted by tribal artisans, known for their durability and comfort.",
+                    image: "https://i.pinimg.com/736x/65/2e/38/652e38e834087997c007c5e45b5adfd9.jpg"
+                }
+            };
+            products["wooden-bowl"] = {
+                title: "Wooden Bowl",
+                price: "₹1,299",
+                description: "Hand-carved wooden bowl with tribal motifs.",
+                artisan: {
+                    name: "Tashi",
+                    experience: "15 years",
+                    location: "Bomdila"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/e9/f2/bd/e9f2bdd14a216ce17243179f8cdbad0d.jpg", alt: "Wooden Bowl" }
+                ],
+                historicalSignificance: {
+                    text: "Wooden bowls are used in daily life and rituals, carved with traditional designs.",
+                    image: "https://i.pinimg.com/736x/e9/f2/bd/e9f2bdd14a216ce17243179f8cdbad0d.jpg"
+                }
+            };
+            products["bamboo-lamp"] = {
+                title: "Bamboo Lamp",
+                price: "₹2,499",
+                description: "Handcrafted bamboo lamp with tribal patterns.",
+                artisan: {
+                    name: "Nima",
+                    experience: "18 years",
+                    location: "Itanagar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/0b/24/05/0b2405de9064d5cf10b9000561edf391.jpg", alt: "Bamboo Lamp" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo lamps are eco-friendly and beautifully crafted, adding a tribal touch to home decor.",
+                    image: "https://i.pinimg.com/736x/0b/24/05/0b2405de9064d5cf10b9000561edf391.jpg"
+                }
+            };
+            products["cane-mat"] = {
+                title: "Cane Mat",
+                price: "₹1,999",
+                description: "Traditional handwoven cane mat.",
+                artisan: {
+                    name: "Yana",
+                    experience: "22 years",
+                    location: "Aalo"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/fc/b1/f8/fcb1f802a1fbba32aeaf45360a3134a6.jpg", alt: "Cane Mat" }
+                ],
+                historicalSignificance: {
+                    text: "Cane mats are woven for daily use and special occasions, valued for their craftsmanship.",
+                    image: "https://i.pinimg.com/736x/fc/b1/f8/fcb1f802a1fbba32aeaf45360a3134a6.jpg"
+                }
+            };
+            products["apong"] = {
+                title: "Apong (Rice Beer)",
+                price: "₹299",
+                description: "Traditional rice beer made by tribal communities.",
+                artisan: {
+                    name: "Yami",
+                    experience: "20 years",
+                    location: "Aalo"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/69/41/a4/6941a432e91f32eec6e0fad90a61bc81.jpg", alt: "Apong (Rice Beer)" }
+                ],
+                historicalSignificance: {
+                    text: "Apong is a traditional rice beer, brewed by several tribes in Arunachal Pradesh for festivals and rituals.",
+                    image: "https://i.pinimg.com/736x/69/41/a4/6941a432e91f32eec6e0fad90a61bc81.jpg"
+                }
+            };
+            products["smoked-meat"] = {
+                title: "Smoked Meat",
+                price: "₹450",
+                description: "Traditional smoked meat prepared by tribal methods.",
+                artisan: {
+                    name: "Kipa",
+                    experience: "15 years",
+                    location: "Pasighat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/ad/80/11/ad8011f820ff64b32bab2afd84dafc76.jpg", alt: "Smoked Meat" }
+                ],
+                historicalSignificance: {
+                    text: "Smoked meat is a delicacy in Arunachal cuisine, preserved using traditional smoking techniques.",
+                    image: "https://i.pinimg.com/736x/ad/80/11/ad8011f820ff64b32bab2afd84dafc76.jpg"
+                }
+            };
+            products["bamboo-shoot-pickle"] = {
+                title: "Bamboo Shoot Pickle",
+                price: "₹350",
+                description: "Traditional pickle made with bamboo shoots.",
+                artisan: {
+                    name: "Nima",
+                    experience: "18 years",
+                    location: "Itanagar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/97/6a/44/976a449ef5bd088c54615ec22442a96b.jpg", alt: "Bamboo Shoot Pickle" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo shoot pickle is a tangy and spicy delicacy, popular among Arunachal's tribes.",
+                    image: "https://i.pinimg.com/736x/97/6a/44/976a449ef5bd088c54615ec22442a96b.jpg"
+                }
+            };
+            products["pika-pila"] = {
+                title: "Pika Pila",
+                price: "₹400",
+                description: "Traditional Apatani pickle made with bamboo shoots and pork.",
+                artisan: {
+                    name: "Tana",
+                    experience: "25 years",
+                    location: "Ziro"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/6e/0d/1e/6e0d1e2cf346552f161906386d60b37e.jpg", alt: "Pika Pila" }
+                ],
+                historicalSignificance: {
+                    text: "Pika Pila is a unique pickle from the Apatani tribe, combining bamboo shoots and pork.",
+                    image: "https://i.pinimg.com/736x/6e/0d/1e/6e0d1e2cf346552f161906386d60b37e.jpg"
+                }
+            };
+            products["chura-sabzi"] = {
+                title: "Chura Sabzi",
+                price: "₹250",
+                description: "Traditional fermented cheese curry.",
+                artisan: {
+                    name: "Yana",
+                    experience: "20 years",
+                    location: "Aalo"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/d5/16/5f/d5165f881e06d057fa0c2c99ae5bb0ef.jpg", alt: "Chura Sabzi" }
+                ],
+                historicalSignificance: {
+                    text: "Chura Sabzi is a curry made with fermented cheese and leafy greens, a staple in tribal cuisine.",
+                    image: "https://i.pinimg.com/736x/d5/16/5f/d5165f881e06d057fa0c2c99ae5bb0ef.jpg"
+                }
+            };
+
+            // --- Assam ---
+            products["traditional-mask"] = {
+                title: "Traditional Mask",
+                price: "₹3,500",
+                description: "Handcrafted traditional mask used in Bihu dance",
+                artisan: {
+                    name: "Rajesh",
+                    experience: "25 years",
+                    location: "Majuli"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/7e/17/e9/7e17e96046870c4503b03cce50f2dc73.jpg", alt: "Traditional Mask" }
+                ],
+                historicalSignificance: {
+                    text: "Traditional masks are used in Assam's Bihu dance and other cultural performances, representing mythological characters.",
+                    image: "https://i.pinimg.com/736x/7e/17/e9/7e17e96046870c4503b03cce50f2dc73.jpg"
+                }
+            };
+            products["scroll-painting"] = {
+                title: "Scroll Painting",
+                price: "₹4,500",
+                description: "Traditional scroll painting depicting Assamese folklore",
+                artisan: {
+                    name: "Biren",
+                    experience: "30 years",
+                    location: "Majuli"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/38/e5/6d/38e56d45ff35d6c53ddee3ec56880379.jpg", alt: "Scroll Painting" }
+                ],
+                historicalSignificance: {
+                    text: "Scroll paintings in Assam often depict folklore and mythological stories, and are a part of the state's rich artistic tradition.",
+                    image: "https://i.pinimg.com/736x/38/e5/6d/38e56d45ff35d6c53ddee3ec56880379.jpg"
+                }
+            };
+            products["wood-carving-assam"] = {
+                title: "Wood Carving",
+                price: "₹5,500",
+                description: "Intricately carved wooden artwork with tribal motifs",
+                artisan: {
+                    name: "Deepak",
+                    experience: "28 years",
+                    location: "Tezpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/ed/6b/b3/ed6bb3660f9c16674f69c4e8dea02817.jpg", alt: "Wood Carving" }
+                ],
+                historicalSignificance: {
+                    text: "Wood carving is a traditional craft in Assam, used for both utility and decorative purposes, often featuring tribal motifs.",
+                    image: "https://i.pinimg.com/736x/ed/6b/b3/ed6bb3660f9c16674f69c4e8dea02817.jpg"
+                }
+            };
+            products["bamboo-art-assam"] = {
+                title: "Bamboo Art",
+                price: "₹2,500",
+                description: "Handcrafted bamboo artwork with traditional designs",
+                artisan: {
+                    name: "Manoj",
+                    experience: "20 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/14/b4/60/14b460a22d1b98ddecb30f9e5c924505.jpg", alt: "Bamboo Art" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo art is central to Assam's culture, used for both utility and decoration, reflecting the region's natural resources.",
+                    image: "https://i.pinimg.com/736x/14/b4/60/14b460a22d1b98ddecb30f9e5c924505.jpg"
+                }
+            };
+            products["cane-art"] = {
+                title: "Cane Art",
+                price: "₹3,200",
+                description: "Handwoven cane artwork with tribal patterns",
+                artisan: {
+                    name: "Priya",
+                    experience: "22 years",
+                    location: "Sivasagar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/c8/34/74/c834749497e23a4f8db12635aa0028b4.jpg", alt: "Cane Art" }
+                ],
+                historicalSignificance: {
+                    text: "Cane art is a traditional craft in Assam, used for making furniture, baskets, and decorative items.",
+                    image: "https://i.pinimg.com/736x/c8/34/74/c834749497e23a4f8db12635aa0028b4.jpg"
+                }
+            };
+            // Textiles
+            products["muga-silk-saree"] = {
+                title: "Muga Silk Saree",
+                price: "₹5,999",
+                description: "Pure golden Muga silk saree with traditional motifs",
+                artisan: {
+                    name: "Lakshmi",
+                    experience: "30 years",
+                    location: "Sualkuchi"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/a3/fc/21/a3fc219465e0c9dac5cab643f75df1bb.jpg", alt: "Muga Silk Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Muga silk is exclusive to Assam and is known for its natural golden color and durability. Sarees made from Muga silk are a symbol of Assamese culture.",
+                    image: "https://i.pinimg.com/736x/a3/fc/21/a3fc219465e0c9dac5cab643f75df1bb.jpg"
+                }
+            };
+            products["eri-silk-stole"] = {
+                title: "Eri Silk Stole",
+                price: "₹2,499",
+                description: "Handwoven Eri silk stole with tribal patterns",
+                artisan: {
+                    name: "Maya",
+                    experience: "25 years",
+                    location: "Sualkuchi"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/9d/c9/28/9dc9285f20c111870efc7d7e344003c8.jpg", alt: "Eri Silk Stole" }
+                ],
+                historicalSignificance: {
+                    text: "Eri silk, also known as 'Ahimsa silk', is produced without killing the silkworm. It is a traditional handloom product of Assam.",
+                    image: "https://i.pinimg.com/736x/9d/c9/28/9dc9285f20c111870efc7d7e344003c8.jpg"
+                }
+            };
+            products["pat-silk-saree"] = {
+                title: "Pat Silk Saree",
+                price: "₹8,999",
+                description: "Traditional Pat silk saree with golden border",
+                artisan: {
+                    name: "Purnima",
+                    experience: "28 years",
+                    location: "Sualkuchi"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/22/5a/e2/225ae2c22a6c1ef1f5d1d1befadece89.jpg", alt: "Pat Silk Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Pat silk is another indigenous silk of Assam, known for its brilliant white or off-white color and glossy texture.",
+                    image: "https://i.pinimg.com/736x/22/5a/e2/225ae2c22a6c1ef1f5d1d1befadece89.jpg"
+                }
+            };
+            products["gamosa-set"] = {
+                title: "Gamosa Set",
+                price: "₹1,200",
+                description: "Set of traditional Assamese cotton towels",
+                artisan: {
+                    name: "Bina",
+                    experience: "20 years",
+                    location: "Sualkuchi"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/6c/cb/d2/6ccbd25a8717fde86bc1cc5236b0decb.jpg", alt: "Gamosa Set" }
+                ],
+                historicalSignificance: {
+                    text: "Gamosa is a symbol of Assamese culture and is used in various rituals and as a mark of respect.",
+                    image: "https://i.pinimg.com/736x/6c/cb/d2/6ccbd25a8717fde86bc1cc5236b0decb.jpg"
+                }
+            };
+            products["tribal-shawl"] = {
+                title: "Tribal Shawl",
+                price: "₹3,500",
+                description: "Handwoven tribal shawl with traditional motifs",
+                artisan: {
+                    name: "Rajesh",
+                    experience: "22 years",
+                    location: "Majuli"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/3d/31/89/3d31892ad7abc639cb95797f15887ec3.jpg", alt: "Tribal Shawl" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal shawls are woven by various tribes in Assam and are known for their vibrant colors and patterns.",
+                    image: "https://i.pinimg.com/736x/3d/31/89/3d31892ad7abc639cb95797f15887ec3.jpg"
+                }
+            };
+            // Jewelry
+            products["traditional-necklace"] = {
+                title: "Traditional Necklace",
+                price: "₹8,999",
+                description: "Handcrafted silver necklace with tribal motifs",
+                artisan: {
+                    name: "Raju",
+                    experience: "30 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/b8/56/1c/b8561caac21906c0be2be6bc3d492c18.jpg", alt: "Traditional Necklace" }
+                ],
+                historicalSignificance: {
+                    text: "Traditional Assamese jewelry is known for its unique designs and craftsmanship, often inspired by nature and local traditions.",
+                    image: "https://i.pinimg.com/736x/b8/56/1c/b8561caac21906c0be2be6bc3d492c18.jpg"
+                }
+            };
+            products["silver-bangle-set"] = {
+                title: "Silver Bangle Set",
+                price: "₹8,500",
+                description: "Set of traditional silver bangles",
+                artisan: {
+                    name: "Maya",
+                    experience: "25 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/4a/bd/c2/4abdc223c8f597a0466fcb03657fad20.jpg", alt: "Silver Bangle Set" }
+                ],
+                historicalSignificance: {
+                    text: "Silver bangles are a popular ornament in Assam, worn by women during festivals and special occasions.",
+                    image: "https://i.pinimg.com/736x/4a/bd/c2/4abdc223c8f597a0466fcb03657fad20.jpg"
+                }
+            };
+            products["tribal-earrings"] = {
+                title: "Tribal Earrings",
+                price: "₹4,500",
+                description: "Handcrafted tribal silver earrings",
+                artisan: {
+                    name: "Purnima",
+                    experience: "20 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/c6/35/df/c635df61796cb3117e103383862de678.jpg", alt: "Tribal Earrings" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal earrings in Assam are crafted with intricate designs and are an essential part of traditional attire.",
+                    image: "https://i.pinimg.com/736x/c6/35/df/c635df61796cb3117e103383862de678.jpg"
+                }
+            };
+            products["traditional-ring"] = {
+                title: "Traditional Ring",
+                price: "₹3,500",
+                description: "Handcrafted silver ring with tribal design",
+                artisan: {
+                    name: "Bina",
+                    experience: "18 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/15/45/0f/15450f6823bcc34180718f2696453f02.jpg", alt: "Traditional Ring" }
+                ],
+                historicalSignificance: {
+                    text: "Traditional rings are worn by both men and women in Assam, often featuring tribal motifs.",
+                    image: "https://i.pinimg.com/736x/15/45/0f/15450f6823bcc34180718f2696453f02.jpg"
+                }
+            };
+            products["tribal-necklace"] = {
+                title: "Tribal Necklace",
+                price: "₹3,500",
+                description: "Handcrafted tribal silver necklace",
+                artisan: {
+                    name: "Rajesh",
+                    experience: "28 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/09/b0/31/09b0317f18b509826dc5d8157fee7268.jpg", alt: "Tribal Necklace" }
+                ],
+                historicalSignificance: {
+                    text: "Tribal necklaces are an important part of Assamese jewelry, symbolizing tradition and heritage.",
+                    image: "https://i.pinimg.com/736x/09/b0/31/09b0317f18b509826dc5d8157fee7268.jpg"
+                }
+            };
+            // Handicrafts
+            products["bamboo-basket"] = {
+                title: "Bamboo Basket",
+                price: "₹1,200",
+                description: "Handcrafted bamboo basket with tribal patterns",
+                artisan: {
+                    name: "Kipa",
+                    experience: "20 years",
+                    location: "Majuli"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/d1/e3/28/d1e328e4decea649aaeafd994b12cde3.jpg", alt: "Bamboo Basket" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo baskets are widely used in Assam for storage and carrying goods, reflecting the region's bamboo craft tradition.",
+                    image: "https://i.pinimg.com/736x/d1/e3/28/d1e328e4decea649aaeafd994b12cde3.jpg"
+                }
+            };
+            products["cane-chair"] = {
+                title: "Cane Chair",
+                price: "₹4,500",
+                description: "Handcrafted cane chair with traditional design",
+                artisan: {
+                    name: "Manoj",
+                    experience: "25 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/20/d7/05/20d705dcb0c132001dc9b27721a34ff6.jpg", alt: "Cane Chair" }
+                ],
+                historicalSignificance: {
+                    text: "Cane chairs are a common household item in Assam, known for their comfort and craftsmanship.",
+                    image: "https://i.pinimg.com/736x/20/d7/05/20d705dcb0c132001dc9b27721a34ff6.jpg"
+                }
+            };
+            products["bamboo-lamp"] = {
+                title: "Bamboo Lamp",
+                price: "₹2,500",
+                description: "Handcrafted bamboo lamp with tribal motifs",
+                artisan: {
+                    name: "Biren",
+                    experience: "18 years",
+                    location: "Majuli"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/87/0e/76/870e76b548f869585755d03a816a57cc.jpg", alt: "Bamboo Lamp" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo lamps are eco-friendly and beautifully crafted, adding a traditional touch to home decor in Assam.",
+                    image: "https://i.pinimg.com/736x/87/0e/76/870e76b548f869585755d03a816a57cc.jpg"
+                }
+            };
+            products["cane-table"] = {
+                title: "Cane Table",
+                price: "₹6,500",
+                description: "Handcrafted cane table with tribal patterns",
+                artisan: {
+                    name: "Rajesh",
+                    experience: "22 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/71/a3/af/71a3af7547e9da38b7166dbe35e2370d.jpg", alt: "Cane Table" }
+                ],
+                historicalSignificance: {
+                    text: "Cane tables are handcrafted in Assam, often featuring traditional patterns and sturdy construction.",
+                    image: "https://i.pinimg.com/736x/71/a3/af/71a3af7547e9da38b7166dbe35e2370d.jpg"
+                }
+            };
+            products["bamboo-wall-hanging"] = {
+                title: "Bamboo Wall Hanging",
+                price: "₹3,500",
+                description: "Handcrafted bamboo wall decoration",
+                artisan: {
+                    name: "Priya",
+                    experience: "15 years",
+                    location: "Majuli"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/49/98/83/499883ab84bf28a614935505e14322cc.jpg", alt: "Bamboo Wall Hanging" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo wall hangings are a popular decorative item in Assam, showcasing the skill of local artisans.",
+                    image: "https://i.pinimg.com/736x/49/98/83/499883ab84bf28a614935505e14322cc.jpg"
+                }
+            };
+            // Food
+            products["traditional-pitha-set"] = {
+                title: "Traditional Pitha Set",
+                price: "₹450",
+                description: "Assortment of traditional Assamese rice cakes",
+                artisan: {
+                    name: "Lakshmi",
+                    experience: "20 years",
+                    location: "Guwahati"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/77/f4/7b/77f47b0166b41fb3f5b65cd642d4ef97.jpg", alt: "Pitha Set" }
+                ],
+                historicalSignificance: {
+                    text: "Pitha is a traditional rice cake from Assam, prepared during festivals and special occasions.",
+                    image: "https://i.pinimg.com/736x/77/f4/7b/77f47b0166b41fb3f5b65cd642d4ef97.jpg"
+                }
+            };
+            products["assam-black-tea"] = {
+                title: "Assam Black Tea",
+                price: "₹350",
+                description: "Premium quality Assam black tea leaves",
+                artisan: {
+                    name: "Tea Estate",
+                    experience: "50 years",
+                    location: "Dibrugarh"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/30/4e/da/304edac18c0be608b4b4da12ed224e0c.jpg", alt: "Assam Black Tea" }
+                ],
+                historicalSignificance: {
+                    text: "Assam is world-famous for its robust and flavorful black tea, grown in the lush tea estates of the region.",
+                    image: "https://i.pinimg.com/736x/30/4e/da/304edac18c0be608b4b4da12ed224e0c.jpg"
+                }
+            };
+            products["bamboo-shoot-pickle"] = {
+                title: "Bamboo Shoot Pickle",
+                price: "₹299",
+                description: "Traditional Assamese bamboo shoot pickle",
+                artisan: {
+                    name: "Maya",
+                    experience: "15 years",
+                    location: "Jorhat"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/a8/93/ab/a893aba04e0e6c6ba888c94d5c7df611.jpg", alt: "Bamboo Shoot Pickle" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo shoot pickle is a tangy and spicy delicacy, popular in Assamese cuisine.",
+                    image: "https://i.pinimg.com/736x/a8/93/ab/a893aba04e0e6c6ba888c94d5c7df611.jpg"
+                }
+            };
+            products["traditional-khar"] = {
+                title: "Traditional Khar",
+                price: "₹250",
+                description: "Traditional Assamese alkaline preparation",
+                artisan: {
+                    name: "Bina",
+                    experience: "18 years",
+                    location: "Guwahati"
+                },
+                images: [
+                    { url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3tBgMz9fqA4FkesZ1hDXTb1XXoRFoV7c0nhe1nR_bRWU9pclQArh0qrPdVke_cyH6sbc&usqp=CAU", alt: "Traditional Khar" }
+                ],
+                historicalSignificance: {
+                    text: "Khar is a unique alkaline dish from Assam, made using filtered water through sun-dried banana peels.",
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3tBgMz9fqA4FkesZ1hDXTb1XXoRFoV7c0nhe1nR_bRWU9pclQArh0qrPdVke_cyH6sbc&usqp=CAU"
+                }
+            };
+            products["traditional-jolpan"] = {
+                title: "Traditional Jolpan",
+                price: "₹400",
+                description: "Assortment of traditional Assamese breakfast items",
+                artisan: {
+                    name: "Purnima",
+                    experience: "25 years",
+                    location: "Guwahati"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/e1/e1/9c/e1e19cc65be8ba9126555c2fe372adf0.jpg", alt: "Traditional Jolpan" }
+                ],
+                historicalSignificance: {
+                    text: "Jolpan refers to a variety of traditional Assamese breakfast items, enjoyed with tea or milk.",
+                    image: "https://i.pinimg.com/736x/e1/e1/9c/e1e19cc65be8ba9126555c2fe372adf0.jpg"
+                }
+            };
+
+            // --- Karnataka Traditional Art ---
+            products["mysore-painting"] = {
+                title: "Mysore Painting",
+                price: "₹799",
+                description: "Traditional Mysore painting with gold leaf work, renowned for its elegance and intricate detail.",
+                artisan: {
+                    name: "Ramesh",
+                    experience: "25 years",
+                    location: "Mysore"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/f8/e3/13/f8e313f0b06033aaf767f610eb4888eb.jpg", alt: "Mysore Painting" }
+                ],
+                historicalSignificance: {
+                    text: "Mysore paintings are a classical South Indian painting style, developed in and around the town of Mysore in Karnataka. They are known for their elegance, muted colors, and attention to detail, often depicting Hindu gods and goddesses.",
+                    image: "https://i.pinimg.com/1200x/f8/e3/13/f8e313f0b06033aaf767f610eb4888eb.jpg"
+                }
+            };
+            products["channapatna-toy"] = {
+                title: "Channapatna Toy",
+                price: "₹299",
+                description: "Handcrafted wooden toy from Channapatna, famous for its vibrant colors and lacquer finish.",
+                artisan: {
+                    name: "Suma",
+                    experience: "18 years",
+                    location: "Channapatna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/b0/58/68/b05868c8c7d416e0bb2446f69a03d0cf.jpg", alt: "Channapatna Toy" }
+                ],
+                historicalSignificance: {
+                    text: "Channapatna toys are traditional Indian wooden toys made in the town of Channapatna, Karnataka. The craft is protected as a geographical indication and is known for its eco-friendly, child-safe lacquered finish.",
+                    image: "https://i.pinimg.com/736x/b0/58/68/b05868c8c7d416e0bb2446f69a03d0cf.jpg"
+                }
+            };
+            products["bidriware-plate"] = {
+                title: "Bidriware Plate",
+                price: "₹1999",
+                description: "Decorative metal plate with silver inlay from Bidar, a fine example of Karnataka's metalcraft.",
+                artisan: {
+                    name: "Imran",
+                    experience: "20 years",
+                    location: "Bidar"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/20/e9/24/20e92440b74a812a52ec67cdfb96cb17.jpg", alt: "Bidriware Plate" }
+                ],
+                historicalSignificance: {
+                    text: "Bidriware is a unique metal handicraft from Bidar, Karnataka, known for its striking silver inlay work on a blackened alloy of zinc and copper. It is prized for its beauty and craftsmanship.",
+                    image: "https://i.pinimg.com/736x/20/e9/24/20e92440b74a812a52ec67cdfb96cb17.jpg"
+                }
+            };
+            products["ganjifa-cards"] = {
+                title: "Ganjifa Cards",
+                price: "₹359",
+                description: "Hand-painted traditional playing cards from Mysore, used in ancient Indian card games.",
+                artisan: {
+                    name: "Shobha",
+                    experience: "15 years",
+                    location: "Mysore"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/8c/2e/1b/8c2e1b27bb7463fec8b36a93b85f11d0.jpg", alt: "Ganjifa Cards" }
+                ],
+                historicalSignificance: {
+                    text: "Ganjifa cards are traditional Indian playing cards, hand-painted and circular, historically used for games in royal courts. Mysore is one of the few places where this art survives.",
+                    image: "https://i.pinimg.com/1200x/8c/2e/1b/8c2e1b27bb7463fec8b36a93b85f11d0.jpg"
+                }
+            };
+            products["leather-puppetry-art"] = {
+                title: "Leather Puppetry Art",
+                price: "₹699",
+                description: "Traditional shadow puppetry art from Karnataka, crafted from leather and painted with natural dyes.",
+                artisan: {
+                    name: "Prakash",
+                    experience: "22 years",
+                    location: "Dharwad"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/91/0e/31/910e3139b0dbe3724f9bb535df762445.jpg", alt: "Leather Puppetry Art" }
+                ],
+                historicalSignificance: {
+                    text: "Leather puppetry is a traditional performing art in Karnataka, used in shadow puppet theatre to narrate mythological stories. The puppets are made from treated leather and painted with vibrant colors.",
+                    image: "https://i.pinimg.com/1200x/91/0e/31/910e3139b0dbe3724f9bb535df762445.jpg"
+                }
+            };
+
+            // --- Karnataka Textiles ---
+            products["karnataka-textile-1"] = {
+                title: "Karnataka Silk Saree",
+                price: "₹4,999",
+                description: "Elegant silk saree from Karnataka, known for its vibrant colors and fine craftsmanship.",
+                artisan: {
+                    name: "Lakshmi",
+                    experience: "28 years",
+                    location: "Bangalore"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/e1/c6/9f/e1c69f6faf4a6e13a3b1f5bb179b516e.jpg", alt: "Karnataka Silk Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Karnataka silk sarees are renowned for their luxurious texture and rich heritage, often worn during special occasions and festivals.",
+                    image: "https://i.pinimg.com/1200x/e1/c6/9f/e1c69f6faf4a6e13a3b1f5bb179b516e.jpg"
+                }
+            };
+            products["karnataka-textile-2"] = {
+                title: "Traditional Handloom Saree",
+                price: "₹3,599",
+                description: "Handloom saree crafted by skilled artisans, featuring traditional motifs unique to Karnataka.",
+                artisan: {
+                    name: "Meena",
+                    experience: "22 years",
+                    location: "Mysore"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/79/3c/1e/793c1ef5766223ebb07ebc2c60a81656.jpg", alt: "Traditional Handloom Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Handloom weaving is a centuries-old tradition in Karnataka, supporting local communities and preserving cultural heritage.",
+                    image: "https://i.pinimg.com/1200x/79/3c/1e/793c1ef5766223ebb07ebc2c60a81656.jpg"
+                }
+            };
+            products["karnataka-textile-3"] = {
+                title: "Kasuti Embroidery Saree",
+                price: "₹2,999",
+                description: "Saree adorned with Kasuti embroidery, a signature craft of Karnataka featuring intricate patterns.",
+                artisan: {
+                    name: "Anitha",
+                    experience: "18 years",
+                    location: "Dharwad"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/81/ae/dd/81aeddd4862f2cd532454b34d3c74bcf.jpg", alt: "Kasuti Embroidery Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Kasuti embroidery is a traditional folk art of Karnataka, known for its geometric and floral motifs, often seen on sarees and blouses.",
+                    image: "https://i.pinimg.com/1200x/81/ae/dd/81aeddd4862f2cd532454b34d3c74bcf.jpg"
+                }
+            };
+            products["karnataka-textile-4"] = {
+                title: "Udupi Cotton Saree",
+                price: "₹2,499",
+                description: "Soft cotton saree from Udupi, ideal for daily wear and known for its comfort and durability.",
+                artisan: {
+                    name: "Savita",
+                    experience: "15 years",
+                    location: "Udupi"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/ac/41/06/ac4106fa9da10cb4c8bfdeaa31637c06.jpg", alt: "Udupi Cotton Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Udupi cotton sarees are a staple in Karnataka, valued for their breathability and traditional weaving techniques.",
+                    image: "https://i.pinimg.com/736x/ac/41/06/ac4106fa9da10cb4c8bfdeaa31637c06.jpg"
+                }
+            };
+            products["karnataka-textile-5"] = {
+                title: "Ilkal Saree",
+                price: "₹1,999",
+                description: "Classic Ilkal saree with signature red borders, handwoven by artisans in North Karnataka.",
+                artisan: {
+                    name: "Geetha",
+                    experience: "20 years",
+                    location: "Ilkal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/00/d8/66/00d866974a87e3c2e3b7f1ebdbaa989e.jpg", alt: "Ilkal Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Ilkal sarees are famous for their distinctive borders and pallu, woven using a unique technique passed down through generations in Karnataka.",
+                    image: "https://i.pinimg.com/1200x/00/d8/66/00d866974a87e3c2e3b7f1ebdbaa989e.jpg"
+                }
+            };
+
+            products["mysore-silk-saree"] = {
+                title: "Mysore Silk Saree",
+                price: "₹15,999",
+                description: "Pure Mysore silk saree, renowned for its luxurious texture and vibrant colors.",
+                artisan: {
+                    name: "Suresh",
+                    experience: "30 years",
+                    location: "Mysore"
+                },
+                images: [
+                    { url: "../images/states/karnataka/textiles/saree1.jpg", alt: "Mysore Silk Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Mysore silk sarees are a symbol of Karnataka's rich textile heritage, prized for their quality and elegance.",
+                    image: "../images/states/karnataka/textiles/saree1.jpg"
+                }
+            };
+            products["ilkal-saree"] = {
+                title: "Ilkal Saree",
+                price: "₹4,999",
+                description: "Traditional Ilkal handloom saree with signature red borders and pallu.",
+                artisan: {
+                    name: "Lakshmi",
+                    experience: "22 years",
+                    location: "Ilkal"
+                },
+                images: [
+                    { url: "../images/states/karnataka/textiles/saree2.jpg", alt: "Ilkal Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Ilkal sarees are woven in North Karnataka and are known for their durability and unique weaving technique.",
+                    image: "../images/states/karnataka/textiles/saree2.jpg"
+                }
+            };
+            products["udupi-cotton-saree"] = {
+                title: "Udupi Cotton Saree",
+                price: "₹2,499",
+                description: "Handwoven cotton saree from Udupi, ideal for daily wear.",
+                artisan: {
+                    name: "Meena",
+                    experience: "18 years",
+                    location: "Udupi"
+                },
+                images: [
+                    { url: "../images/states/karnataka/textiles/udupi.jpg", alt: "Udupi Cotton Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Udupi cotton sarees are valued for their comfort and traditional craftsmanship in Karnataka.",
+                    image: "../images/states/karnataka/textiles/udupi.jpg"
+                }
+            };
+            products["kasuti-embroidery-kurta"] = {
+                title: "Kasuti Embroidery Kurta",
+                price: "₹2,999",
+                description: "Handcrafted kurta with intricate Kasuti embroidery, a hallmark of Karnataka's folk art.",
+                artisan: {
+                    name: "Anitha",
+                    experience: "20 years",
+                    location: "Dharwad"
+                },
+                images: [
+                    { url: "../images/states/karnataka/textiles/kurta1.jpg", alt: "Kasuti Embroidery Kurta" }
+                ],
+                historicalSignificance: {
+                    text: "Kasuti embroidery is a traditional craft of Karnataka, featuring geometric and floral motifs.",
+                    image: "../images/states/karnataka/textiles/kurta1.jpg"
+                }
+            };
+            products["lambani-shawl"] = {
+                title: "Lambani Embroidery Shawl",
+                price: "₹3,499",
+                description: "Colorful shawl with traditional Lambani embroidery, reflecting the vibrant culture of Karnataka's Lambani community.",
+                artisan: {
+                    name: "Savita",
+                    experience: "16 years",
+                    location: "Bellary"
+                },
+                images: [
+                    { url: "../images/states/karnataka/textiles/lambani.jpg", alt: "Lambani Embroidery Shawl" }
+                ],
+                historicalSignificance: {
+                    text: "Lambani embroidery is known for its mirror work and bright threads, a unique tradition of the Lambani tribe in Karnataka.",
+                    image: "../images/states/karnataka/textiles/lambani.jpg"
+                }
+            };
+
+            // --- Manipur ---
+            products["thangka-art"] = {
+                title: "Thangka Painting",
+                price: "₹15,500",
+                description: "Traditional Buddhist scroll painting",
+                artisan: {
+                    name: "Thoiba Singh",
+                    experience: "25 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/9f/21/c7/9f21c7fd7d48b4d3b5e4f01a0d37b73b.jpg", alt: "Thangka Painting" }
+                ],
+                historicalSignificance: {
+                    text: "Thangka painting is a sacred Buddhist art form, traditionally used as a teaching tool and meditation aid. In Manipur, these scrolls are crafted with intricate detail, reflecting the region's spiritual heritage and artistic skill.",
+                    image: "https://i.pinimg.com/736x/9f/21/c7/9f21c7fd7d48b4d3b5e4f01a0d37b73b.jpg"
+                }
+            };
+            products["longpi-art"] = {
+                title: "Longpi Black Pottery Art",
+                price: "₹8,500",
+                description: "Traditional black pottery with artistic designs",
+                artisan: {
+                    name: "Ningkhan Shimray",
+                    experience: "30 years",
+                    location: "Ukhrul"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/cd/fd/2c/cdfd2c83191cb180dab4ab404029eaba.jpg", alt: "Longpi Black Pottery Art" }
+                ],
+                historicalSignificance: {
+                    text: "Longpi pottery, unique to Manipur, is made from a rare black clay and serpentinite stone. This craft is passed down generations and is prized for its strength, natural finish, and cultural symbolism.",
+                    image: "https://i.pinimg.com/736x/cd/fd/2c/cdfd2c83191cb180dab4ab404029eaba.jpg"
+                }
+            };
+            products["tribal-art"] = {
+                title: "Tribal Wall Art",
+                price: "₹12,500",
+                description: "Traditional tribal motif paintings",
+                artisan: {
+                    name: "Manglem Singh",
+                    experience: "20 years",
+                    location: "Churachandpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/1c/5c/e1/1c5ce1ac47d781dde0d4a6da1fca2325.jpg", alt: "Tribal Wall Art" }
+                ],
+                historicalSignificance: {
+                    text: "Manipur's tribal wall art features motifs inspired by nature, folklore, and daily life. These paintings are a vibrant expression of the region's indigenous identity and storytelling tradition.",
+                    image: "https://i.pinimg.com/1200x/1c/5c/e1/1c5ce1ac47d781dde0d4a6da1fca2325.jpg"
+                }
+            };
+            products["dance-art"] = {
+                title: "Manipuri Dance Painting",
+                price: "₹18,500",
+                description: "Classical dance form illustration",
+                artisan: {
+                    name: "Bina Devi",
+                    experience: "28 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/7a/63/5c/7a635cf6ec49892c4809da88c8a4cc39.jpg", alt: "Manipuri Dance Painting" }
+                ],
+                historicalSignificance: {
+                    text: "Manipuri dance is one of India's classical dance forms, celebrated for its grace and spiritual depth. Artistic depictions capture the beauty and cultural importance of this tradition in Manipur.",
+                    image: "https://i.pinimg.com/736x/7a/63/5c/7a635cf6ec49892c4809da88c8a4cc39.jpg"
+                }
+            };
+            products["phulkari-art"] = {
+                title: "Phulkari Embroidery Art",
+                price: "₹22,500",
+                description: "Traditional embroidery wall art",
+                artisan: {
+                    name: "Radha Devi",
+                    experience: "25 years",
+                    location: "Thoubal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/04/bb/a1/04bba18f88ed86e2da1ea7fd54a69739.jpg", alt: "Phulkari Embroidery Art" }
+                ],
+                historicalSignificance: {
+                    text: "Phulkari, meaning 'flower work', is a traditional embroidery style. In Manipur, it is adapted into wall art, blending local motifs with intricate needlework to celebrate cultural heritage.",
+                    image: "https://i.pinimg.com/736x/04/bb/a1/04bba18f88ed86e2da1ea7fd54a69739.jpg"
+                }
+            };
+            products["phanek"] = {
+                title: "Traditional Phanek",
+                price: "₹3,999",
+                description: "Traditional Manipuri women's sarong",
+                artisan: {
+                    name: "Ibemcha Devi",
+                    experience: "30 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/11/a9/39/11a939050abaa2526223b3c1f1d0e4b6.jpg", alt: "Traditional Phanek" }
+                ],
+                historicalSignificance: {
+                    text: "Phanek is a traditional handwoven sarong worn by Manipuri women, symbolizing cultural identity and pride. Its vibrant patterns and colors reflect the region's textile artistry.",
+                    image: "https://i.pinimg.com/1200x/11/a9/39/11a939050abaa2526223b3c1f1d0e4b6.jpg"
+                }
+            };
+            products["moirang-phee"] = {
+                title: "Moirang Phee Saree",
+                price: "₹8,999",
+                description: "Traditional handwoven silk saree",
+                artisan: {
+                    name: "Tombi Devi",
+                    experience: "25 years",
+                    location: "Moirang"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/54/f1/23/54f1236e45731b10e388c9fd39147067.jpg", alt: "Moirang Phee Saree" }
+                ],
+                historicalSignificance: {
+                    text: "Moirang Phee is a GI-tagged textile from Manipur, known for its unique 'Moirang Pheejin' motif. Traditionally woven for royalty, it represents the region's rich weaving heritage.",
+                    image: "https://i.pinimg.com/736x/54/f1/23/54f1236e45731b10e388c9fd39147067.jpg"
+                }
+            };
+            products["wangkhei-phee"] = {
+                title: "Wangkhei Phee Fabric",
+                price: "₹5,999",
+                description: "Traditional cotton handloom fabric",
+                artisan: {
+                    name: "Memcha Devi",
+                    experience: "22 years",
+                    location: "Wangkhei"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/96/0e/a2/960ea27f0d0fc94d50b676c698c78dcc.jpg", alt: "Wangkhei Phee Fabric" }
+                ],
+                historicalSignificance: {
+                    text: "Wangkhei Phee is a fine cotton fabric, traditionally woven for the royal family of Manipur. Its delicate texture and motifs are a testament to the skill of Manipuri weavers.",
+                    image: "https://i.pinimg.com/1200x/96/0e/a2/960ea27f0d0fc94d50b676c698c78dcc.jpg"
+                }
+            };
+            products["khudei"] = {
+                title: "Khudei Shawl",
+                price: "₹4,499",
+                description: "Traditional woolen shawl",
+                artisan: {
+                    name: "Sanatombi Devi",
+                    experience: "20 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/f8/6d/7d/f86d7d2778f5bdbf9a1a7bf7e939955c.jpg", alt: "Khudei Shawl" }
+                ],
+                historicalSignificance: {
+                    text: "Khudei is a multipurpose handwoven shawl, used by both men and women in Manipur. It is valued for its warmth, durability, and cultural significance.",
+                    image: "https://i.pinimg.com/736x/f8/6d/7d/f86d7d2778f5bdbf9a1a7bf7e939955c.jpg"
+                }
+            };
+            products["saphee-lanphee"] = {
+                title: "Saphee Lanphee",
+                price: "₹6,999",
+                description: "Traditional embroidered cloth",
+                artisan: {
+                    name: "Binodini Devi",
+                    experience: "28 years",
+                    location: "Nambol"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/36/63/37/3663377969440404fbff5b353e67df4d.jpg", alt: "Saphee Lanphee" }
+                ],
+                historicalSignificance: {
+                    text: "Saphee Lanphee is a ceremonial cloth, traditionally presented as a mark of honor. Its intricate embroidery and motifs are unique to Manipur's cultural heritage.",
+                    image: "https://i.pinimg.com/1200x/36/63/37/3663377969440404fbff5b353e67df4d.jpg"
+                }
+            };
+            products["kauna-craft"] = {
+                title: "Kauna Reed Mat",
+                price: "₹2,999",
+                description: "Traditional reed mat with designs",
+                artisan: {
+                    name: "Leima Devi",
+                    experience: "25 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/3a/99/d6/3a99d652fd62dee577505d86612d9126.jpg", alt: "Kauna Reed Mat" }
+                ],
+                historicalSignificance: {
+                    text: "Kauna is a water reed used in Manipur to weave mats and cushions. This eco-friendly craft is integral to Manipuri homes and showcases local resourcefulness.",
+                    image: "https://i.pinimg.com/736x/3a/99/d6/3a99d652fd62dee577505d86612d9126.jpg"
+                }
+            };
+            products["longpi-pottery"] = {
+                title: "Longpi Black Pottery",
+                price: "₹3,499",
+                description: "Traditional black pottery kitchenware",
+                artisan: {
+                    name: "Themyo Shimray",
+                    experience: "30 years",
+                    location: "Ukhrul"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/5c/77/96/5c77966802abc3ecbc282cdb9ade0d96.jpg", alt: "Longpi Black Pottery" }
+                ],
+                historicalSignificance: {
+                    text: "Longpi pottery is renowned for its natural black color and strength. Traditionally used for cooking and serving, it is a symbol of Manipuri craftsmanship.",
+                    image: "https://i.pinimg.com/1200x/5c/77/96/5c77966802abc3ecbc282cdb9ade0d96.jpg"
+                }
+            };
+            products["bamboo-craft"] = {
+                title: "Bamboo Basket",
+                price: "₹1,499",
+                description: "Traditional bamboo storage basket",
+                artisan: {
+                    name: "Tomba Singh",
+                    experience: "20 years",
+                    location: "Bishnupur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/e7/0e/4c/e70e4c77a75a0fb0c756c95a7d4becb6.jpg", alt: "Bamboo Basket" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo craft is a vital part of Manipuri rural life. Artisans create baskets and household items, reflecting sustainable practices and traditional skills.",
+                    image: "https://i.pinimg.com/1200x/e7/0e/4c/e70e4c77a75a0fb0c756c95a7d4becb6.jpg"
+                }
+            };
+            products["cane-craft"] = {
+                title: "Cane Furniture",
+                price: "₹4,999",
+                description: "Traditional cane chair set",
+                artisan: {
+                    name: "Ibohal Singh",
+                    experience: "28 years",
+                    location: "Churachandpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/0d/bc/f9/0dbcf9f150225d478811cfb156c4d11f.jpg", alt: "Cane Furniture" }
+                ],
+                historicalSignificance: {
+                    text: "Cane furniture from Manipur is known for its durability and elegant design. It is handcrafted using age-old techniques passed down through generations.",
+                    image: "https://i.pinimg.com/1200x/0d/bc/f9/0dbcf9f150225d478811cfb156c4d11f.jpg"
+                }
+            };
+            products["kouna-craft"] = {
+                title: "Kouna Cushion",
+                price: "₹1,999",
+                description: "Traditional reed cushion",
+                artisan: {
+                    name: "Bina Devi",
+                    experience: "22 years",
+                    location: "Thoubal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/25/65/c2/2565c2968a6f8e9a0f9cdea49f04d079.jpg", alt: "Kouna Cushion" }
+                ],
+                historicalSignificance: {
+                    text: "Kouna cushions are made from water reeds, offering comfort and sustainability. This craft is a staple in Manipuri households and markets.",
+                    image: "https://i.pinimg.com/1200x/25/65/c2/2565c2968a6f8e9a0f9cdea49f04d079.jpg"
+                }
+            };
+            products["lin-necklace"] = {
+                title: "Lin Gold Necklace",
+                price: "₹45,999",
+                description: "Traditional Manipuri bridal necklace",
+                artisan: {
+                    name: "Chaoba Singh",
+                    experience: "35 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/f2/10/5d/f2105d7ba9bcff9c65b639e239aaa50f.jpg", alt: "Lin Gold Necklace" }
+                ],
+                historicalSignificance: {
+                    text: "The Lin necklace is a symbol of marital status and prosperity in Manipuri culture. Crafted in gold, it is an essential part of bridal attire.",
+                    image: "https://i.pinimg.com/736x/f2/10/5d/f2105d7ba9bcff9c65b639e239aaa50f.jpg"
+                }
+            };
+            products["kangsheng"] = {
+                title: "Kangsheng Earrings",
+                price: "₹15,999",
+                description: "Traditional gold earrings",
+                artisan: {
+                    name: "Ibomcha Singh",
+                    experience: "28 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/00/6a/84/006a848734add8e592041a2e7209c165.jpg", alt: "Kangsheng Earrings" }
+                ],
+                historicalSignificance: {
+                    text: "Kangsheng earrings are traditional Manipuri jewelry, often worn during festivals and ceremonies. Their design reflects the region's goldsmithing heritage.",
+                    image: "https://i.pinimg.com/1200x/00/6a/84/006a848734add8e592041a2e7209c165.jpg"
+                }
+            };
+            products["likhai"] = {
+                title: "Likhai Bracelet",
+                price: "₹22,999",
+                description: "Traditional gold bracelet",
+                artisan: {
+                    name: "Tomba Singh",
+                    experience: "25 years",
+                    location: "Thoubal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/f5/7c/c0/f57cc0bb0026ff7ce8ff11ce6cd8e743.jpg", alt: "Likhai Bracelet" }
+                ],
+                historicalSignificance: {
+                    text: "Likhai bracelets are crafted with intricate goldwork, representing status and tradition in Manipuri society.",
+                    image: "https://i.pinimg.com/1200x/f5/7c/c0/f57cc0bb0026ff7ce8ff11ce6cd8e743.jpg"
+                }
+            };
+            products["koklai"] = {
+                title: "Koklai Ring Set",
+                price: "₹18,999",
+                description: "Traditional gold ring set",
+                artisan: {
+                    name: "Ratan Singh",
+                    experience: "20 years",
+                    location: "Bishnupur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/a6/6a/70/a66a702e5a670cc3a94ebff267658ba8.jpg", alt: "Koklai Ring Set" }
+                ],
+                historicalSignificance: {
+                    text: "Koklai rings are part of Manipuri traditional jewelry, often exchanged during important life events and celebrations.",
+                    image: "https://i.pinimg.com/736x/a6/6a/70/a66a702e5a670cc3a94ebff267658ba8.jpg"
+                }
+            };
+            products["khwangsa"] = {
+                title: "Khwangsa Pendant",
+                price: "₹32,999",
+                description: "Traditional gold pendant",
+                artisan: {
+                    name: "Yaima Singh",
+                    experience: "30 years",
+                    location: "Kakching"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/41/a9/61/41a9610681f0dc4e5aa486022674bf6e.jpg", alt: "Khwangsa Pendant" }
+                ],
+                historicalSignificance: {
+                    text: "Khwangsa pendants are worn as a mark of elegance and tradition, showcasing the artistry of Manipuri goldsmiths.",
+                    image: "https://i.pinimg.com/736x/41/a9/61/41a9610681f0dc4e5aa486022674bf6e.jpg"
+                }
+            };
+            products["ngari"] = {
+                title: "Ngari (Fermented Fish)",
+                price: "₹299",
+                description: "Traditional fermented fish condiment",
+                artisan: {
+                    name: "Chaoba Devi",
+                    experience: "25 years",
+                    location: "Moirang"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/54/fc/d0/54fcd05a73dc5b54a5bcefa122e12029.jpg", alt: "Ngari (Fermented Fish)" }
+                ],
+                historicalSignificance: {
+                    text: "Ngari is a staple in Manipuri cuisine, made by fermenting fish. It is used in many traditional dishes and is valued for its unique flavor and nutritional benefits.",
+                    image: "https://i.pinimg.com/1200x/54/fc/d0/54fcd05a73dc5b54a5bcefa122e12029.jpg"
+                }
+            };
+            products["hawaijar"] = {
+                title: "Hawaijar",
+                price: "₹199",
+                description: "Fermented soybean condiment",
+                artisan: {
+                    name: "Ibemhal Devi",
+                    experience: "30 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/f4/94/06/f49406a3c063c203a227fb286c5a0a11.jpg", alt: "Hawaijar" }
+                ],
+                historicalSignificance: {
+                    text: "Hawaijar is a traditional Manipuri fermented soybean product, rich in protein and flavor. It is a key ingredient in local cuisine.",
+                    image: "https://i.pinimg.com/1200x/f4/94/06/f49406a3c063c203a227fb286c5a0a11.jpg"
+                }
+            };
+            products["soibum"] = {
+                title: "Soibum",
+                price: "₹249",
+                description: "Fermented bamboo shoot",
+                artisan: {
+                    name: "Tombi Devi",
+                    experience: "20 years",
+                    location: "Bishnupur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/bd/aa/0d/bdaa0d06c343d464b5d4aa621596945c.jpg", alt: "Soibum" }
+                ],
+                historicalSignificance: {
+                    text: "Soibum is a fermented bamboo shoot delicacy, widely used in Manipuri dishes for its tangy flavor and health benefits.",
+                    image: "https://i.pinimg.com/736x/bd/aa/0d/bdaa0d06c343d464b5d4aa621596945c.jpg"
+                }
+            };
+            products["kangshoi-mix"] = {
+                title: "Kangshoi Mix",
+                price: "₹199",
+                description: "Traditional vegetable stew mix",
+                artisan: {
+                    name: "Memcha Devi",
+                    experience: "22 years",
+                    location: "Thoubal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/31/4b/72/314b724243da34e17ad0ac31cafe8691.jpg", alt: "Kangshoi Mix" }
+                ],
+                historicalSignificance: {
+                    text: "Kangshoi is a healthy vegetable stew, a staple in Manipuri households. The mix of local vegetables and herbs reflects the region's agricultural diversity.",
+                    image: "https://i.pinimg.com/736x/31/4b/72/314b724243da34e17ad0ac31cafe8691.jpg"
+                }
+            };
+            products["eromba-mix"] = {
+                title: "Eromba Mix",
+                price: "₹299",
+                description: "Traditional mashed vegetable mix",
+                artisan: {
+                    name: "Binodini Devi",
+                    experience: "28 years",
+                    location: "Imphal"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/5d/2f/88/5d2f88b509dfe0ea890c33e39b3c218e.jpg", alt: "Eromba Mix" }
+                ],
+                historicalSignificance: {
+                    text: "Eromba is a classic Manipuri dish made by mashing boiled vegetables with fermented fish and chili. It is cherished for its bold flavors and simplicity.",
+                    image: "https://i.pinimg.com/736x/5d/2f/88/5d2f88b509dfe0ea890c33e39b3c218e.jpg"
+                }
+            };
+
+            // --- Bihar ---
+            products["madhubani-painting"] = {
+                title: "Madhubani Painting",
+                price: "₹4,500",
+                description: "Hand-painted Madhubani artwork with natural colors and traditional motifs",
+                artisan: {
+                    name: "Sita Devi",
+                    experience: "35 years",
+                    location: "Madhubani"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/e7/28/95/e72895868f8e54572fab944996f52d0c.jpg", alt: "Madhubani Painting" }
+                ],
+                historicalSignificance: {
+                    text: "Madhubani painting is a world-renowned folk art from Bihar, characterized by intricate patterns and vibrant colors, often depicting mythological and natural themes.",
+                    image: "https://i.pinimg.com/736x/e7/28/95/e72895868f8e54572fab944996f52d0c.jpg"
+                }
+            };
+            products["tikuli-art-piece"] = {
+                title: "Tikuli Art Piece",
+                price: "₹2,500",
+                description: "Handcrafted Tikuli art with intricate designs and gold foil work",
+                artisan: {
+                    name: "Rajesh",
+                    experience: "28 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/19/34/b8/1934b8f256376faeba624e3426824560.jpg", alt: "Tikuli Art" }
+                ],
+                historicalSignificance: {
+                    text: "Tikuli art is a unique form of painting from Bihar, known for its use of vibrant colors and gold foil on glass, often depicting mythological and folk themes.",
+                    image: "https://i.pinimg.com/736x/19/34/b8/1934b8f256376faeba624e3426824560.jpg"
+                }
+            };
+            products["godna-tattoo-art"] = {
+                title: "Godna Tattoo Art",
+                price: "₹3,200",
+                description: "Traditional Godna tattoo art on canvas, showcasing tribal motifs",
+                artisan: {
+                    name: "Lakshmi Devi",
+                    experience: "25 years",
+                    location: "Gaya"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/de/e9/c7/dee9c75926c880330ba3f9c382f36dc5.jpg", alt: "Godna Tattoo Art" }
+                ],
+                historicalSignificance: {
+                    text: "Godna is a traditional tattoo art practiced by tribal communities in Bihar, now also recreated on canvas as a form of folk painting.",
+                    image: "https://i.pinimg.com/736x/de/e9/c7/dee9c75926c880330ba3f9c382f36dc5.jpg"
+                }
+            };
+            products["manjusha-art"] = {
+                title: "Manjusha Art",
+                price: "₹3,800",
+                description: "Ancient Manjusha art depicting mythological stories",
+                artisan: {
+                    name: "Priya Kumari",
+                    experience: "20 years",
+                    location: "Bhagalpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/52/2d/c6/522dc60bd8d4f361fc981d181b22fc05.jpg", alt: "Manjusha Art" }
+                ],
+                historicalSignificance: {
+                    text: "Manjusha art is a narrative folk art from Bihar, traditionally used to illustrate the legend of Bihula-Bishari. Its distinctive border designs and storytelling style make it unique among Indian art forms.",
+                    image: "https://i.pinimg.com/736x/52/2d/c6/522dc60bd8d4f361fc981d181b22fc05.jpg"
+                }
+            };
+            products["sujni-embroidery-art"] = {
+                title: "Sujni Embroidery Art",
+                price: "₹5,500",
+                description: "Hand-embroidered Sujni art with traditional motifs",
+                artisan: {
+                    name: "Meena Devi",
+                    experience: "30 years",
+                    location: "Muzaffarpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/25/ab/8a/25ab8af7bbed775d8be44b4cda1dbbb9.jpg", alt: "Sujni Embroidery Art" }
+                ],
+                historicalSignificance: {
+                    text: "Sujni embroidery is a traditional craft of Bihar, where old saris are transformed into beautiful quilts and wall hangings. The embroidery often tells stories of rural life and social issues.",
+                    image: "https://i.pinimg.com/736x/25/ab/8a/25ab8af7bbed775d8be44b4cda1dbbb9.jpg"
+                }
+            };
+            products["bhagalpuri-silk-saree"] = {
+                title: "Bhagalpuri Silk Saree",
+                price: "₹12,000",
+                description: "Pure Tussar silk saree with traditional motifs",
+                artisan: {
+                    name: "Ramesh Kumar",
+                    experience: "40 years",
+                    location: "Bhagalpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/33/dd/e8/33dde8e0eee632109b664cd876d84962.jpg", alt: "Bhagalpuri Silk" }
+                ],
+                historicalSignificance: {
+                    text: "Bhagalpuri silk, also known as Tussar silk, is a signature textile of Bihar, prized for its natural sheen and durability. Sarees from Bhagalpur are renowned across India for their elegance and craftsmanship.",
+                    image: "https://i.pinimg.com/736x/33/dd/e8/33dde8e0eee632109b664cd876d84962.jpg"
+                }
+            };
+            products["sujni-quilt"] = {
+                title: "Sujni Quilt",
+                price: "₹4,500",
+                description: "Hand-embroidered quilt with traditional motifs",
+                artisan: {
+                    name: "Sunita Devi",
+                    experience: "25 years",
+                    location: "Muzaffarpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/57/28/1b/57281b1c6051e9318751713ab32959b9.jpg", alt: "Sujni Quilt" }
+                ],
+                historicalSignificance: {
+                    text: "Sujni quilts are a traditional craft of Bihar, made by recycling old saris and cloth, and decorated with intricate embroidery that often tells stories of rural life.",
+                    image: "https://i.pinimg.com/736x/57/28/1b/57281b1c6051e9318751713ab32959b9.jpg"
+                }
+            };
+            products["khatwa-applique-work"] = {
+                title: "Khatwa Applique Work",
+                price: "₹3,800",
+                description: "Traditional applique work on fabric",
+                artisan: {
+                    name: "Abdul Rahman",
+                    experience: "30 years",
+                    location: "Gaya"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/9b/b5/20/9bb520f3be7cab580bc07af62dd165ca.jpg", alt: "Khatwa Applique" }
+                ],
+                historicalSignificance: {
+                    text: "Khatwa is a traditional applique technique from Bihar, where fabric pieces are sewn onto a base cloth to create elaborate patterns, often used in tents, canopies, and garments.",
+                    image: "https://i.pinimg.com/736x/9b/b5/20/9bb520f3be7cab580bc07af62dd165ca.jpg"
+                }
+            };
+            products["kasida-embroidery"] = {
+                title: "Kasida Embroidery",
+                price: "₹5,500",
+                description: "Intricate Kasida embroidery on cotton fabric",
+                artisan: {
+                    name: "Fatima Begum",
+                    experience: "35 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/63/8c/21/638c2174aad533c28ee0ddcf1ad45616.jpg", alt: "Kasida Embroidery" }
+                ],
+                historicalSignificance: {
+                    text: "Kasida is a fine embroidery style from Bihar, known for its floral and geometric patterns, often used to decorate garments and home textiles.",
+                    image: "https://i.pinimg.com/736x/63/8c/21/638c2174aad533c28ee0ddcf1ad45616.jpg"
+                }
+            };
+            products["tussar-silk-stole"] = {
+                title: "Tussar Silk Stole",
+                price: "₹2,800",
+                description: "Handwoven Tussar silk stole with traditional borders",
+                artisan: {
+                    name: "Laxmi Devi",
+                    experience: "28 years",
+                    location: "Bhagalpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/96/9e/e0/969ee04779daa717090f2313ae65d427.jpg", alt: "Tussar Silk Stole" }
+                ],
+                historicalSignificance: {
+                    text: "Tussar silk from Bhagalpur is famous for its texture and natural gold color. Stoles and scarves made from this silk are cherished for their elegance and comfort.",
+                    image: "https://i.pinimg.com/736x/96/9e/e0/969ee04779daa717090f2313ae65d427.jpg"
+                }
+            };
+            products["tikuli-jewelry"] = {
+                title: "Tikuli Jewelry Set",
+                price: "₹8,500",
+                description: "Handcrafted Tikuli jewelry with gold foil work",
+                artisan: {
+                    name: "Rajesh Kumar",
+                    experience: "25 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/a1/f2/92/a1f292a73645691a4bc7cc11a02bc5b5.jpg", alt: "Tikuli Jewelry" }
+                ],
+                historicalSignificance: {
+                    text: "Tikuli jewelry is a modern adaptation of Bihar's Tikuli art, blending traditional motifs with contemporary designs. The use of gold foil and vibrant colors makes each piece unique.",
+                    image: "https://i.pinimg.com/736x/a1/f2/92/a1f292a73645691a4bc7cc11a02bc5b5.jpg"
+                }
+            };
+            products["lac-jewelry"] = {
+                title: "Lac Jewelry Set",
+                price: "₹3,200",
+                description: "Traditional lac jewelry with colorful designs",
+                artisan: {
+                    name: "Suresh Kumar",
+                    experience: "20 years",
+                    location: "Gaya"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/a6/a6/14/a6a61444a4511951140102e58fba7cd7.jpg", alt: "Lac Jewelry" }
+                ],
+                historicalSignificance: {
+                    text: "Lac jewelry is a traditional craft of Bihar, made from natural resin and decorated with vibrant colors and mirrors. It is especially popular during festivals and weddings.",
+                    image: "https://i.pinimg.com/736x/a6/a6/14/a6a61444a4511951140102e58fba7cd7.jpg"
+                }
+            };
+            products["silver-filigree"] = {
+                title: "Silver Filigree Set",
+                price: "₹15,000",
+                description: "Intricate silver filigree work jewelry",
+                artisan: {
+                    name: "Mohammad Ali",
+                    experience: "35 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/b5/a6/b6/b5a6b6ebb51010dc3635549583f70dc5.jpg", alt: "Silver Filigree" }
+                ],
+                historicalSignificance: {
+                    text: "Silver filigree is a delicate jewelry art form, where fine silver wires are twisted and soldered to create intricate patterns. Bihar's artisans are renowned for their skill in this craft.",
+                    image: "https://i.pinimg.com/736x/b5/a6/b6/b5a6b6ebb51010dc3635549583f70dc5.jpg"
+                }
+            };
+            products["terracotta-jewelry"] = {
+                title: "Terracotta Jewelry",
+                price: "₹1,800",
+                description: "Handcrafted terracotta jewelry with traditional motifs",
+                artisan: {
+                    name: "Ram Kumar",
+                    experience: "15 years",
+                    location: "Nalanda"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/ac/38/b9/ac38b9eb16501a7015ccb0d06d753678.jpg", alt: "Terracotta Jewelry" }
+                ],
+                historicalSignificance: {
+                    text: "Terracotta jewelry is made from natural clay and is a traditional craft in Bihar, known for its earthy appeal and intricate designs.",
+                    image: "https://i.pinimg.com/736x/ac/38/b9/ac38b9eb16501a7015ccb0d06d753678.jpg"
+                }
+            };
+            products["beaded-jewelry"] = {
+                title: "Beaded Jewelry Set",
+                price: "₹2,500",
+                description: "Modern beaded jewelry with traditional patterns",
+                artisan: {
+                    name: "Priya Singh",
+                    experience: "12 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/6b/00/8d/6b008d7e4cf626fb6f410c470b490e8a.jpg", alt: "Beaded Jewelry" }
+                ],
+                historicalSignificance: {
+                    text: "Beaded jewelry in Bihar combines modern aesthetics with traditional patterns, making it popular among younger generations.",
+                    image: "https://i.pinimg.com/736x/6b/00/8d/6b008d7e4cf626fb6f410c470b490e8a.jpg"
+                }
+            };
+            products["stone-carved-buddha"] = {
+                title: "Stone Carved Buddha",
+                price: "₹4,999",
+                description: "Hand-carved stone Buddha statue",
+                artisan: {
+                    name: "Rajesh Kumar",
+                    experience: "30 years",
+                    location: "Gaya"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/b0/45/e8/b045e857912f90063c43b8a347322ee3.jpg", alt: "Stone Carving" }
+                ],
+                historicalSignificance: {
+                    text: "Stone carving is an ancient craft in Bihar, especially in Gaya, where artisans create religious idols and sculptures with remarkable skill.",
+                    image: "https://i.pinimg.com/736x/b0/45/e8/b045e857912f90063c43b8a347322ee3.jpg"
+                }
+            };
+            products["bamboo-decorative-set"] = {
+                title: "Bamboo Decorative Set",
+                price: "₹3,500",
+                description: "Handcrafted bamboo decorative items",
+                artisan: {
+                    name: "Sunil Kumar",
+                    experience: "25 years",
+                    location: "Madhubani"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/c8/38/09/c83809fc9693df1c14932d7537800c8a.jpg", alt: "Bamboo Craft" }
+                ],
+                historicalSignificance: {
+                    text: "Bamboo craft is a traditional art in Bihar, with artisans creating decorative and utility items from locally sourced bamboo.",
+                    image: "https://i.pinimg.com/736x/c8/38/09/c83809fc9693df1c14932d7537800c8a.jpg"
+                }
+            };
+            products["pottery-set"] = {
+                title: "Traditional Pottery Set",
+                price: "₹2,800",
+                description: "Handcrafted pottery with traditional designs",
+                artisan: {
+                    name: "Ram Prasad",
+                    experience: "35 years",
+                    location: "Nalanda"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/68/92/3d/68923d350dd03accfb0d46933ab15ac9.jpg", alt: "Pottery" }
+                ],
+                historicalSignificance: {
+                    text: "Pottery is a time-honored craft in Bihar, with artisans shaping clay into beautiful and functional items for daily use and rituals.",
+                    image: "https://i.pinimg.com/736x/68/92/3d/68923d350dd03accfb0d46933ab15ac9.jpg"
+                }
+            };
+            products["cane-furniture-set"] = {
+                title: "Cane Furniture Set",
+                price: "₹1,500",
+                description: "Handcrafted cane furniture with traditional patterns",
+                artisan: {
+                    name: "Mohan Kumar",
+                    experience: "28 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/07/3a/98/073a98d2c07361982bd6757f6c6bd806.jpg", alt: "Cane Work" }
+                ],
+                historicalSignificance: {
+                    text: "Cane work is a traditional craft in Bihar, with artisans weaving furniture and baskets from cane and reed.",
+                    image: "https://i.pinimg.com/1200x/07/3a/98/073a98d2c07361982bd6757f6c6bd806.jpg"
+                }
+            };
+            products["paper-mache-bihar"] = {
+                title: "Paper Mache Decor",
+                price: "₹1,800",
+                description: "Colorful paper mache decorative items",
+                artisan: {
+                    name: "Anita Devi",
+                    experience: "20 years",
+                    location: "Muzaffarpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/7f/31/c9/7f31c9bc5f454843a8c75000c77ad964.jpg", alt: "Paper Mache" }
+                ],
+                historicalSignificance: {
+                    text: "Paper mache is a vibrant craft in Bihar, with artisans molding paper pulp into decorative items for festivals and home decor.",
+                    image: "https://i.pinimg.com/736x/7f/31/c9/7f31c9bc5f454843a8c75000c77ad964.jpg"
+                }
+            };
+            products["litti-chokha"] = {
+                title: "Litti Chokha Set",
+                price: "₹450",
+                description: "Traditional Bihari litti with chokha and chutney",
+                artisan: {
+                    name: "Ram Kumar",
+                    experience: "25 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/ee/46/21/ee462161b26540ebb3183a11c678de07.jpg", alt: "Litti Chokha" }
+                ],
+                historicalSignificance: {
+                    text: "Litti Chokha is Bihar's signature dish, made from roasted wheat balls stuffed with spiced gram flour and served with mashed vegetables. It is a symbol of the state's rustic culinary heritage.",
+                    image: "https://i.pinimg.com/736x/ee/46/21/ee462161b26540ebb3183a11c678de07.jpg"
+                }
+            };
+            products["silao-khaja"] = {
+                title: "Silao Khaja",
+                price: "₹350",
+                description: "Crispy layered sweet from Silao",
+                artisan: {
+                    name: "Suresh Kumar",
+                    experience: "30 years",
+                    location: "Nalanda"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/736x/c6/53/50/c65350700ff449617da8e9e42cb4ba00.jpg", alt: "Khaja" }
+                ],
+                historicalSignificance: {
+                    text: "Silao Khaja is a famous sweet from Bihar, known for its crisp, multi-layered texture and is a must-have during festivals.",
+                    image: "https://i.pinimg.com/736x/c6/53/50/c65350700ff449617da8e9e42cb4ba00.jpg"
+                }
+            };
+            products["thekua"] = {
+                title: "Thekua",
+                price: "₹280",
+                description: "Traditional sweet cookies for Chhath Puja",
+                artisan: {
+                    name: "Lakshmi Devi",
+                    experience: "20 years",
+                    location: "Gaya"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/63/e6/6a/63e66a35a7f43e28266740aefd9308e8.jpg", alt: "Thekua" }
+                ],
+                historicalSignificance: {
+                    text: "Thekua is a traditional sweet from Bihar, made during Chhath Puja. It is a deep-fried cookie made from wheat flour, jaggery, and ghee.",
+                    image: "https://i.pinimg.com/1200x/63/e6/6a/63e66a35a7f43e28266740aefd9308e8.jpg"
+                }
+            };
+            products["malpua"] = {
+                title: "Malpua with Rabri",
+                price: "₹320",
+                description: "Traditional sweet pancake with thickened milk",
+                artisan: {
+                    name: "Rajesh Kumar",
+                    experience: "22 years",
+                    location: "Patna"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/27/31/c3/2731c322b5f204658d2f2e3326e82728.jpg", alt: "Malpua" }
+                ],
+                historicalSignificance: {
+                    text: "Malpua is a classic dessert in Bihar, made from flour, sugar, and milk, and served with creamy rabri. It is a festive treat enjoyed during Holi and other celebrations.",
+                    image: "https://i.pinimg.com/1200x/27/31/c3/2731c322b5f204658d2f2e3326e82728.jpg"
+                }
+            };
+            products["chana-ghugni"] = {
+                title: "Chana Ghugni",
+                price: "₹180",
+                description: "Spicy black chickpea curry",
+                artisan: {
+                    name: "Sunita Devi",
+                    experience: "18 years",
+                    location: "Muzaffarpur"
+                },
+                images: [
+                    { url: "https://i.pinimg.com/1200x/6a/ba/e7/6abae764021ba15a2b0e847d05068be1.jpg", alt: "Chana Ghugni" }
+                ],
+                historicalSignificance: {
+                    text: "Chana Ghugni is a popular street food in Bihar, made from black chickpeas cooked with spices. It is enjoyed as a snack or side dish across the state.",
+                    image: "https://i.pinimg.com/1200x/6a/ba/e7/6abae764021ba15a2b0e847d05068be1.jpg"
+                }
+            };
+
+            const product = products[productId];
+            if (!product) {
+                document.getElementById('productTitle').textContent = 'Product Not Found';
+                document.getElementById('productPrice').textContent = '';
+                document.getElementById('productDescription').textContent = '';
+                document.getElementById('artisanName').textContent = '';
+                document.getElementById('artisanExperience').textContent = '';
+                document.getElementById('artisanLocation').textContent = '';
+                document.getElementById('mainImage').src = '';
+                document.getElementById('historicalText').textContent = '';
+                document.getElementById('historicalImage').src = '';
+                document.querySelector('.thumbnail-grid').innerHTML = '';
+                return;
+            }
+
+            document.getElementById('productTitle').textContent = product.title;
+            document.getElementById('productPrice').textContent = product.price;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('artisanName').textContent = `Artisan: ${product.artisan.name}`;
+            document.getElementById('artisanExperience').textContent = `Experience: ${product.artisan.experience}`;
+            document.getElementById('artisanLocation').textContent = `Location: ${product.artisan.location}`;
+
+            // Set up product images
+            productImages = product.images;
+            currentImageIndex = 0;
+            updateImageGallery();
+
+            // Set historical content
+            document.getElementById('historicalText').textContent = product.historicalSignificance.text;
+            document.getElementById('historicalImage').src = product.historicalSignificance.image;
+        }
+
+        // Function to update the image gallery
+        function updateImageGallery() {
+            const mainImage = document.getElementById('mainImage');
+            const thumbnailGrid = document.querySelector('.thumbnail-grid');
+            
+            // Clear existing thumbnails
+            thumbnailGrid.innerHTML = '';
+            
+            // Set main image
+            mainImage.src = productImages[currentImageIndex].url;
+            mainImage.alt = productImages[currentImageIndex].alt;
+            
+            // Create thumbnails
+            productImages.forEach((image, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = image.url;
+                thumbnail.alt = image.alt;
+                thumbnail.className = `thumbnail ${index === currentImageIndex ? 'active' : ''}`;
+                thumbnail.onclick = () => changeImage(index);
+                thumbnailGrid.appendChild(thumbnail);
+            });
+        }
+
+        // Function to change image
+        function changeImage(index) {
+            currentImageIndex = index;
+            updateImageGallery();
+        }
+
+        // Function to navigate images
+        function navigateImage(direction) {
+            currentImageIndex = (currentImageIndex + direction + productImages.length) % productImages.length;
+            updateImageGallery();
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                navigateImage(-1);
+            } else if (e.key === 'ArrowRight') {
+                navigateImage(1);
+            }
+        });
+
+        // Function to show cart notification
+        function showCartNotification() {
+            const notification = document.getElementById('cartNotification');
+            notification.classList.add('show');
+            
+            // Hide notification after 3 seconds
+            clearTimeout(cartTimeout);
+            cartTimeout = setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Function to toggle mini cart
+        function toggleMiniCart() {
+            const miniCart = document.getElementById('miniCart');
+            miniCart.classList.toggle('show');
+        }
+
+        // Function to update mini cart
+        function updateMiniCart() {
+            const miniCartItems = document.getElementById('miniCartItems');
+            const miniCartTotal = document.getElementById('miniCartTotal');
+            
+            miniCartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'mini-cart-item';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="mini-cart-item-image">
+                    <div class="mini-cart-item-details">
+                        <div class="mini-cart-item-title">${item.title}</div>
+                        <div class="mini-cart-item-price">₹${item.price.toLocaleString()}</div>
+                        <div class="mini-cart-item-quantity">Quantity: ${item.quantity}</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                miniCartItems.appendChild(itemElement);
+            });
+
+            miniCartTotal.textContent = `₹${total.toLocaleString()}`;
+        }
+
+        // Function to add to cart
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const button = document.querySelector('.add-to-cart-btn');
+            
+            if (quantity < 1) {
+                alert('Please select a valid quantity');
+                return;
+            }
+
+            // Add loading state
+            button.classList.add('loading');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+
+            // Simulate API call
+            setTimeout(() => {
+                const product = {
+                    id: new URLSearchParams(window.location.search).get('id'),
+                    title: document.getElementById('productTitle').textContent,
+                    price: parseInt(document.getElementById('productPrice').textContent.replace(/[^0-9]/g, '')),
+                    quantity: quantity,
+                    image: document.getElementById('mainImage').src
+                };
+
+                // Add to cart array
+                cart.push(product);
+
+                // Update UI
+                button.classList.remove('loading');
+                button.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+                
+                // Show notification and mini cart
+                showCartNotification();
+                updateMiniCart();
+                toggleMiniCart();
+
+                // Reset quantity
+                document.getElementById('quantity').value = 1;
+            }, 1000);
+        }
+
+        // Function to remove item from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateMiniCart();
+            
+            if (cart.length === 0) {
+                toggleMiniCart();
+            }
+        }
+
+        // Function to view cart
+        function viewCart() {
+            // Redirect to cart page
+            window.location.href = 'cart.html';
+        }
+
+        // Function to checkout
+        function checkout() {
+            // Redirect to checkout page
+            window.location.href = 'checkout.html';
+        }
+
+        // Close mini cart when clicking outside
+        document.addEventListener('click', function(e) {
+            const miniCart = document.getElementById('miniCart');
+            const addToCartBtn = document.querySelector('.add-to-cart-btn');
+            
+            if (!miniCart.contains(e.target) && !addToCartBtn.contains(e.target)) {
+                miniCart.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html> 

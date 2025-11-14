@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goa - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/goa.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;  /* Dark Blue */
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+            font-size: 1rem;
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 4rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .artisan-info {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .artisan-info p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .artisan-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 4rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(230, 126, 34, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(44, 62, 80, 0.1));
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(230, 126, 34, 0.15);
+            border-color: rgba(230, 126, 34, 0.3);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #E67E22;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <div class="logo-circle">
+                        <span>S</span>
+                    </div>
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Goa</h1>
+            <p>Discover the rich cultural heritage of Goa, from its vibrant Portuguese-influenced art to unique handicrafts.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Experience Goa's unique blend of Indian and Portuguese artistic traditions. From the vibrant Azulejos tile art to the intricate shell crafts, each art form reflects the state's rich cultural heritage. The traditional folk paintings and church art showcase the harmonious fusion of Eastern and Western influences that define Goan culture.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Celebrate Goa's vibrant festivals, from the world-famous Carnival to the colorful Shigmo festival. The Feast of St. Francis Xavier brings together people of all faiths, while the Bonderam festival on Divar Island showcases traditional flag processions. The Sao Joao festival celebrates monsoon with traditional boat parades and music.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Discover Goa's rich historical legacy, from ancient Hindu temples to Portuguese colonial architecture. The state's heritage spans centuries, showcasing a unique blend of Indian and European influences. The UNESCO World Heritage sites of Old Goa's churches and convents stand as magnificent examples of this cultural fusion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Goa through its unique blend of Indian and Portuguese influences.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Azulejos Tile Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/50/7f/85/507f85eb7d143f941995880d5ae593e9.jpg" alt="Azulejos Tile Art">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Azulejos Tile Art</h3>
+                        <div class="product-price">₹1,599</div>
+                        <p class="product-description">Traditional Portuguese-style ceramic tile art, hand-painted with intricate patterns and scenes from Goan life.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Maria Fernandes, Panaji</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Goan Folk Painting -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/a8/bf/99/a8bf9919f4f8f3db84bee413e339b78b.jpg" alt="Goan Folk Painting">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Goan Folk Painting</h3>
+                        <div class="product-price">₹1,200</div>
+                        <p class="product-description">Traditional Goan folk painting depicting village life and festivals, created using natural colors and traditional techniques.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Antonio D'Souza, Margao</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Church Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/93/20/17/932017fcdfaf6c27dbee865b7447f468.jpg" alt="Church Art">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Church Art</h3>
+                        <div class="product-price">₹699</div>
+                        <p class="product-description">Hand-painted religious art inspired by Goan churches, featuring traditional Christian motifs and Portuguese influences.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: John Pereira, Old Goa</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shell Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/c8/a0/7f/c8a07f853abfd948b9f4cf194f309a91.jpg" alt="Shell Art">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Shell Art</h3>
+                        <div class="product-price">₹1,800</div>
+                        <p class="product-description">Intricate shell art depicting Goan coastal life, created using locally sourced seashells and traditional techniques.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Lina Rodrigues, Vasco</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carnival Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/3e/d9/46/3ed94672f7bb54b6f7c5b584fadacb15.jpg" alt="Carnival Art">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Carnival Art</h3>
+                        <div class="product-price">₹999</div>
+                        <p class="product-description">Vibrant artwork celebrating Goa's famous Carnival festival, featuring colorful masks and festive scenes.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Carlos Menezes, Mapusa</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Discover Goa's unique textile traditions, from traditional Kunbi sarees to Portuguese-influenced embroidery.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Kunbi Saree -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/a7/18/0d/a7180d6a241cf530147ab1c4ec85b70e.jpg" alt="Kunbi Saree">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kunbi Saree</h3>
+                        <div class="product-price">₹3,999</div>
+                        <p class="product-description">Traditional handwoven Kunbi saree with distinctive red and white checks, representing Goa's tribal heritage.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Maria D'Souza, Pernem</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portuguese Embroidery -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/06/66/08/066608671374b48e622655c49d5d9680.jpg" alt="Portuguese Embroidery">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Portuguese Embroidery</h3>
+                        <div class="product-price">₹2,999</div>
+                        <p class="product-description">Hand-embroidered table linen featuring traditional Portuguese patterns and motifs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Lourdes Fernandes, Panaji</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feni Print Stole -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/b3/61/1e/b3611e0a61bd5cc6f6217190efe4acc3.jpg" alt="Feni Print Stole">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Feni Print Stole</h3>
+                        <div class="product-price">₹2,200</div>
+                        <p class="product-description">Hand-printed stole featuring traditional Goan motifs inspired by the Feni distillation process.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Anita Pereira, Margao</p>
+                            <p>Experience: 20 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Church Lace -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/66/df/41/66df415cf0af3c20912beb29af8cadc7.jpg" alt="Church Lace">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Church Lace</h3>
+                        <div class="product-price">₹3,500</div>
+                        <p class="product-description">Handcrafted lace work inspired by Goan church architecture, perfect for home decor.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Teresa Rodrigues, Old Goa</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carnival Print Fabric -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/9b/77/3e/9b773e363829aec48f7cda7566794cbf.jpg" alt="Carnival Print Fabric">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Carnival Print Fabric</h3>
+                        <div class="product-price">₹1,800</div>
+                        <p class="product-description">Vibrant hand-printed fabric featuring Carnival festival motifs and colors.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Carlos Menezes, Mapusa</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Jewelry</h2>
+                <p>Explore Goa's exquisite jewelry traditions, from Portuguese-inspired designs to traditional tribal pieces.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Portuguese Filigree Necklace -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/4a/21/6d/4a216d2b5b67a0fb8af69f464dd270c9.jpg" alt="Portuguese Filigree Necklace">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Portuguese Filigree Necklace</h3>
+                        <div class="product-price">₹1,299</div>
+                        <p class="product-description">Intricate silver filigree necklace with Portuguese-inspired patterns and motifs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Manuel D'Souza, Panaji</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tribal Silver Earrings -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/f5/9b/2d/f59b2d3ba5121372d35f4069a3f846a0.jpg" alt="Tribal Silver Earrings">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tribal Silver Earrings</h3>
+                        <div class="product-price">₹599</div>
+                        <p class="product-description">Handcrafted silver earrings featuring traditional tribal designs from Goa.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ramesh Gaonkar, Pernem</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shell Jewelry Set -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/77/e9/c5/77e9c50eff6cbf2e67dbdb19ea45be70.jpg" alt="Shell Jewelry Set">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Shell Jewelry Set</h3>
+                        <div class="product-price">₹399</div>
+                        <p class="product-description">Elegant jewelry set made from locally sourced seashells and silver.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Lina Rodrigues, Vasco</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Church Bell Pendant -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/22/47/fe/2247fe6fbbfafb693eb988a3a549c397.jpg" alt="Church Bell Pendant">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Church Bell Pendant</h3>
+                        <div class="product-price">₹299</div>
+                        <p class="product-description">Silver pendant inspired by Goan church bells, featuring intricate detailing.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: John Pereira, Old Goa</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carnival Mask Brooch -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/b5/6a/d9/b56ad9cf8b99e9fdbf0e18ad1ecd26dc.jpg" alt="Carnival Mask Brooch">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Carnival Mask Brooch</h3>
+                        <div class="product-price">₹899</div>
+                        <p class="product-description">Silver brooch featuring a miniature Carnival mask design.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Carlos Menezes, Mapusa</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Discover Goa's unique handicrafts, from traditional wooden furniture to contemporary coastal decor.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Portuguese Style Cabinet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/6f/da/07/6fda07498c964ff0300ef634d4552048.jpg" alt="Portuguese Style Cabinet">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Portuguese Style Cabinet</h3>
+                        <div class="product-price">₹6,999</div>
+                        <p class="product-description">Handcrafted wooden cabinet with traditional Portuguese design and carvings.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Manuel Fernandes, Panaji</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shell Wind Chime -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/11/9e/c0/119ec0053df224329367733c79f7b8a1.jpg" alt="Shell Wind Chime">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Shell Wind Chime</h3>
+                        <div class="product-price">₹1,800</div>
+                        <p class="product-description">Musical wind chime made from locally sourced seashells and bamboo.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Lina Rodrigues, Vasco</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Church Bell Replica -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/f4/68/bf/f468bf884308f48ac32e6acf64beb46d.jpg" alt="Church Bell Replica">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Church Bell Replica</h3>
+                        <div class="product-price">₹1,299</div>
+                        <p class="product-description">Miniature replica of a traditional Goan church bell, handcrafted in brass.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: John Pereira, Old Goa</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carnival Mask -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/bb/cf/a2/bbcfa244f963a7b9b27739557d9acbc6.jpg" alt="Carnival Mask">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Carnival Mask</h3>
+                        <div class="product-price">₹999</div>
+                        <p class="product-description">Hand-painted Carnival mask made from papier-mâché with traditional designs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Carlos Menezes, Mapusa</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coconut Shell Bowl -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/bd/86/28/bd862827936a89ec2c7ba71ab3ae4128.jpg" alt="Coconut Shell Bowl">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Coconut Shell Bowl</h3>
+                        <div class="product-price">₹699</div>
+                        <p class="product-description">Handcrafted bowl made from coconut shell with traditional Goan carvings.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ramesh Gaonkar, Pernem</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Food</h2>
+                <p>Savor the authentic flavors of Goa's traditional cuisine, from spicy seafood to Portuguese-inspired sweets.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Fish Curry Rice -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/9d/b7/81/9db78176b1835bba74836e2745c5f1ed.jpg" alt="Fish Curry Rice">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fish Curry Rice</h3>
+                        <div class="product-price">₹350</div>
+                        <p class="product-description">Traditional Goan fish curry with coconut milk and spices, served with steamed rice.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Maria Fernandes, Panaji</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bebinca -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/68/fa/51/68fa51b486e56186058b6bd051630988.jpg" alt="Bebinca">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bebinca</h3>
+                        <div class="product-price">₹450</div>
+                        <p class="product-description">Traditional Goan layered dessert made with coconut milk, eggs, and sugar.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Lourdes Rodrigues, Margao</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prawn Balchao -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/0f/e5/a2/0fe5a2867ff96289998d4d994938a321.jpg" alt="Prawn Balchao">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Prawn Balchao</h3>
+                        <div class="product-price">₹400</div>
+                        <p class="product-description">Spicy prawn pickle made with traditional Goan spices and vinegar.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Antonio D'Souza, Vasco</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sorpotel -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/96/c5/f2/96c5f2d0300a6bf2d5b499fe9f9ac396.jpg" alt="Sorpotel">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Sorpotel</h3>
+                        <div class="product-price">₹380</div>
+                        <p class="product-description">Traditional Goan pork dish with spicy gravy, a Portuguese-influenced delicacy.</p>
+                        <div class="artisan-info">
+                            <p>Chef: John Pereira, Old Goa</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dodol -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/e9/f9/ca/e9f9ca76a8e668742b34f796e0fbfbc8.jpg" alt="Dodol">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Dodol</h3>
+                        <div class="product-price">₹300</div>
+                        <p class="product-description">Traditional Goan sweet made with coconut milk, jaggery, and rice flour.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Teresa Fernandes, Mapusa</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/cart.js"></script>
+</body>
+</html> 

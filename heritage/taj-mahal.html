@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taj Mahal - Heritage Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Rozha+One&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .heritage-article-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .heritage-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .heritage-title {
+            font-family: 'Rozha One', serif;
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .heritage-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .heritage-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .main-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 0.5rem;
+        }
+
+        .fact-box {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .fact-box h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .fact-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .fact-box li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .fact-box li:before {
+            content: "•";
+            color: #e74c3c;
+            position: absolute;
+            left: 0;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            border-left: 4px solid #e74c3c;
+            background: #f8f9fa;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .heritage-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .heritage-title {
+                font-size: 2.5rem;
+            }
+            
+            .heritage-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heritage-article-container">
+        <div class="heritage-header">
+            <h1 class="heritage-title">Taj Mahal</h1>
+            <div class="heritage-meta">
+                <span>📍 Agra, Uttar Pradesh</span>
+                <span>🏛️ UNESCO World Heritage Site</span>
+                <span>⏳ Built 1632-1653</span>
+            </div>
+        </div>
+
+        <img src="../images/heritage/taj-mahal.jpg" alt="Taj Mahal" class="heritage-image">
+
+        <div class="heritage-content">
+            <div class="main-content">
+                <h2 class="section-title">A Monument of Eternal Love</h2>
+                <p>The Taj Mahal, often described as the "crown of palaces," stands as a testament to eternal love and architectural brilliance. Built by the Mughal Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal, this magnificent structure has captivated visitors for centuries with its perfect symmetry, intricate marble inlay work, and harmonious proportions.</p>
+
+                <div class="quote">
+                    "The Taj Mahal rises above the banks of the river like a solitary tear suspended on the cheek of time."
+                </div>
+
+                <h2 class="section-title">Historical Background</h2>
+                <p>The story of the Taj Mahal is deeply intertwined with the romance and tragedy of Shah Jahan and Mumtaz Mahal. Mumtaz died in 1631 during childbirth, and the grief-stricken emperor vowed to build a mausoleum that would be unparalleled in its beauty. The site chosen was on the banks of the Yamuna River, providing a serene backdrop for the monument.</p>
+
+                <h2 class="section-title">Architectural Marvel</h2>
+                <p>The Taj Mahal is renowned for its perfect symmetry, intricate marble inlay work, and harmonious proportions. The central dome rises to a height of 73 meters and is flanked by four slender minarets. The entire structure is clad in white marble that reflects hues according to the time of day and season. The complex also includes a mosque, a guest house, and extensive gardens laid out in the charbagh (Persian-style quadrilateral) pattern.</p>
+
+                <h2 class="section-title">Symbolism and Artistry</h2>
+                <p>The monument is adorned with exquisite calligraphy, floral motifs, and semi-precious stones inlaid into the marble. The verses from the Quran inscribed on the entrance and the delicate pietra dura work are testaments to the artistic achievements of the Mughal era. The Taj Mahal's design incorporates elements from Persian, Islamic, and Indian architectural styles, making it a unique synthesis of cultural influences.</p>
+
+                <h2 class="section-title">Conservation and Legacy</h2>
+                <p>Over the centuries, the Taj Mahal has faced threats from pollution, environmental factors, and human activity. Conservation efforts have been ongoing to preserve its pristine beauty for future generations. The monument was designated a UNESCO World Heritage Site in 1983 and continues to attract millions of visitors annually, making it one of the most visited tourist attractions in the world.</p>
+            </div>
+
+            <div class="sidebar">
+                <div class="fact-box">
+                    <h3>Quick Facts</h3>
+                    <ul>
+                        <li>Construction Period: 1632-1653</li>
+                        <li>Architect: Ustad Ahmad Lahauri</li>
+                        <li>Materials: White marble, red sandstone</li>
+                        <li>Height: 73 meters (240 ft)</li>
+                        <li>UNESCO Status: World Heritage Site since 1983</li>
+                    </ul>
+                </div>
+
+                <div class="fact-box">
+                    <h3>Interesting Facts</h3>
+                    <ul>
+                        <li>The Taj Mahal changes color depending on the light and time of day</li>
+                        <li>Over 20,000 workers and 1,000 elephants were involved in construction</li>
+                        <li>The minarets are slightly tilted outward for earthquake protection</li>
+                        <li>The complex is perfectly symmetrical except for the tombs</li>
+                        <li>It took 22 years to complete the entire complex</li>
+                    </ul>
+                </div>
+
+                <div class="fact-box">
+                    <h3>Best Time to Visit</h3>
+                    <ul>
+                        <li>October to March: Pleasant weather</li>
+                        <li>Early morning: Best for photography</li>
+                        <li>Full moon nights: Special night viewing</li>
+                        <li>Avoid: Summer months (April-June)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html> 

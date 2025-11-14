@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/punjab.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+            font-size: 1rem;
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Category Section Styling */
+        .category-section {
+            padding: 8rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 2rem auto 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Cultural Info Section Styling */
+        .cultural-info {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Product Grid Styling */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        .artisan-info {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--background-light);
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .artisan-info p {
+            margin: 0.3rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .state-header {
+                height: auto;
+                padding: 8rem 0;
+            }
+
+            .state-header h1 {
+                font-size: 3rem;
+            }
+
+            .state-header p {
+                font-size: 1.2rem;
+            }
+
+            .state-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .category-nav ul {
+                gap: 1rem;
+            }
+
+            .category-nav a {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .product-info {
+                padding: 2rem;
+            }
+
+            .product-title {
+                font-size: 1.4rem;
+            }
+
+            .product-price {
+                font-size: 1.6rem;
+            }
+
+            .cultural-card {
+                padding: 2rem;
+            }
+
+            .cultural-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Punjab</h1>
+            <p>Experience the rich cultural heritage of Punjab through its traditional crafts and products.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Discover the rich artistic heritage of Punjab, from vibrant Phulkari embroidery to intricate Thikri mirror work, showcasing the state's unique cultural expressions.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Experience the vibrant celebrations of Baisakhi, Lohri, and Maghi that showcase Punjab's traditions, dance, music, and cultural customs throughout the year.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Learn about Punjab's rich heritage, from the Golden Temple to its martial arts traditions, preserved through generations of skilled artisans and traditional practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Punjab through its diverse art forms.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Phulkari Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=phulkari-art" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/art/phulkari1.jpg" alt="Phulkari Art">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Phulkari Wall Art</h3>
+                            <div class="product-price">₹15,500</div>
+                            <p class="product-description">Traditional Phulkari embroidery art</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Harpreet Kaur, Patiala</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'phulkari-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Thikri Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=thikri-art" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/art/thikri1.jpg" alt="Thikri Art">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Thikri Mirror Work</h3>
+                            <div class="product-price">₹8,500</div>
+                            <p class="product-description">Traditional mirror mosaic art</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Gurpreet Singh, Amritsar</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'thikri-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Miniature Painting -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=miniature-painting" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/art/miniature1.jpg" alt="Miniature Painting">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Punjabi Miniature</h3>
+                            <div class="product-price">₹12,500</div>
+                            <p class="product-description">Traditional miniature painting</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Manjit Singh, Kapurthala</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'miniature-painting')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tilla Work -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tilla-work" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/art/tilla1.jpg" alt="Tilla Work">
+                            <div class="product-badge">Cultural</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tilla Embroidery Art</h3>
+                            <div class="product-price">₹18,500</div>
+                            <p class="product-description">Traditional gold wire embroidery</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajinder Kaur, Jalandhar</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tilla-work')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Pichwai Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=pichwai-art" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/art/pichwai1.jpg" alt="Pichwai Art">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Punjabi Pichwai</h3>
+                            <div class="product-price">₹22,500</div>
+                            <p class="product-description">Traditional religious painting</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Balwinder Singh, Ludhiana</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'pichwai-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Experience the exquisite handloom traditions of Punjab, from Phulkari to Patiala Salwar.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Phulkari Dupatta -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=phulkari-dupatta" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/textiles/phulkari1.jpg" alt="Phulkari Dupatta">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Phulkari Dupatta</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional Phulkari embroidered dupatta</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Baljinder Kaur, Bathinda</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'phulkari-dupatta')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Patiala Salwar -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=patiala-salwar" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/textiles/patiala1.jpg" alt="Patiala Salwar">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Patiala Salwar Set</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional Patiala style suit</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Manpreet Kaur, Patiala</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'patiala-salwar')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Punjabi Juti -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=punjabi-juti" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/textiles/juti1.jpg" alt="Punjabi Juti">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Embroidered Juti</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Traditional Punjabi footwear</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Surjit Singh, Amritsar</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'punjabi-juti')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Paranda -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=paranda" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/textiles/paranda1.jpg" alt="Paranda">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Paranda</h3>
+                            <div class="product-price">₹999</div>
+                            <p class="product-description">Traditional hair accessory</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Paramjit Kaur, Jalandhar</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'paranda')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Phulkari Shawl -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=phulkari-shawl" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/textiles/shawl1.jpg" alt="Phulkari Shawl">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Phulkari Shawl</h3>
+                            <div class="product-price">₹15,999</div>
+                            <p class="product-description">Traditional embroidered shawl</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kulwinder Kaur, Ludhiana</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'phulkari-shawl')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Explore unique handicrafts from Punjab, including traditional crafts and decorative items.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Brass Utensils -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=brass-utensils" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/handicrafts/brass1.jpg" alt="Brass Utensils">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Brass Set</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Traditional brass utensil set</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Balwant Singh, Amritsar</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'brass-utensils')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Wooden Khanda -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=wooden-khanda" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/handicrafts/khanda1.jpg" alt="Wooden Khanda">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Wooden Khanda</h3>
+                            <div class="product-price">₹3,499</div>
+                            <p class="product-description">Hand-carved wooden Khanda</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kuldeep Singh, Anandpur Sahib</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'wooden-khanda')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Durrie -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=durrie" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/handicrafts/durrie1.jpg" alt="Durrie">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Punjabi Durrie</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Traditional cotton durrie</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Jagir Singh, Bathinda</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'durrie')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Charkha -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=charkha" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/handicrafts/charkha1.jpg" alt="Charkha">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Decorative Charkha</h3>
+                            <div class="product-price">₹5,999</div>
+                            <p class="product-description">Traditional spinning wheel</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Harnam Singh, Ludhiana</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'charkha')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Punjabi Mudha -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=mudha" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/handicrafts/mudha1.jpg" alt="Punjabi Mudha">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Mudha</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Traditional woven stool</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Gurbachan Singh, Jalandhar</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'mudha')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Jewelry</h2>
+                <p>Discover exquisite Punjabi jewelry pieces, crafted with traditional techniques.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Kundan Set -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kundan-set" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/jewelry/kundan1.jpg" alt="Kundan Set">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kundan Bridal Set</h3>
+                            <div class="product-price">₹35,999</div>
+                            <p class="product-description">Traditional Kundan jewelry set</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Amarjit Singh, Amritsar</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kundan-set')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Polki Set -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=polki-set" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/jewelry/polki1.jpg" alt="Polki Set">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Polki Jewelry Set</h3>
+                            <div class="product-price">₹45,999</div>
+                            <p class="product-description">Traditional Polki necklace set</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajinder Singh, Patiala</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'polki-set')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Jadau Set -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=jadau-set" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/jewelry/jadau1.jpg" alt="Jadau Set">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Jadau Jewelry Set</h3>
+                            <div class="product-price">₹52,999</div>
+                            <p class="product-description">Traditional Jadau necklace set</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Harjinder Singh, Ludhiana</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'jadau-set')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tikka -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tikka" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/jewelry/tikka1.jpg" alt="Tikka">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bridal Tikka</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional head jewelry</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Gurpreet Kaur, Jalandhar</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tikka')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kalire -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kalire" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/jewelry/kalire1.jpg" alt="Kalire">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bridal Kalire</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional bridal kalire</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Simran Kaur, Mohali</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kalire')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Food</h2>
+                <p>Experience the authentic flavors of Punjab through its traditional preserved foods.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Punjabi Pickle -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=punjabi-pickle" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/food/pickle1.jpg" alt="Punjabi Pickle">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Mixed Punjabi Pickle</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Traditional mixed pickle</p>
+                            <div class="artisan-info">
+                                <p>Producer: Baljit Kaur, Amritsar</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'punjabi-pickle')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Papad -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=punjabi-papad" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/food/papad1.jpg" alt="Punjabi Papad">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Punjabi Papad</h3>
+                            <div class="product-price">₹199</div>
+                            <p class="product-description">Traditional urad dal papad</p>
+                            <div class="artisan-info">
+                                <p>Producer: Surinder Kaur, Jalandhar</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'punjabi-papad')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Vadis -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=punjabi-vadi" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/food/vadi1.jpg" alt="Punjabi Vadi">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Punjabi Vadis</h3>
+                            <div class="product-price">₹249</div>
+                            <p class="product-description">Traditional sun-dried dumplings</p>
+                            <div class="artisan-info">
+                                <p>Producer: Harjinder Kaur, Ludhiana</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'punjabi-vadi')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Pinni -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=pinni" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/food/pinni1.jpg" alt="Pinni">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Pinni</h3>
+                            <div class="product-price">₹399</div>
+                            <p class="product-description">Traditional winter sweet</p>
+                            <div class="artisan-info">
+                                <p>Producer: Paramjit Kaur, Patiala</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'pinni')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Murabba -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=murabba" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/punjab/food/murabba1.jpg" alt="Murabba">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Amla Murabba</h3>
+                            <div class="product-price">₹349</div>
+                            <p class="product-description">Traditional fruit preserve</p>
+                            <div class="artisan-info">
+                                <p>Producer: Gurpreet Kaur, Bathinda</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'murabba')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/cart.js"></script>
+    <script>
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.category-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Sticky navigation
+        const nav = document.querySelector('.category-nav');
+        const navTop = nav.offsetTop;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= navTop) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                } else {
+                    entry.target.classList.remove('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .cultural-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html> 

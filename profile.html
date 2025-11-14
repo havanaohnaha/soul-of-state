@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Soul of State</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="profile.html" class="logo">
+                    <img src="images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#states">States</a></li>
+                        <li><a href="index.html#stories">Stories</a></li>
+                        <li><a href="index.html#heritage">Heritage</a></li>
+                        <li><a href="profile.html" class="active">Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        <div class="profile-sidebar">
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    <img src="images/profile/avatar.jpg" alt="Profile Picture">
+                    <button class="edit-avatar"><i class="fas fa-camera"></i></button>
+                </div>
+                <h2 id="profile-name">Anjali</h2>
+                <p class="user-email" id="profile-email">anjali@example.com</p>
+            </div>
+            <nav class="profile-nav">
+                <ul>
+                    <li><a href="#account" class="active"><i class="fas fa-user"></i> Account</a></li>
+                    <li><a href="#orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="#addresses"><i class="fas fa-map-marker-alt"></i> Addresses</a></li>
+                    <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="profile-content">
+            <section id="account" class="profile-section active">
+                <h2>Account Information</h2>
+                <form class="profile-form" id="account-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" value="Anjali" onchange="updateProfileInfo()">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" value="anjali@example.com" onchange="updateProfileInfo()">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" value="+91 98765 43210">
+                    </div>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </form>
+            </section>
+
+            <section id="orders" class="profile-section">
+                <h2>Order History</h2>
+                <div class="orders-list">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#ORD-2024-001</span>
+                            <span class="order-date">March 15, 2024</span>
+                            <span class="order-status">Delivered</span>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="images/states/tamil-nadu/silk-1.jpg" alt="Kanchipuram Silk">
+                                <div class="item-details">
+                                    <h4>Traditional Kanchipuram Silk</h4>
+                                    <p>₹25,000</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-total">Total: ₹25,000</span>
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="addresses" class="profile-section">
+                <h2>Saved Addresses</h2>
+                <div class="addresses-grid">
+                    <div class="address-card">
+                        <div class="address-header">
+                            <h4>Home</h4>
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                        </div>
+                        <p>123 Main Street</p>
+                        <p>Apartment 4B</p>
+                        <p>Mumbai, Maharashtra 400001</p>
+                        <p>India</p>
+                    </div>
+                    <button class="btn-secondary add-address">
+                        <i class="fas fa-plus"></i> Add New Address
+                    </button>
+                </div>
+            </section>
+
+            <section id="settings" class="profile-section">
+                <h2>Account Settings</h2>
+                <div class="settings-group">
+                    <h3>Notifications</h3>
+                    <div class="setting-item">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>Email Notifications</span>
+                    </div>
+                    <div class="setting-item">
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>SMS Notifications</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <h3>Privacy</h3>
+                    <button class="btn-secondary">Change Password</button>
+                    <button class="btn-secondary">Two-Factor Authentication</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#states">States</a></li>
+                        <li><a href="index.html#stories">Stories</a></li>
+                        <li><a href="index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest stories and heritage sites.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/profile.js"></script>
+    <script>
+        function updateProfileInfo() {
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            
+            document.getElementById('profile-name').textContent = fullName;
+            document.getElementById('profile-email').textContent = email;
+        }
+    </script>
+</body>
+</html> 

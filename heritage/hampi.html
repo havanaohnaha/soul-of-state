@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampi - Heritage Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Rozha+One&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .heritage-article-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .heritage-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .heritage-title {
+            font-family: 'Rozha One', serif;
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .heritage-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .heritage-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .main-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 0.5rem;
+        }
+
+        .fact-box {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .fact-box h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .fact-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .fact-box li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .fact-box li:before {
+            content: "•";
+            color: #e74c3c;
+            position: absolute;
+            left: 0;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            border-left: 4px solid #e74c3c;
+            background: #f8f9fa;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .heritage-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .heritage-title {
+                font-size: 2.5rem;
+            }
+            
+            .heritage-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heritage-article-container">
+        <div class="heritage-header">
+            <h1 class="heritage-title">Hampi</h1>
+            <div class="heritage-meta">
+                <span>📍 Karnataka, India</span>
+                <span>🏛️ UNESCO World Heritage Site</span>
+                <span>⏳ 14th-16th Century</span>
+            </div>
+        </div>
+
+        <img src="../images/heritage/hampi.jpg" alt="Hampi" class="heritage-image">
+
+        <div class="heritage-content">
+            <div class="main-content">
+                <h2 class="section-title">The Lost City of Vijayanagara</h2>
+                <p>Hampi, located in the southern state of Karnataka, is one of the most significant archaeological and historical sites in India. Once the capital of the mighty Vijayanagara Empire, Hampi is now a sprawling complex of ruins, temples, and monuments that tell the story of a bygone era of prosperity, culture, and architectural brilliance.</p>
+
+                <div class="quote">
+                    "Hampi was once described by foreign travelers as being larger and more splendid than Rome itself."
+                </div>
+
+                <h2 class="section-title">Historical Background</h2>
+                <p>The Vijayanagara Empire, founded in the 14th century, rose to become one of the largest and most powerful kingdoms in South India. Hampi served as its capital and flourished as a center of trade, religion, and the arts. The city was renowned for its wealth, attracting traders from Persia, Portugal, and other distant lands. In 1565, the empire fell to a coalition of Deccan sultanates, leading to the destruction and abandonment of Hampi.</p>
+
+                <h2 class="section-title">Architectural Marvels</h2>
+                <p>Hampi is famous for its Dravidian-style architecture, with over 1,600 surviving monuments spread across 4,100 hectares. Notable structures include the Virupaksha Temple, dedicated to Lord Shiva; the Vittala Temple, known for its iconic stone chariot and musical pillars; and the royal enclosures, which housed the king's palace, audience hall, and step wells. The landscape is dotted with massive boulders, creating a dramatic and unique setting for the ruins.</p>
+
+                <h2 class="section-title">Cultural and Religious Significance</h2>
+                <p>Hampi was not only a political and economic center but also a hub of religious activity. The city was home to numerous temples, shrines, and monasteries, reflecting the religious diversity and tolerance of the Vijayanagara rulers. Today, Hampi continues to be a pilgrimage site, especially during the annual Hampi Utsav festival, which celebrates the region's rich heritage through music, dance, and cultural performances.</p>
+            </div>
+
+            <div class="sidebar">
+                <div class="fact-box">
+                    <h3>Quick Facts</h3>
+                    <ul>
+                        <li>Area: 4,100 hectares</li>
+                        <li>Monuments: Over 1,600 structures</li>
+                        <li>UNESCO Status: World Heritage Site since 1986</li>
+                        <li>Best Known For: Stone chariot and musical pillars</li>
+                        <li>Annual Festival: Hampi Utsav</li>
+                    </ul>
+                </div>
+
+                <div class="fact-box">
+                    <h3>Must-See Attractions</h3>
+                    <ul>
+                        <li>Virupaksha Temple</li>
+                        <li>Vittala Temple Complex</li>
+                        <li>Stone Chariot</li>
+                        <li>Royal Enclosure</li>
+                        <li>Lotus Mahal</li>
+                        <li>Elephant Stables</li>
+                    </ul>
+                </div>
+
+                <div class="fact-box">
+                    <h3>Best Time to Visit</h3>
+                    <ul>
+                        <li>October to February: Pleasant weather</li>
+                        <li>Early morning: Best for photography</li>
+                        <li>November: Hampi Utsav festival</li>
+                        <li>Avoid: Summer months (March-June)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html> 

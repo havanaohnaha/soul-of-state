@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihar - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/bihar.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;  /* Dark Blue */
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+            font-size: 1rem;
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 4rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .artisan-info {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .artisan-info p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .artisan-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 4rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(230, 126, 34, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(44, 62, 80, 0.1));
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(230, 126, 34, 0.15);
+            border-color: rgba(230, 126, 34, 0.3);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #E67E22;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <div class="logo-circle">
+                        <span>S</span>
+                    </div>
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Bihar</h1>
+            <p>Discover the rich cultural heritage of Bihar, from its ancient Madhubani paintings to unique handicrafts.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Experience the rich artistic heritage of Bihar through its famous Madhubani paintings, Tikuli art, and Sujni embroidery. These ancient art forms showcase the state's cultural depth and artistic excellence, passed down through generations of skilled artisans.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Celebrate the vibrant festivals of Bihar, from the grand celebrations of Chhath Puja to the colorful Sonepur Mela. These festivals reflect the state's rich cultural traditions and bring communities together in joyous celebration.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Discover Bihar's rich historical legacy, from the ancient Nalanda University to the magnificent Mahabodhi Temple. The state's heritage spans over 3000 years, showcasing a unique blend of Buddhist, Hindu, and Islamic influences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Bihar through its diverse traditional art forms.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Madhubani Painting -->
+                <a href="../product-detail.html?product=Madhubani%20Painting" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/e7/28/95/e72895868f8e54572fab944996f52d0c.jpg" alt="Madhubani Painting">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Madhubani Painting</h3>
+                        <div class="product-price">₹4,500</div>
+                        <p class="product-description">Hand-painted Madhubani artwork with natural colors and traditional motifs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Sita Devi, Madhubani</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Tikuli Art -->
+                <a href="../product-detail.html?product=Tikuli%20Art%20Piece" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/19/34/b8/1934b8f256376faeba624e3426824560.jpg" alt="Tikuli Art">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tikuli Art Piece</h3>
+                        <div class="product-price">₹2,500</div>
+                        <p class="product-description">Handcrafted Tikuli art with intricate designs and gold foil work</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Rajesh, Patna</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Godna Tattoo Art -->
+                <a href="../product-detail.html?product=Godna%20Tattoo%20Art" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/de/e9/c7/dee9c75926c880330ba3f9c382f36dc5.jpg" alt="Godna Tattoo Art">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Godna Tattoo Art</h3>
+                        <div class="product-price">₹3,200</div>
+                        <p class="product-description">Traditional Godna tattoo art on canvas, showcasing tribal motifs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Lakshmi Devi, Gaya</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Manjusha Art -->
+                <a href="../product-detail.html?product=Manjusha%20Art" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/52/2d/c6/522dc60bd8d4f361fc981d181b22fc05.jpg" alt="Manjusha Art">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Manjusha Art</h3>
+                        <div class="product-price">₹3,800</div>
+                        <p class="product-description">Ancient Manjusha art depicting mythological stories</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Priya Kumari, Bhagalpur</p>
+                            <p>Experience: 20 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Sujni Embroidery Art -->
+                <a href="../product-detail.html?product=Sujni%20Embroidery%20Art" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/25/ab/8a/25ab8af7bbed775d8be44b4cda1dbbb9.jpg" alt="Sujni Embroidery Art">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Sujni Embroidery Art</h3>
+                        <div class="product-price">₹5,500</div>
+                        <p class="product-description">Hand-embroidered Sujni art with traditional motifs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Meena Devi, Muzaffarpur</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Discover the exquisite textile traditions of Bihar, from handwoven fabrics to intricate embroidery.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Bhagalpuri Silk -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/33/dd/e8/33dde8e0eee632109b664cd876d84962.jpg" alt="Bhagalpuri Silk">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bhagalpuri Silk Saree</h3>
+                        <div class="product-price">₹12,000</div>
+                        <p class="product-description">Pure Tussar silk saree with traditional motifs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ramesh Kumar, Bhagalpur</p>
+                            <p>Experience: 40 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sujni Quilt -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/57/28/1b/57281b1c6051e9318751713ab32959b9.jpg" alt="Sujni Quilt">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Sujni Quilt</h3>
+                        <div class="product-price">₹4,500</div>
+                        <p class="product-description">Hand-embroidered quilt with traditional motifs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Sunita Devi, Muzaffarpur</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khatwa Applique -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/9b/b5/20/9bb520f3be7cab580bc07af62dd165ca.jpg" alt="Khatwa Applique">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Khatwa Applique Work</h3>
+                        <div class="product-price">₹3,800</div>
+                        <p class="product-description">Traditional applique work on fabric</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Abdul Rahman, Gaya</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kasida Embroidery -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/63/8c/21/638c2174aad533c28ee0ddcf1ad45616.jpg" alt="Kasida Embroidery">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kasida Embroidery</h3>
+                        <div class="product-price">₹5,500</div>
+                        <p class="product-description">Intricate Kasida embroidery on cotton fabric</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Fatima Begum, Patna</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tussar Silk Stole -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/96/9e/e0/969ee04779daa717090f2313ae65d427.jpg" alt="Tussar Silk Stole">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tussar Silk Stole</h3>
+                        <div class="product-price">₹2,800</div>
+                        <p class="product-description">Handwoven Tussar silk stole with traditional borders</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Laxmi Devi, Bhagalpur</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Jewelry</h2>
+                <p>Explore the exquisite jewelry traditions of Bihar, from traditional designs to contemporary pieces.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Tikuli Jewelry -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/a1/f2/92/a1f292a73645691a4bc7cc11a02bc5b5.jpg" alt="Tikuli Jewelry">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tikuli Jewelry Set</h3>
+                        <div class="product-price">₹8,500</div>
+                        <p class="product-description">Handcrafted Tikuli jewelry with gold foil work</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Rajesh Kumar, Patna</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lac Jewelry -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/a6/a6/14/a6a61444a4511951140102e58fba7cd7.jpg" alt="Lac Jewelry">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Lac Jewelry Set</h3>
+                        <div class="product-price">₹3,200</div>
+                        <p class="product-description">Traditional lac jewelry with colorful designs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Suresh Kumar, Gaya</p>
+                            <p>Experience: 20 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Silver Filigree -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/b5/a6/b6/b5a6b6ebb51010dc3635549583f70dc5.jpg" alt="Silver Filigree">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silver Filigree Set</h3>
+                        <div class="product-price">₹15,000</div>
+                        <p class="product-description">Intricate silver filigree work jewelry</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Mohammad Ali, Patna</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Terracotta Jewelry -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/ac/38/b9/ac38b9eb16501a7015ccb0d06d753678.jpg" alt="Terracotta Jewelry">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Terracotta Jewelry</h3>
+                        <div class="product-price">₹1,800</div>
+                        <p class="product-description">Handcrafted terracotta jewelry with traditional motifs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ram Kumar, Nalanda</p>
+                            <p>Experience: 15 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Beaded Jewelry -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/6b/00/8d/6b008d7e4cf626fb6f410c470b490e8a.jpg" alt="Beaded Jewelry">
+                        <div class="product-badge">Contemporary</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Beaded Jewelry Set</h3>
+                        <div class="product-price">₹2,500</div>
+                        <p class="product-description">Modern beaded jewelry with traditional patterns</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Priya Singh, Patna</p>
+                            <p>Experience: 12 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Discover the rich handicraft traditions of Bihar, from stone carving to bamboo work.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Stone Carving -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/b0/45/e8/b045e857912f90063c43b8a347322ee3.jpg" alt="Stone Carving">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Stone Carved Buddha</h3>
+                        <div class="product-price">₹4,999</div>
+                        <p class="product-description">Hand-carved stone Buddha statue</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Rajesh Kumar, Gaya</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bamboo Craft -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/c8/38/09/c83809fc9693df1c14932d7537800c8a.jpg" alt="Bamboo Craft">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bamboo Decorative Set</h3>
+                        <div class="product-price">₹3,500</div>
+                        <p class="product-description">Handcrafted bamboo decorative items</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Sunil Kumar, Madhubani</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pottery -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/68/92/3d/68923d350dd03accfb0d46933ab15ac9.jpg" alt="Pottery">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Traditional Pottery Set</h3>
+                        <div class="product-price">₹2,800</div>
+                        <p class="product-description">Handcrafted pottery with traditional designs</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ram Prasad, Nalanda</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cane Work -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/07/3a/98/073a98d2c07361982bd6757f6c6bd806.jpg" alt="Cane Work">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Cane Furniture Set</h3>
+                        <div class="product-price">₹1,500</div>
+                        <p class="product-description">Handcrafted cane furniture with traditional patterns</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Mohan Kumar, Patna</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paper Mache -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/7f/31/c9/7f31c9bc5f454843a8c75000c77ad964.jpg" alt="Paper Mache">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Paper Mache Decor</h3>
+                        <div class="product-price">₹1,800</div>
+                        <p class="product-description">Colorful paper mache decorative items</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Anita Devi, Muzaffarpur</p>
+                            <p>Experience: 20 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Food</h2>
+                <p>Experience the authentic flavors of Bihar through its traditional delicacies.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Litti Chokha -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/ee/46/21/ee462161b26540ebb3183a11c678de07.jpg" alt="Litti Chokha">
+                        <div class="product-badge">Signature</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Litti Chokha Set</h3>
+                        <div class="product-price">₹450</div>
+                        <p class="product-description">Traditional Bihari litti with chokha and chutney</p>
+                        <div class="artisan-info">
+                            <p>Chef: Ram Kumar, Patna</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khaja -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/c6/53/50/c65350700ff449617da8e9e42cb4ba00.jpg" alt="Khaja">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silao Khaja</h3>
+                        <div class="product-price">₹350</div>
+                        <p class="product-description">Crispy layered sweet from Silao</p>
+                        <div class="artisan-info">
+                            <p>Chef: Suresh Kumar, Nalanda</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thekua -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/63/e6/6a/63e66a35a7f43e28266740aefd9308e8.jpg" alt="Thekua">
+                        <div class="product-badge">Festive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Thekua</h3>
+                        <div class="product-price">₹280</div>
+                        <p class="product-description">Traditional sweet cookies for Chhath Puja</p>
+                        <div class="artisan-info">
+                            <p>Chef: Lakshmi Devi, Gaya</p>
+                            <p>Experience: 20 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Malpua -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/27/31/c3/2731c322b5f204658d2f2e3326e82728.jpg" alt="Malpua">
+                        <div class="product-badge">Sweet</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Malpua with Rabri</h3>
+                        <div class="product-price">₹320</div>
+                        <p class="product-description">Traditional sweet pancake with thickened milk</p>
+                        <div class="artisan-info">
+                            <p>Chef: Rajesh Kumar, Patna</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chana Ghugni -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/6a/ba/e7/6abae764021ba15a2b0e847d05068be1.jpg" alt="Chana Ghugni">
+                        <div class="product-badge">Spicy</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chana Ghugni</h3>
+                        <div class="product-price">₹180</div>
+                        <p class="product-description">Spicy black chickpea curry</p>
+                        <div class="artisan-info">
+                            <p>Chef: Sunita Devi, Muzaffarpur</p>
+                            <p>Experience: 18 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="../index.html" class="logo">
+                        <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                        <div class="logo-text">Soul of <span>State</span></div>
+                    </a>
+                    <p>Discover the rich cultural heritage of Bihar through our curated collection of traditional products.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/cart.js"></script>
+</body>
+</html> 

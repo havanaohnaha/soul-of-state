@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellora Caves - Heritage Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .heritage-article {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .heritage-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .heritage-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .heritage-meta {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .heritage-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .main-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .main-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+        }
+        .main-content p {
+            margin-bottom: 1.5rem;
+        }
+        .sidebar {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .sidebar li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #e67e22;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #e67e22;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .heritage-content {
+                grid-template-columns: 1fr;
+            }
+            .heritage-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="heritage-article">
+        <header class="heritage-header">
+            <h1 class="heritage-title">Ellora Caves</h1>
+            <div class="heritage-meta">
+                <p>Location: Maharashtra | UNESCO World Heritage Site | 6th to 11th century CE</p>
+            </div>
+            <img src="../../images/heritage/ellora.jpg" alt="Ellora Caves" class="heritage-image">
+        </header>
+
+        <div class="heritage-content">
+            <div class="main-content">
+                <h2>Religious Harmony in Stone</h2>
+                <p>The Ellora Caves are a remarkable complex of 34 rock-cut temples and monasteries representing three major religions: Buddhism, Hinduism, and Jainism. These caves, carved between the 6th and 11th centuries CE, showcase the religious tolerance and artistic excellence of ancient India.</p>
+
+                <h2>The Kailasa Temple</h2>
+                <p>The centerpiece of Ellora is the magnificent Kailasa Temple (Cave 16), the world's largest monolithic structure. Carved from a single rock, this temple is a replica of Mount Kailash, the abode of Lord Shiva. The temple's construction involved removing 200,000 tons of rock, and its intricate carvings depict scenes from Hindu mythology.</p>
+
+                <h2>Architectural Diversity</h2>
+                <p>The caves are divided into three groups: Buddhist (Caves 1-12), Hindu (Caves 13-29), and Jain (Caves 30-34). Each group showcases distinct architectural styles and artistic traditions. The Buddhist caves feature chaitya halls and viharas, while the Hindu caves display elaborate temple architecture, and the Jain caves exhibit detailed carvings of Tirthankaras.</p>
+
+                <h2>Cultural Significance</h2>
+                <p>The Ellora Caves represent a unique period in Indian history when different religious traditions coexisted and influenced each other. The site demonstrates the technical expertise of ancient Indian craftsmen and their ability to create complex structures through rock excavation.</p>
+            </div>
+
+            <aside class="sidebar">
+                <h3>Quick Facts</h3>
+                <ul>
+                    <li>34 rock-cut caves</li>
+                    <li>Built over 500 years</li>
+                    <li>UNESCO World Heritage Site since 1983</li>
+                    <li>Kailasa Temple is the largest monolithic structure</li>
+                </ul>
+
+                <h3>Notable Features</h3>
+                <ul>
+                    <li>Kailasa Temple</li>
+                    <li>Multi-religious architecture</li>
+                    <li>Intricate carvings</li>
+                    <li>Rock-cut monasteries</li>
+                </ul>
+
+                <h3>Best Time to Visit</h3>
+                <ul>
+                    <li>October to March</li>
+                    <li>Early morning for better lighting</li>
+                    <li>Avoid monsoon season</li>
+                </ul>
+            </aside>
+        </div>
+
+        <a href="../index.html#heritage" class="back-link">← Back to Heritage Sites</a>
+    </article>
+</body>
+</html>

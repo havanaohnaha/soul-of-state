@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarat - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/gujarat.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;  /* Dark Blue */
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+            font-size: 1rem;
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 4rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .artisan-info {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .artisan-info p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .artisan-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 4rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(230, 126, 34, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(44, 62, 80, 0.1));
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(230, 126, 34, 0.15);
+            border-color: rgba(230, 126, 34, 0.3);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #E67E22;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <div class="logo-circle">
+                        <span>S</span>
+                    </div>
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Gujarat</h1>
+            <p>Discover the rich cultural heritage of Gujarat, from its vibrant traditional art forms to exquisite handicrafts and textiles.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Experience Gujarat's rich artistic heritage through its diverse traditional art forms. From the intricate Pithora paintings of the Rathwa tribe to the ancient Warli art, each form tells a unique story of the state's cultural legacy. The vibrant Rogan art of Kutch and the sacred Mata Ni Pachedi temple hangings showcase the artistic excellence of Gujarat's artisans.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Celebrate Gujarat's vibrant festivals, from the grand Navratri celebrations to the colorful Rann Utsav. The International Kite Festival brings the sky alive with colorful kites, while the Modhera Dance Festival showcases classical dance forms against the backdrop of the Sun Temple. The Tarnetar Fair celebrates tribal culture with traditional music and dance.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Discover Gujarat's rich historical legacy, from the ancient Indus Valley Civilization sites to the architectural marvels of the Solanki dynasty. The state's heritage spans millennia, showcasing a unique blend of Hindu, Islamic, and Jain influences. The UNESCO World Heritage sites of Champaner-Pavagadh and the Rani ki Vav stepwell stand as testaments to this rich history.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore Gujarat's rich artistic heritage through its diverse traditional art forms, from intricate Pithora paintings to vibrant Warli art.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Pithora Painting -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/d3/47/87/d347873ea380ddfb2a89451b3799554b.jpg" alt="Pithora Painting">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Pithora Painting</h3>
+                        <div class="product-price">₹1,350</div>
+                        <p class="product-description">Traditional tribal art depicting deities and rituals, created using natural colors and traditional techniques.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ramesh Rathwa, Chhota Udaipur</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Warli Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/0a/10/b6/0a10b6675a16cded46cb4697968450e1.jpg" alt="Warli Art">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Warli Art</h3>
+                        <div class="product-price">₹2,500</div>
+                        <p class="product-description">Ancient tribal art form depicting daily life and nature, created using rice paste and natural colors.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Laxmi Bhil, Dang</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mata Ni Pachedi -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/86/d1/c2/86d1c26c76f89cb6dcc4373bf7aeb657.jpg" alt="Mata Ni Pachedi">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Mata Ni Pachedi</h3>
+                        <div class="product-price">₹1,999</div>
+                        <p class="product-description">Traditional temple hanging depicting goddesses and religious narratives, hand-painted on cloth.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Prakash Chitara, Ahmedabad</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rogan Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/e6/4f/c6/e64fc6e6d86234bfdbe5ec3a26cc2aa4.jpg" alt="Rogan Art">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rogan Art</h3>
+                        <div class="product-price">₹1,550</div>
+                        <p class="product-description">Ancient art form using castor oil-based paint to create intricate designs on fabric.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Abdul Gafur Khatri, Kutch</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lippan Art -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/01/72/e5/0172e58c72788428a1b3e36d67cffd00.jpg" alt="Lippan Art">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Lippan Art</h3>
+                        <div class="product-price">₹999</div>
+                        <p class="product-description">Traditional mud mirror work from Kutch, featuring intricate geometric patterns.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Fatima Khatri, Bhuj</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Discover Gujarat's world-renowned textile traditions, from the intricate Patola silk to vibrant Bandhani tie-dye.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Patola Saree -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/80/02/52/800252ad87d6b7fd638a7d16376068f8.jpg" alt="Patola Saree">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Patola Saree</h3>
+                        <div class="product-price">₹3,999</div>
+                        <p class="product-description">Handwoven double ikat Patola silk saree with traditional geometric patterns, taking 6-8 months to create.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Salvi Family, Patan</p>
+                            <p>Experience: 5 generations</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bandhani Dupatta -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/ce/22/dd/ce22dd4e73bbe75ad462735702c2d477.jpg" alt="Bandhani Dupatta">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bandhani Dupatta</h3>
+                        <div class="product-price">₹2,500</div>
+                        <p class="product-description">Hand-tied and dyed Bandhani dupatta with traditional motifs, created using natural dyes.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Khatri Family, Jamnagar</p>
+                            <p>Experience: 3 generations</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kutch Embroidery -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/05/cd/38/05cd389e820e67ac24819dfc04850dcd.jpg" alt="Kutch Embroidery">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kutch Embroidery</h3>
+                        <div class="product-price">₹5,999</div>
+                        <p class="product-description">Hand-embroidered wall hanging featuring intricate mirror work and traditional Kutch motifs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Rabari Community, Bhuj</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ajrakh Print -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/474x/71/da/50/71da5081b70df2411f500fece85d80ba.jpg" alt="Ajrakh Print">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ajrakh Print</h3>
+                        <div class="product-price">₹3,549</div>
+                        <p class="product-description">Hand-block printed fabric using traditional Ajrakh techniques with natural dyes.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Khatri Family, Dhamadka</p>
+                            <p>Experience: 4 generations</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tangaliya Shawl -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/be/c0/85/bec0854c9c5cf1a1739051c2727a5da8.jpg" alt="Tangaliya Shawl">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tangaliya Shawl</h3>
+                        <div class="product-price">₹5,500</div>
+                        <p class="product-description">Handwoven shawl with intricate geometric patterns using the unique Tangaliya weaving technique.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Dangasia Community, Surendranagar</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Jewelry</h2>
+                <p>Explore Gujarat's exquisite jewelry traditions, from intricate silver filigree to traditional tribal designs.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Silver Filigree Necklace -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/cb/7a/3d/cb7a3dbd71fc9a14a8ab0d3975542d55.jpg" alt="Silver Filigree Necklace">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silver Filigree Necklace</h3>
+                        <div class="product-price">₹1,500</div>
+                        <p class="product-description">Intricate silver filigree necklace with traditional Gujarati patterns and motifs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Rajesh Patel, Ahmedabad</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tribal Silver Earrings -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/5e/5d/53/5e5d530f969d3b666705dc05b6b78421.jpg" alt="Tribal Silver Earrings">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tribal Silver Earrings</h3>
+                        <div class="product-price">₹499</div>
+                        <p class="product-description">Handcrafted silver earrings featuring traditional tribal designs from Kutch.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Lakshmi Rabari, Bhuj</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Meenakari Necklace -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/10/21/d1/1021d11394777ef8b5fea59957fb33b3.jpg" alt="Meenakari Necklace">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Meenakari Necklace</h3>
+                        <div class="product-price">₹899</div>
+                        <p class="product-description">Traditional Meenakari work necklace with vibrant enamel detailing.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Suresh Mehta, Vadodara</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tribal Anklets -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/90/34/1f/90341f7566d83022d18900f160d28944.jpg" alt="Tribal Anklets">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tribal Anklets</h3>
+                        <div class="product-price">₹999</div>
+                        <p class="product-description">Traditional silver anklets with tribal motifs and bells.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Geeta Rabari, Kutch</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Silver Bangles Set -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/f9/e6/d1/f9e6d172d0f458f278e75e591908734d.jpg" alt="Silver Bangles Set">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silver Bangles Set</h3>
+                        <div class="product-price">₹1,300</div>
+                        <p class="product-description">Set of handcrafted silver bangles with traditional Gujarati designs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ramesh Patel, Surat</p>
+                            <p>Experience: 32 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Discover Gujarat's unique handicrafts, from traditional wooden toys to intricate metal work.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Wooden Toys Set -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/9a/7f/62/9a7f629d0610290744830819fc8e4bd5.jpg" alt="Wooden Toys Set">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Wooden Toys Set</h3>
+                        <div class="product-price">₹2,500</div>
+                        <p class="product-description">Traditional hand-carved wooden toys from Sankheda, featuring traditional designs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Mohan Patel, Sankheda</p>
+                            <p>Experience: 35 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Brass Bell -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/f9/ac/28/f9ac287b0a36ac04c18ec227a41afc6a.jpg" alt="Brass Bell">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Brass Bell</h3>
+                        <div class="product-price">₹1,800</div>
+                        <p class="product-description">Handcrafted brass bell with traditional Gujarati motifs and patterns.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Suresh Kumar, Jamnagar</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rogan Art Wall Hanging -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/c1/bc/b3/c1bcb349a3cb1af0d78a51a1d5321320.jpg" alt="Rogan Art Wall Hanging">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rogan Art Wall Hanging</h3>
+                        <div class="product-price">₹4,500</div>
+                        <p class="product-description">Traditional Rogan art wall hanging with intricate designs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Abdul Gafur Khatri, Kutch</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Copper Utensils Set -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/9b/1d/b4/9b1db4235b7e343627ffe87c4784ee22.jpg" alt="Copper Utensils Set">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Copper Utensils Set</h3>
+                        <div class="product-price">₹6,800</div>
+                        <p class="product-description">Handcrafted copper utensils with traditional Gujarati designs.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Rajesh Kumar, Vadodara</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bamboo Basket -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/d1/e3/28/d1e328e4decea649aaeafd994b12cde3.jpg" alt="Bamboo Basket">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bamboo Basket</h3>
+                        <div class="product-price">₹1,200</div>
+                        <p class="product-description">Handwoven bamboo basket with traditional tribal patterns.</p>
+                        <div class="artisan-info">
+                            <p>Artisan: Ramesh Bhil, Dang</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Food</h2>
+                <p>Savor the authentic flavors of Gujarat's traditional cuisine, from spicy snacks to sweet delicacies.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Dhokla -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/3f/d4/a3/3fd4a3b508703474aadfe08678c1ef81.jpg" alt="Dhokla">
+                        <div class="product-badge">Featured</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Dhokla</h3>
+                        <div class="product-price">₹250</div>
+                        <p class="product-description">Traditional steamed savory cake made from fermented rice and chickpea batter.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Meena Patel, Ahmedabad</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fafda -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/f9/12/c8/f912c8abde0d4d434ea6c819c5abe73f.jpg" alt="Fafda">
+                        <div class="product-badge">Traditional</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fafda</h3>
+                        <div class="product-price">₹200</div>
+                        <p class="product-description">Crispy gram flour snack, typically served with jalebi for breakfast.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Rajesh Kumar, Surat</p>
+                            <p>Experience: 30 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Undhiyu -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/1200x/ad/97/fc/ad97fc74d0b36f09c2d1737eabf8f09c.jpg" alt="Undhiyu">
+                        <div class="product-badge">Heritage</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Undhiyu</h3>
+                        <div class="product-price">₹350</div>
+                        <p class="product-description">Traditional winter vegetable curry with fenugreek dumplings.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Laxmi Patel, Vadodara</p>
+                            <p>Experience: 28 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khandvi -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/32/0e/d3/320ed32228d411ea8e248e44533ab2c2.jpg" alt="Khandvi">
+                        <div class="product-badge">Unique</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Khandvi</h3>
+                        <div class="product-price">₹280</div>
+                        <p class="product-description">Delicate gram flour rolls with spiced yogurt and coconut topping.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Sita Patel, Rajkot</p>
+                            <p>Experience: 25 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mohanthal -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/1d/d1/16/1dd116be71b747c7ee0a58dc5ad1c22e.jpg" alt="Mohanthal">
+                        <div class="product-badge">Exclusive</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Mohanthal</h3>
+                        <div class="product-price">₹300</div>
+                        <p class="product-description">Traditional sweet made from gram flour, ghee, and sugar.</p>
+                        <div class="artisan-info">
+                            <p>Chef: Geeta Patel, Ahmedabad</p>
+                            <p>Experience: 22 years</p>
+                        </div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="../index.html" class="logo">
+                        <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                        <div class="logo-text">Soul of <span>State</span></div>
+                    </a>
+                    <p>Discover the rich cultural heritage of Gujarat through our curated collection of traditional products.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/cart.js"></script>
+</body>
+</html> 

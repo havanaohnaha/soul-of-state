@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajanta Caves - Heritage Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .heritage-article {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .heritage-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .heritage-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .heritage-meta {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .heritage-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .heritage-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .main-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .main-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin: 2rem 0 1rem;
+        }
+        .main-content p {
+            margin-bottom: 1.5rem;
+        }
+        .sidebar {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .sidebar li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #e67e22;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #e67e22;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .heritage-content {
+                grid-template-columns: 1fr;
+            }
+            .heritage-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="heritage-article">
+        <header class="heritage-header">
+            <h1 class="heritage-title">Ajanta Caves</h1>
+            <div class="heritage-meta">
+                <p>Location: Maharashtra | UNESCO World Heritage Site | 2nd century BCE to 6th century CE</p>
+            </div>
+            <img src="../../images/heritage/ajanta.jpg" alt="Ajanta Caves" class="heritage-image">
+        </header>
+
+        <div class="heritage-content">
+            <div class="main-content">
+                <h2>Ancient Buddhist Art</h2>
+                <p>The Ajanta Caves are a series of 30 rock-cut Buddhist cave monuments dating from the 2nd century BCE to about 480 CE. These caves are renowned for their stunning paintings and sculptures that depict the life of Buddha and various Jataka tales. The caves represent the finest surviving examples of ancient Indian art, particularly painting.</p>
+
+                <h2>Architectural Marvels</h2>
+                <p>The caves are carved into a horseshoe-shaped cliff face, overlooking the Waghora River. They include both chaitya halls (prayer halls) and viharas (monasteries). The caves showcase remarkable architectural features such as intricately carved pillars, elaborate facades, and sophisticated water management systems.</p>
+
+                <h2>Artistic Significance</h2>
+                <p>The paintings in the Ajanta Caves are considered masterpieces of Buddhist religious art. They demonstrate a sophisticated understanding of human anatomy, perspective, and emotional expression. The artists used natural pigments and created a unique style that influenced art across Asia for centuries.</p>
+
+                <h2>Discovery and Conservation</h2>
+                <p>The caves were rediscovered in 1819 by a British officer, John Smith, during a hunting expedition. Since then, they have been the subject of extensive study and conservation efforts. The Archaeological Survey of India continues to work on preserving these delicate paintings and sculptures.</p>
+            </div>
+
+            <aside class="sidebar">
+                <h3>Quick Facts</h3>
+                <ul>
+                    <li>30 rock-cut caves</li>
+                    <li>Built over 800 years</li>
+                    <li>UNESCO World Heritage Site since 1983</li>
+                    <li>Famous for paintings and sculptures</li>
+                </ul>
+
+                <h3>Notable Features</h3>
+                <ul>
+                    <li>Ancient Buddhist paintings</li>
+                    <li>Rock-cut architecture</li>
+                    <li>Water management system</li>
+                    <li>Intricate carvings</li>
+                </ul>
+
+                <h3>Best Time to Visit</h3>
+                <ul>
+                    <li>November to March</li>
+                    <li>Early morning for better lighting</li>
+                    <li>Avoid monsoon season</li>
+                </ul>
+            </aside>
+        </div>
+
+        <a href="../index.html#heritage" class="back-link">← Back to Heritage Sites</a>
+    </article>
+</body>
+</html>

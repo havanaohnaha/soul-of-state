@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/jharkhand.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;  /* Dark Blue */
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 8rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 2rem auto 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .product-features h4 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-features li {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .product-features li i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .state-header {
+                height: auto;
+                padding: 6rem 0;
+            }
+
+            .state-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .state-header p {
+                font-size: 1.2rem;
+            }
+
+            .state-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .category-nav ul {
+                gap: 1rem;
+            }
+
+            .category-nav a {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .product-info {
+                padding: 2rem;
+            }
+
+            .product-title {
+                font-size: 1.4rem;
+            }
+
+            .product-price {
+                font-size: 1.6rem;
+            }
+
+            .cultural-card {
+                padding: 2rem;
+            }
+
+            .cultural-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Add these styles to your existing CSS */
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .show-more-container {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 1rem;
+        }
+
+        .show-more-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: var(--accent-color);
+        }
+
+        .show-more-btn .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .show-more-btn .btn-icon {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .show-more-btn .btn-count {
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .show-more-btn.expanded .btn-icon {
+            transform: rotate(180deg);
+        }
+
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .additional-products .product-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .additional-products.visible .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .additional-products.visible .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .additional-products.visible .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .additional-products.visible .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .additional-products.visible .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .additional-products.visible .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .additional-products.visible .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .additional-products.visible .product-card:nth-child(8) { animation-delay: 0.8s; }
+        .additional-products.visible .product-card:nth-child(9) { animation-delay: 0.9s; }
+        .additional-products.visible .product-card:nth-child(10) { animation-delay: 1s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Add these styles to your existing CSS */
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        .product-card .add-to-cart {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding-bottom: 4rem; /* Make space for the absolute positioned button */
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Jharkhand</h1>
+            <p>Discover the rich cultural heritage of Jharkhand, from its famous tribal art to unique handicrafts.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Experience the rich artistic heritage of Jharkhand through Sohrai paintings, Jadopatia art, and tribal wall paintings. These ancient art forms showcase the state's cultural depth and artistic excellence.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Celebrate the vibrant festivals of Jharkhand, from the grand celebrations of Sarhul and Karma to the colorful Tusu festival. These festivals reflect the state's rich tribal traditions.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Discover Jharkhand's rich historical legacy, from ancient tribal settlements to magnificent temples and archaeological sites. The state's heritage spans millennia, showcasing a unique blend of tribal culture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Jharkhand through its diverse traditional art forms.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Sohrai Painting -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=sohrai-painting" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/b9eeb4385eed69be39625ecb341d27cb.jpg" alt="Sohrai Painting">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Sohrai Painting</h3>
+                            <div class="product-price">₹3,500</div>
+                            <p class="product-description">Traditional tribal wall art using natural colors, featuring harvest motifs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Meena Devi, Hazaribagh</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'sohrai-painting')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Jadopatia Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=jadopatia-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/0d/fb/8b/0dfb8b3b93df6b64b0b58a5b7a7282d4.jpg" alt="Jadopatia Art">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Jadopatia Art</h3>
+                            <div class="product-price">₹2,800</div>
+                            <p class="product-description">Narrative scroll painting depicting tribal folklore and stories</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ramesh Kumar, Deoghar</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'jadopatia-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Wall Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-wall-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/79/43/99/794399a7fdc2fc0463e3d51f52546a3f.jpg" alt="Tribal Wall Art">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Wall Art</h3>
+                            <div class="product-price">₹5,500</div>
+                            <p class="product-description">Traditional tribal wall painting with geometric patterns</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lakshmi Devi, Ranchi</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-wall-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Paitkar Painting -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=paitkar-painting" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/f8/f3/57/f8f357338a2544609a975b094f32780b.jpg" alt="Paitkar Painting">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Paitkar Painting</h3>
+                            <div class="product-price">₹1,800</div>
+                            <p class="product-description">Scroll paintings depicting tribal life and mythology</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Suresh Kumar, Dumka</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'paitkar-painting')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kohbar Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kohbar-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/44/a2/31/44a2318f800eebe5c8571eb5dbd19db5.jpg" alt="Kohbar Art">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kohbar Art</h3>
+                            <div class="product-price">₹4,500</div>
+                            <p class="product-description">Traditional wedding room wall art with symbolic motifs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rita Devi, Giridih</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kohbar-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Experience the exquisite handloom traditions of Jharkhand, from the famous Tussar silk to traditional tribal weaves.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Tussar Silk Saree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tussar-silk-saree" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/ac/35/ba/ac35ba9c6b99095b18c87bd115c210aa.jpg" alt="Tussar Silk Saree">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tussar Silk Saree</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Handwoven Tussar silk saree with traditional tribal motifs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Savita Devi, Jamshedpur</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tussar-silk-saree')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Cotton Stole -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-cotton-stole" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/ef/78/eb/ef78eb547c473373c50965e5207395cd.jpg" alt="Tribal Cotton Stole">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Cotton Stole</h3>
+                            <div class="product-price">₹1,499</div>
+                            <p class="product-description">Handwoven cotton stole with tribal patterns</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Renu Devi, Ranchi</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-cotton-stole')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Shawl -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-shawl" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/8d/d6/a9/8dd6a9070cbc89e6bbcc84e523b7dbae.jpg" alt="Tribal Shawl">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Shawl</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Traditional woolen shawl with tribal embroidery</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Geeta Kumari, Dhanbad</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-shawl')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Dupatta -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-dupatta" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/7a/b1/2b/7ab12b7250b6b998cf3fe32308d06aab.jpg" alt="Tribal Dupatta">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Dupatta</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Cotton dupatta with traditional tribal prints</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Maya Devi, Bokaro</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-dupatta')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Kurta -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-kurta" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/73/d3/d9/73d3d935e2eb4d5ee37adc4a1e8ef8ee.jpg" alt="Tribal Kurta">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Kurta</h3>
+                            <div class="product-price">₹2,499</div>
+                            <p class="product-description">Handwoven cotton kurta with tribal embroidery</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sunita Kumari, Hazaribagh</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-kurta')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Jewelry</h2>
+                <p>Discover exquisite tribal jewelry pieces from Jharkhand, crafted with traditional techniques.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Tribal Silver Set -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-silver-set" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/9d/e2/34/9de2348d81596a892d126ab7877a96c6.jpg" alt="Tribal Silver Set">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Silver Set</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional tribal silver jewelry set with intricate designs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ram Kumar, Ranchi</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-silver-set')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Dhokra Necklace -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dhokra-necklace" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/48/f5/34/48f5347bf2ebafd80eef7a9e2afdee82.jpg" alt="Dhokra Necklace">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dhokra Necklace</h3>
+                            <div class="product-price">₹3,999</div>
+                            <p class="product-description">Traditional Dhokra metal casting necklace</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Mohan Das, Hazaribagh</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dhokra-necklace')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Earrings -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-earrings" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/a9/e8/9d/a9e89deb10405e2409b1f374f2564e2d.jpg" alt="Tribal Earrings">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Earrings</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Traditional tribal silver earrings with bell design</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sita Devi, Dhanbad</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-earrings')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Anklets -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-anklets" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/88/4c/1e/884c1e886a831826f73b57911228f0a0.jpg" alt="Tribal Anklets">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Anklets</h3>
+                            <div class="product-price">₹2,499</div>
+                            <p class="product-description">Traditional silver anklets with tribal motifs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rekha Devi, Bokaro</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-anklets')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Bangles -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-bangles" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/6c/e5/4b/6ce54b349da7dc8591d51cb31b1edab0.jpg" alt="Tribal Bangles">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Bangles</h3>
+                            <div class="product-price">₹1,799</div>
+                            <p class="product-description">Set of traditional tribal bangles in silver</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Meera Kumari, Jamshedpur</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-bangles')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Explore unique handicrafts from Jharkhand, including Dhokra art and tribal woodcraft.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Dhokra Horse -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dhokra-horse" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/6c/32/72/6c327293f73bf9b430391737c5c612e9.jpg" alt="Dhokra Horse">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dhokra Horse</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Traditional Dhokra metal casting horse figurine</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sunil Kumar, Hazaribagh</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dhokra-horse')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Wooden Box -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-wooden-box" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/8b/2d/eb/8b2debe5e9261987ed54c317847ecb4b.jpg" alt="Tribal Wooden Box">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Wooden Box</h3>
+                            <div class="product-price">₹2,499</div>
+                            <p class="product-description">Hand-carved wooden box with tribal motifs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ravi Kumar, Ranchi</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-wooden-box')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bamboo Craft -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-craft" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/09/c8/49/09c849c77d644c8baf08d930cf45a3cd.jpg" alt="Bamboo Craft">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bamboo Craft</h3>
+                            <div class="product-price">₹1,499</div>
+                            <p class="product-description">Traditional bamboo basket with intricate weaving</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sanjay Das, Dhanbad</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-craft')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Bell -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-bell" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/4d/06/4b/4d064bf20e727242972f113e97c40998.jpg" alt="Tribal Bell">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Bell</h3>
+                            <div class="product-price">₹999</div>
+                            <p class="product-description">Traditional tribal bell with decorative designs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Mohan Singh, Bokaro</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-bell')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Mask -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-mask" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/7e/30/16/7e3016d99ae7a37eec0ef2b9baaf9493.jpg" alt="Tribal Mask">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tribal Mask</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Traditional wooden tribal mask with authentic designs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ram Singh, Jamshedpur</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-mask')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Food</h2>
+                <p>Experience the authentic flavors of Jharkhand, known for its tribal cuisine and traditional recipes.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Dhuska -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dhuska" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/9b/39/6a/9b396a0fa1a4c82cc739d0ffb1fc87b2.jpg" alt="Dhuska">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dhuska</h3>
+                            <div class="product-price">₹199</div>
+                            <p class="product-description">Traditional deep-fried rice bread, a Jharkhand specialty</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Geeta Devi, Ranchi</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dhuska')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Rugra Curry -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=rugra-curry" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/f4/b7/8a/f4b78a28f797ce7211b98c00c06b9f1e.jpg" alt="Rugra Curry">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Rugra Curry</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Traditional mushroom curry with tribal spices</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lakshmi Devi, Hazaribagh</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'rugra-curry')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Pittha -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=pittha" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/38/40/6f/38406f53a22dc7a3f51e596ee8cf9ea4.jpg" alt="Pittha">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Pittha</h3>
+                            <div class="product-price">₹249</div>
+                            <p class="product-description">Traditional rice dumplings with sweet or savory filling</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sunita Devi, Dhanbad</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'pittha')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bamboo Shoot Curry -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-shoot-curry" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/d9/f6/c9/d9f6c96378aa6002dda96ff369b7e00e.jpg" alt="Bamboo Shoot Curry">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bamboo Shoot Curry</h3>
+                            <div class="product-price">₹349</div>
+                            <p class="product-description">Traditional curry made with fresh bamboo shoots</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Maya Devi, Bokaro</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-shoot-curry')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Arsa -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=arsa" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/e1/f9/10/e1f91098b8a084ca2a27eee384a11b3f.jpg" alt="Arsa">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Arsa</h3>
+                            <div class="product-price">₹199</div>
+                            <p class="product-description">Traditional sweet made with rice flour and jaggery</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rekha Devi, Jamshedpur</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'arsa')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/cart.js"></script>
+    <script>
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.category-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Sticky navigation
+        const nav = document.querySelector('.category-nav');
+        const navTop = nav.offsetTop;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= navTop) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                } else {
+                    entry.target.classList.remove('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .cultural-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add to cart functionality
+        function addToCart(event, productId) {
+            event.stopPropagation();
+
+            // Get existing cart from localStorage or initialize
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Find the product card element
+            const card = event.target.closest('.product-card');
+            const title = card.querySelector('.product-title').textContent;
+            const price = card.querySelector('.product-price').textContent;
+            const image = card.querySelector('.product-image img').src;
+
+            // Check if product is already in cart
+            let item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    title: title,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            // Save back to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartCount();
+            alert(`Added ${title} to cart!`);
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            var cartCountElem = document.querySelector('.cart-count');
+            if (cartCountElem) cartCountElem.textContent = count;
+        }
+
+        // Call this on page load to sync count
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html> 

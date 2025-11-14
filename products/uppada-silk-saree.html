@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uppada Silk Saree | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>...</header>
+    <section class="product-detail">
+        <div class="product-container">
+            <div class="product-grid">
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg" alt="Uppada Silk Saree - Front view" class="main-image" id="mainImage">
+                        <div class="image-navigation">
+                            <button class="nav-btn prev-btn" onclick="navigateImage(-1)"><i class="fas fa-chevron-left"></i></button>
+                            <button class="nav-btn next-btn" onclick="navigateImage(1)"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-grid">
+                        <img src="https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg" alt="Front view" class="thumbnail active" onclick="changeImage(0)">
+                        <img src="https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg" alt="Detail view" class="thumbnail" onclick="changeImage(1)">
+                        <img src="https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg" alt="Side view" class="thumbnail" onclick="changeImage(2)">
+                        <img src="https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg" alt="Border view" class="thumbnail" onclick="changeImage(3)">
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h1 class="product-title">Uppada Silk Saree</h1>
+                    <div class="product-price">₹12,000</div>
+                    <p class="product-description">Luxurious silk saree with intricate jamdani work and gold zari borders.</p>
+                    <div class="artisan-info">
+                        <h3>Artisan Information</h3>
+                        <p>Artisan: Rama Devi</p>
+                        <p>Experience: 40 years</p>
+                        <p>Location: Uppada</p>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1" id="quantity">
+                        <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('uppada-silk-saree')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <div class="historical-significance">
+                <h2>Historical Significance</h2>
+                <div class="historical-content">
+                    <div class="historical-text" id="historicalText">
+                        Uppada sarees originated in the coastal village of Uppada in Andhra Pradesh. These sarees are known for their unique jamdani technique, which involves weaving intricate designs directly into the fabric. The art form was patronized by the royal families of the region and was traditionally worn by the nobility. Each saree takes about 45-60 days to complete, with the jamdani work being done entirely by hand. The designs often feature motifs inspired by nature, temple architecture, and royal emblems.
+                    </div>
+                    <img src="https://i.pinimg.com/736x/9b/8c/4d/9b8c4d7e6f5a4b3c2d1e0f9a8b7c6d5e.jpg" alt="Uppada Silk Saree - History" class="historical-image" id="historicalImage">
+                </div>
+            </div>
+            <div class="reviews-section">
+                <div class="reviews-header">
+                    <h2>Customer Reviews</h2>
+                    <div class="rating-summary">
+                        <div class="average-rating" id="averageRating">4.5</div>
+                        <div class="total-reviews" id="totalReviews">(120 reviews)</div>
+                    </div>
+                </div>
+                <div class="review-form">
+                    <h3>Write a Review</h3>
+                    <div class="rating-input" id="ratingInput">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <textarea class="review-textarea" placeholder="Share your experience with this product..."></textarea>
+                    <div class="review-images-section">
+                        <div class="image-upload-container">
+                            <label for="reviewImages" class="image-upload-label">
+                                <i class="fas fa-camera"></i>
+                                <span>Add Photos</span>
+                                <small>Upload up to 4 images</small>
+                            </label>
+                            <input type="file" id="reviewImages" multiple accept="image/*" class="image-upload-input" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="uploaded-images" id="uploadedImages"></div>
+                    </div>
+                    <button class="submit-review" onclick="submitReview()">Submit Review</button>
+                </div>
+                <div class="reviews-list" id="reviewsList"></div>
+            </div>
+        </div>
+    </section>
+    <footer>...</footer>
+    <script src="../js/products.js"></script>
+</body>
+</html> 

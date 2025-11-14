@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisha - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/odisha.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 8rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 2rem auto 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .product-features h4 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-features li {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .product-features li i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .state-header {
+                height: auto;
+                padding: 8rem 0;
+            }
+
+            .state-header h1 {
+                font-size: 3rem;
+            }
+
+            .state-header p {
+                font-size: 1.2rem;
+            }
+
+            .state-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .category-nav ul {
+                gap: 1rem;
+            }
+
+            .category-nav a {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .product-info {
+                padding: 2rem;
+            }
+
+            .product-title {
+                font-size: 1.4rem;
+            }
+
+            .product-price {
+                font-size: 1.6rem;
+            }
+
+            .cultural-card {
+                padding: 2rem;
+            }
+
+            .cultural-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Add these styles to your existing CSS */
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .show-more-container {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 1rem;
+        }
+
+        .show-more-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: var(--accent-color);
+        }
+
+        .show-more-btn .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .show-more-btn .btn-icon {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .show-more-btn .btn-count {
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .show-more-btn.expanded .btn-icon {
+            transform: rotate(180deg);
+        }
+
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .additional-products .product-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .additional-products.visible .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .additional-products.visible .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .additional-products.visible .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .additional-products.visible .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .additional-products.visible .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .additional-products.visible .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .additional-products.visible .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .additional-products.visible .product-card:nth-child(8) { animation-delay: 0.8s; }
+        .additional-products.visible .product-card:nth-child(9) { animation-delay: 0.9s; }
+        .additional-products.visible .product-card:nth-child(10) { animation-delay: 1s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Odisha</h1>
+            <p>Experience the rich heritage of Odisha through its traditional crafts.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Discover the rich artistic heritage of Odisha, from the iconic Pattachitra paintings to the intricate Pipili applique work, showcasing the state's unique cultural expressions.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Experience the vibrant celebrations of Rath Yatra, Raja Parba, and Konark Dance Festival that showcase Odisha's traditions, dance, music, and cultural customs throughout the year.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Learn about Odisha's rich heritage, from the magnificent Sun Temple at Konark to its classical Odissi dance form, preserved through generations of skilled artisans and traditional practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Experience the exquisite handloom traditions of Odisha, from Sambalpuri to Bomkai sarees.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Sambalpuri Saree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=sambalpuri" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/textiles/sambalpuri1.jpg" alt="Sambalpuri Saree">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Sambalpuri Ikat Saree</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional Sambalpuri silk saree</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Padmashree Chaturbhuj Meher, Sambalpur</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'sambalpuri')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bomkai Saree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bomkai" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/textiles/bomkai1.jpg" alt="Bomkai Saree">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bomkai Silk Saree</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional Bomkai handloom saree</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Durga Charan Meher, Sonepur</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bomkai')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kotpad Saree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kotpad" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/textiles/kotpad1.jpg" alt="Kotpad Saree">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kotpad Handloom Saree</h3>
+                            <div class="product-price">₹6,999</div>
+                            <p class="product-description">Natural dyed Kotpad saree</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Padma Shri Gobardhan Panika, Koraput</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kotpad')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Berhampur Silk -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=berhampur" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/textiles/berhampur1.jpg" alt="Berhampur Silk">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Berhampur Silk Saree</h3>
+                            <div class="product-price">₹15,999</div>
+                            <p class="product-description">Fine Berhampur Joda silk</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ramesh Meher, Berhampur</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'berhampur')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Dhalapathar Patta -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dhalapathar" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/textiles/dhalapathar1.jpg" alt="Dhalapathar Patta">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dhalapathar Patta Saree</h3>
+                            <div class="product-price">₹18,999</div>
+                            <p class="product-description">Traditional tussar silk saree</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bhagaban Meher, Bargarh</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dhalapathar')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Explore unique handicrafts from Odisha, including traditional Dhokra and stone crafts.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Dhokra Craft -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dhokra-craft" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/handicrafts/dhokra1.jpg" alt="Dhokra Craft">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dhokra Metal Craft</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Traditional brass metal craft</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rabindra Mohanta, Dhenkanal</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dhokra-craft')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Stone Carving -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=stone-carving" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/handicrafts/stone1.jpg" alt="Stone Carving">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Konark Stone Carving</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional stone sculpture</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sudarshan Sahoo, Puri</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'stone-carving')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Applique Work -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=applique" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/handicrafts/applique1.jpg" alt="Applique Work">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Pipili Applique Work</h3>
+                            <div class="product-price">₹3,499</div>
+                            <p class="product-description">Traditional applique craft</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Dilip Kumar Maharana, Pipili</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'applique')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Palm Leaf -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=palm-leaf" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/handicrafts/palm1.jpg" alt="Palm Leaf">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Palm Leaf Engraving</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Traditional palm leaf art</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Maguni Mahapatra, Raghurajpur</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'palm-leaf')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Terracotta -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=terracotta" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/handicrafts/terracotta1.jpg" alt="Terracotta">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Terracotta Craft</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Traditional clay craft</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bhagaban Patra, Balasore</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'terracotta')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Jewelry</h2>
+                <p>Discover exquisite Odishan jewelry pieces, crafted with traditional techniques.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Silver Filigree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=filigree" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/jewelry/filigree1.jpg" alt="Silver Filigree">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Cuttack Silver Filigree</h3>
+                            <div class="product-price">₹35,999</div>
+                            <p class="product-description">Traditional silver filigree necklace</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sarat Kumar Sahoo, Cuttack</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'filigree')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Temple Jewelry -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=temple-jewelry" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/jewelry/temple1.jpg" alt="Temple Jewelry">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Temple Jewelry Set</h3>
+                            <div class="product-price">₹25,999</div>
+                            <p class="product-description">Traditional temple jewelry</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bijay Kumar Maharana, Puri</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'temple-jewelry')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Jewelry -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-jewelry" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/jewelry/tribal1.jpg" alt="Tribal Jewelry">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dongria Tribal Necklace</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional tribal necklace</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Mukta Kandha, Rayagada</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-jewelry')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Dhokra Jewelry -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dhokra-jewelry" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/jewelry/dhokra1.jpg" alt="Dhokra Jewelry">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dhokra Art Jewelry</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional brass jewelry</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Jitendra Mohanta, Dhenkanal</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dhokra-jewelry')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Pearl Jewelry -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=pearl-jewelry" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/jewelry/pearl1.jpg" alt="Pearl Jewelry">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chilika Pearl Set</h3>
+                            <div class="product-price">₹45,999</div>
+                            <p class="product-description">Natural pearl jewelry set</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Pradeep Kumar Sahoo, Chilika</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'pearl-jewelry')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Odisha through its diverse art forms.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Pattachitra -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=pattachitra" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/art/pattachitra1.jpg" alt="Pattachitra">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Pattachitra Painting</h3>
+                            <div class="product-price">₹15,500</div>
+                            <p class="product-description">Traditional cloth-based scroll painting</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bijay Kumar Parida, Puri</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'pattachitra')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Palm Leaf Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=palm-leaf" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/art/palm1.jpg" alt="Palm Leaf Art">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Palm Leaf Engraving</h3>
+                            <div class="product-price">₹8,500</div>
+                            <p class="product-description">Traditional palm leaf artwork</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Narayan Maharana, Raghurajpur</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'palm-leaf')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Pipili Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=pipili-art" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/art/pipili1.jpg" alt="Pipili Art">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Pipili Applique Work</h3>
+                            <div class="product-price">₹12,500</div>
+                            <p class="product-description">Traditional applique craft</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ramesh Kumar Maharana, Pipili</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'pipili-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tribal Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tribal-art" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/art/tribal1.jpg" alt="Tribal Art">
+                            <div class="product-badge">Cultural</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Saura Tribal Art</h3>
+                            <div class="product-price">₹18,500</div>
+                            <p class="product-description">Traditional tribal wall painting</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Jema Gamango, Rayagada</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tribal-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Stone Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=stone-art" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/art/stone1.jpg" alt="Stone Art">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Stone Carving Art</h3>
+                            <div class="product-price">₹22,500</div>
+                            <p class="product-description">Traditional stone sculpture</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Raghunath Mohapatra, Bhubaneswar</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'stone-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Food</h2>
+                <p>Experience the authentic flavors of Odisha through its traditional preserved foods.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Rasagola -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=rasagola" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/food/rasagola1.jpg" alt="Rasagola">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Odisha Rasagola</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Traditional sweet delicacy</p>
+                            <div class="artisan-info">
+                                <p>Producer: Bijay Kumar Das, Salepur</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'rasagola')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Chhena Poda -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chhena-poda" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/food/chhena1.jpg" alt="Chhena Poda">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chhena Poda</h3>
+                            <div class="product-price">₹399</div>
+                            <p class="product-description">Caramelized cheese dessert</p>
+                            <div class="artisan-info">
+                                <p>Producer: Sudarshan Sahoo, Nayagarh</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chhena-poda')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Arisa Pitha -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=arisa-pitha" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/food/arisa1.jpg" alt="Arisa Pitha">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Arisa Pitha</h3>
+                            <div class="product-price">₹199</div>
+                            <p class="product-description">Traditional rice cake</p>
+                            <div class="artisan-info">
+                                <p>Producer: Sabitri Devi, Puri</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'arisa-pitha')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Chakuli Pitha -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chakuli-pitha" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/food/chakuli1.jpg" alt="Chakuli Pitha">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chakuli Pitha</h3>
+                            <div class="product-price">₹149</div>
+                            <p class="product-description">Traditional rice pancake</p>
+                            <div class="artisan-info">
+                                <p>Producer: Minati Behera, Cuttack</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chakuli-pitha')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Khaja -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=khaja" class="product-link">
+                        <div class="product-image">
+                            <img src="../images/states/odisha/food/khaja1.jpg" alt="Khaja">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Puri Khaja</h3>
+                            <div class="product-price">₹249</div>
+                            <p class="product-description">Traditional layered sweet</p>
+                            <div class="artisan-info">
+                                <p>Producer: Ramesh Sahu, Puri</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'khaja')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/cart.js"></script>
+    <script>
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.category-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Sticky navigation
+        const nav = document.querySelector('.category-nav');
+        const navTop = nav.offsetTop;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= navTop) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                } else {
+                    entry.target.classList.remove('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .cultural-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html> 

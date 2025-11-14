@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himachal Pradesh - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 4rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 1rem;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+            font-weight: 900;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            background: var(--background-light);
+        }
+
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-link {
+            position: relative;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .cart-link:hover {
+            background: var(--background-light);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50%;
+            font-weight: 600;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-login, .btn-signup {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-login {
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-signup {
+            color: white;
+            background: var(--gradient-primary);
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (max-width: 992px) {
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .btn-login, .btn-signup {
+                padding: 0.4rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .auth-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .btn-login, .btn-signup {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/himachal-pradesh.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;  /* Dark Blue */
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+            font-size: 1rem;
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 4rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(230, 126, 34, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(44, 62, 80, 0.1));
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(230, 126, 34, 0.15);
+            border-color: rgba(230, 126, 34, 0.3);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #E67E22;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Add these styles to your existing CSS */
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        .product-card .add-to-cart {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 2;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .artisan-info {
+            margin-bottom: 1.5rem;
+            background: var(--background-light);
+            padding: 1.2rem;
+            border-radius: 15px;
+        }
+
+        .artisan-info p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Himachal Pradesh</h1>
+            <p>Discover the enchanting cultural heritage of Himachal Pradesh, from its intricate traditional art forms to exquisite handicrafts and textiles that reflect the state's rich mountain culture.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Experience the rich artistic heritage of Himachal Pradesh through Kangra miniature paintings, Thangka art, and traditional wood carvings. These ancient art forms showcase the state's cultural depth and artistic excellence, passed down through generations of skilled artisans.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Celebrate the vibrant festivals of Himachal Pradesh, from the grand Kullu Dussehra to the colorful Losar festival. The Mandi Shivratri Fair brings together artists and performers from across the state, while the Minjar Fair showcases the region's agricultural heritage.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Discover Himachal Pradesh's rich historical legacy, from ancient Buddhist monasteries to colonial hill stations. The state's heritage spans millennia, showcasing a unique blend of Buddhist, Hindu, and colonial influences, with UNESCO World Heritage sites like the Great Himalayan National Park.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Himachal Pradesh through its diverse traditional art forms.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kangra-painting" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/0a/ea/31/0aea316e8c3e889bacbfb0dbe4e8bf86.jpg" alt="Kangra Miniature Painting">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kangra Miniature Painting</h3>
+                            <div class="product-price">₹5,999</div>
+                            <p class="product-description">
+                                Exquisite Kangra miniature painting depicting Radha-Krishna, created using natural colors and traditional techniques.
+                            </p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajesh Kumar, Kangra</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kangra-painting')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=thangka-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/da/dc/40/dadc408e2994113f9e0fe5efadbea7cb.jpg" alt="Tibetan Thangka Art">
+                            <div class="product-badge">Premium</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tibetan Thangka Art</h3>
+                            <div class="product-price">₹3,999</div>
+                            <p class="product-description">
+                                Hand-painted Tibetan Thangka featuring Buddhist deities and mandalas, created using traditional mineral pigments.
+                            </p>
+                            <div class="artisan-info">
+                                <p>Artisan: Tenzin Dorje, Dharamshala</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'thangka-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chamba-rumal" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/87/33/e2/8733e2c3610e008875f82d9b423af858.jpg" alt="Chamba Rumal Embroidery">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chamba Rumal Embroidery</h3>
+                            <div class="product-price">₹1,500</div>
+                            <p class="product-description">
+                                Exquisite Chamba Rumal featuring intricate double-sided embroidery with mythological themes.
+                            </p>
+                            <div class="artisan-info">
+                                <p>Artisan: Meena Devi, Chamba</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chamba-rumal')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=wood-carving" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/59/21/3d/59213d0eeada310cd7a3e456d636035c.jpg" alt="Traditional Wood Carving">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Wood Carving</h3>
+                            <div class="product-price">₹1,200</div>
+                            <p class="product-description">
+                                Hand-carved wooden panel featuring traditional Himachali motifs and deities from deodar wood.
+                            </p>
+                            <div class="artisan-info">
+                                <p>Artisan: Prakash Chand, Kullu</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'wood-carving')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=metal-craft" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/ad/73/28/ad7328c62c446dbe480f0a9fdd502f58.jpg" alt="Traditional Metal Craft">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Metal Craft</h3>
+                            <div class="product-price">₹999</div>
+                            <p class="product-description">
+                                Handcrafted metal art piece featuring traditional Himachali designs in brass and copper.
+                            </p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ramesh Kumar, Mandi</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'metal-craft')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Experience the exquisite handloom traditions of Himachal Pradesh, from the famous Kullu shawls to the traditional Kinnauri weaves.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kullu-shawl" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/ec/00/69/ec006910ffdaa0bae205903989570653.jpg" alt="Kullu Shawl">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Kullu Shawl</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Handwoven Kullu shawl made from pure wool, featuring traditional geometric patterns.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sunita Devi, Kullu Valley</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kullu-shawl')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kinnauri-shawl" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/41/66/48/416648d44f788ed2975e6474b43587bf.jpg" alt="Kinnauri Shawl">
+                            <div class="product-badge">Premium</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kinnauri Shawl</h3>
+                            <div class="product-price">₹7,999</div>
+                            <p class="product-description">Exquisite Kinnauri shawl featuring intricate Buddhist motifs and traditional patterns.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Dolma Devi, Kinnaur</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kinnauri-shawl')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chamba-rumal-textile" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/aa/b2/7d/aab27db637fe9b9a9460e9c975f12596.jpg" alt="Chamba Rumal">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chamba Rumal</h3>
+                            <div class="product-price">₹3,999</div>
+                            <p class="product-description">Hand-embroidered Chamba Rumal featuring mythological scenes and floral patterns.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lata Devi, Chamba</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chamba-rumal-textile')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=lahauli-carpet" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/22/54/74/225474544194174d8df7260441b7670a.jpg" alt="Lahauli Carpet">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Lahauli Woolen Carpet</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Hand-knotted woolen carpet from Lahaul Valley, featuring traditional tribal patterns.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Dorje Lama, Lahaul Valley</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'lahauli-carpet')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kangra-scarf" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/55/cf/c2/55cfc2caeda144c7b6e712b1575e9821.jpg" alt="Kangra Scarf">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kangra Handloom Scarf</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Handwoven scarf from Kangra, featuring traditional motifs and natural dyes.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Priya Sharma, Kangra</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kangra-scarf')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Jewelry</h2>
+                <p>Discover exquisite jewelry pieces from Himachal Pradesh, crafted with traditional techniques.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chamba-silver-choker" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/ad/82/67/ad82676e4b069ec9cecfbe03428f8caa.jpg" alt="Chamba Silver Choker">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chamba Silver Choker</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional Chamba silver choker featuring intricate filigree work and traditional motifs.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajesh Kumar, Chamba</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chamba-silver-choker')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kinnauri-necklace" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/9b/c9/f3/9bc9f3c2898532264157e0e5f749b4f0.jpg" alt="Kinnauri Traditional Necklace">
+                            <div class="product-badge">Premium</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kinnauri Traditional Necklace</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Exquisite Kinnauri necklace featuring silver beads, turquoise, and coral stones.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Tenzin Dorje, Kinnaur</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kinnauri-necklace')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kullu-silver-earrings" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/89/b4/0f/89b40f8466fd047cf24d5420adfcdcc9.jpg" alt="Kullu Silver Earrings">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kullu Silver Earrings</h3>
+                            <div class="product-price">₹3,999</div>
+                            <p class="product-description">Handcrafted silver earrings from Kullu, featuring traditional tribal patterns.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Meena Devi, Kullu Valley</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kullu-silver-earrings')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=lahauli-tribal-bracelet" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/55/5a/d3/555ad300d0378346b83c2bd769c3a5ef.jpg" alt="Lahauli Tribal Bracelet">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Lahauli Tribal Bracelet</h3>
+                            <div class="product-price">₹5,999</div>
+                            <p class="product-description">Handcrafted tribal bracelet from Lahaul Valley, featuring silver and brass elements.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Dorje Lama, Lahaul Valley</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'lahauli-tribal-bracelet')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=spiti-headpiece" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/1e/93/a8/1e93a8174180276a88a615c9f7de3c68.jpg" alt="Spiti Traditional Headpiece">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Spiti Traditional Headpiece</h3>
+                            <div class="product-price">₹15,999</div>
+                            <p class="product-description">Exquisite traditional headpiece from Spiti Valley, featuring silver filigree work.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sonam Dorje, Spiti Valley</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'spiti-headpiece')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Explore unique handicrafts from Himachal Pradesh, including traditional wooden crafts and Buddhist artifacts.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kullu-wooden-box" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/cf/b9/24/cfb92407e07977c933ac62b945ae520e.jpg" alt="Kullu Wooden Box">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kullu Wooden Box</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Hand-carved wooden box from Kullu Valley, featuring traditional motifs.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Prakash Chand, Kullu</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kullu-wooden-box')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chamba-metal-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/28/e4/a3/28e4a31c7a478eed20fbfb3f94e9f850.jpg" alt="Chamba Metal Art">
+                            <div class="product-badge">Premium</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chamba Metal Art</h3>
+                            <div class="product-price">₹7,999</div>
+                            <p class="product-description">Exquisite metal art piece from Chamba, featuring traditional motifs and deities.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ramesh Kumar, Chamba</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chamba-metal-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kinnauri-willow-basket" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/ea/51/c6/ea51c649f02a98b0464d53267b1495ee.jpg" alt="Kinnauri Willow Basket">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kinnauri Willow Basket</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Handwoven willow basket from Kinnaur, featuring traditional patterns.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Dolma Devi, Kinnaur</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kinnauri-willow-basket')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=lahauli-thangka" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/70/44/79/704479705a3006de940d26ed73f4bb31.jpg" alt="Lahauli Thangka Painting">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Lahauli Thangka Painting</h3>
+                            <div class="product-price">₹15,999</div>
+                            <p class="product-description">Hand-painted Thangka from Lahaul Valley, featuring Buddhist deities.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Tenzin Wangyal, Lahaul Valley</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'lahauli-thangka')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=spiti-prayer-wheel" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/08/b9/cf/08b9cfe4c459042b8859a92853bc28a0.jpg" alt="Spiti Prayer Wheel">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Spiti Prayer Wheel</h3>
+                            <div class="product-price">₹9,999</div>
+                            <p class="product-description">Handcrafted prayer wheel from Spiti Valley, featuring Buddhist mantras.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sonam Dorje, Spiti Valley</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'spiti-prayer-wheel')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Food</h2>
+                <p>Experience the authentic flavors of Himachal Pradesh, known for its spicy and flavorful cuisine.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=traditional-sidu" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/17/32/1a/17321afa9f8a2a36100d6f8e6ac73a0a.jpg" alt="Traditional Sidu">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Sidu</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Traditional Himachali bread made with wheat flour and stuffed with walnuts.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Meena Devi, Kullu</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'traditional-sidu')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chha-gosht" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/5e/8c/16/5e8c16719901b6855bd8e87a22fd676c.jpg" alt="Chha Gosht">
+                            <div class="product-badge">Premium</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chha Gosht</h3>
+                            <div class="product-price">₹499</div>
+                            <p class="product-description">Traditional Himachali mutton curry cooked with yogurt and spices.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajesh Kumar, Kangra</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chha-gosht')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=traditional-dham" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/ba/63/7c/ba637c18ec61592d945241b4f4f50470.jpg" alt="Traditional Dham">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Traditional Dham</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Complete Himachali thali featuring traditional dishes and sweets.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sunita Devi, Mandi</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'traditional-dham')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=aktori" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/4a/a5/25/4aa525599676c395c85f71938c1f51ed.jpg" alt="Aktori">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Aktori</h3>
+                            <div class="product-price">₹399</div>
+                            <p class="product-description">Traditional buckwheat pancake from Lahaul Valley, served with local honey.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Dorje Lama, Lahaul</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'aktori')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=sepu-vadi" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/ca/29/39/ca293924a52967aedaa8f6427ec60177.jpg" alt="Sepu Vadi">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Sepu Vadi</h3>
+                            <div class="product-price">₹349</div>
+                            <p class="product-description">Traditional Himachali dumplings made with spinach and gram flour.</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Priya Sharma, Shimla</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'sepu-vadi')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/cart.js"></script>
+    <script>
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.category-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Sticky navigation
+        const nav = document.querySelector('.category-nav');
+        const navTop = nav.offsetTop;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= navTop) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                } else {
+                    entry.target.classList.remove('animate'); // Optional: Remove animation if it scrolls out of view
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .cultural-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add this to your existing JavaScript
+        function addToCart(event, productId) {
+            event.stopPropagation();
+
+            // Get existing cart from localStorage or initialize
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Find the product card element
+            const card = event.target.closest('.product-card');
+            const title = card.querySelector('.product-title').textContent;
+            const price = card.querySelector('.product-price').textContent;
+            const image = card.querySelector('.product-image img').src;
+
+            // Check if product is already in cart
+            let item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    title: title,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            // Save back to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartCount();
+            alert(`Added ${title} to cart!`);
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            var cartCountElem = document.querySelector('.cart-count');
+            if (cartCountElem) cartCountElem.textContent = count;
+        }
+
+        // Call this on page load to sync count
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html> 

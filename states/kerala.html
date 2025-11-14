@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/kerala.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 8rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 2rem auto 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .product-features h4 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-features li {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .product-features li i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Cultural Info Section */
+        .cultural-info {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .state-header {
+                height: auto;
+                padding: 6rem 0;
+            }
+            .state-header h1 {
+                font-size: 2.5rem;
+            }
+            .state-header p {
+                font-size: 1.2rem;
+            }
+            .state-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+            .stat-item {
+                padding: 1.5rem;
+            }
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Add these styles to your existing CSS */
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .show-more-container {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 1rem;
+        }
+
+        .show-more-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: var(--accent-color);
+        }
+
+        .show-more-btn .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .show-more-btn .btn-icon {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .show-more-btn .btn-count {
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .show-more-btn.expanded .btn-icon {
+            transform: rotate(180deg);
+        }
+
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .additional-products .product-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .additional-products.visible .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .additional-products.visible .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .additional-products.visible .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .additional-products.visible .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .additional-products.visible .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .additional-products.visible .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .additional-products.visible .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .additional-products.visible .product-card:nth-child(8) { animation-delay: 0.8s; }
+        .additional-products.visible .product-card:nth-child(9) { animation-delay: 0.9s; }
+        .additional-products.visible .product-card:nth-child(10) { animation-delay: 1s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Kerala</h1>
+            <p>Discover the rich cultural heritage of Kerala, from its famous handloom textiles to unique handicrafts.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Experience the rich artistic heritage of Kerala through Kathakali, Theyyam, and Mural paintings. These ancient art forms showcase the state's cultural depth and artistic excellence.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Celebrate the vibrant festivals of Kerala, from the grand celebrations of Onam and Vishu to the colorful Thrissur Pooram. These festivals reflect the state's rich cultural traditions.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Discover Kerala's rich historical legacy, from ancient spice trade ports to magnificent temples. The state's heritage spans over 3000 years, showcasing a unique blend of maritime and cultural influences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Kerala through its diverse traditional art forms.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Kerala Mural Painting -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-mural" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/e5/ef/c5/e5efc58d4f032661ac0d62d414662dfd.jpg" alt="Kerala Mural Painting">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Mural Painting</h3>
+                            <div class="product-price">₹15,500</div>
+                            <p class="product-description">Traditional Kerala mural painting depicting mythological scenes</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Krishnan Nair, Thrissur</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-mural')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tholpavakoothu Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tholpavakoothu-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/e3/45/1b/e3451b9b4b2c54707bad483b6d91d53f.jpg" alt="Tholpavakoothu Art">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tholpavakoothu Art</h3>
+                            <div class="product-price">₹8,800</div>
+                            <p class="product-description">Traditional leather shadow puppet art from Kerala</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ramakrishnan, Palakkad</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tholpavakoothu-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kathakali Face Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kathakali-face-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/1f/9c/1f/1f9c1f7bde06080070d2d6be54313dfd.jpg" alt="Kathakali Face Art">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kathakali Face Art</h3>
+                            <div class="product-price">₹12,500</div>
+                            <p class="product-description">Vibrant painting depicting traditional Kathakali face design</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lakshmi Menon, Kochi</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kathakali-face-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kalamezhuthu Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kalamezhuthu-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/f4/67/71/f46771a8feab92b2ea29cf9f4ba20b32.jpg" alt="Kalamezhuthu Art">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kalamezhuthu Art</h3>
+                            <div class="product-price">₹9,800</div>
+                            <p class="product-description">Traditional floor art using natural powders</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Suresh Kumar, Kannur</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kalamezhuthu-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Theyyam Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=theyyam-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/a4/35/e3/a435e3f7f95a19acf364c8f8d0132f76.jpg" alt="Theyyam Art">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Theyyam Art</h3>
+                            <div class="product-price">₹14,500</div>
+                            <p class="product-description">Vibrant painting depicting traditional Theyyam performer</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ravi Varma, Kasaragod</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'theyyam-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Experience the exquisite handloom traditions of Kerala, from the famous Kasavu sarees to traditional Mundu.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Kerala Kasavu Saree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-kasavu-saree" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/a1/e7/6c/a1e76c49cce13505aae39af7b08d68cb.jpg" alt="Kerala Kasavu Saree">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Kasavu Saree</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional Kerala cotton saree with golden border</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lakshmi, Balaramapuram</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-kasavu-saree')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kerala Mundu Set -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-mundu-set" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/4a/0b/45/4a0b4524bd19c727436a2e087ca32859.jpg" alt="Kerala Mundu Set">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Mundu Set</h3>
+                            <div class="product-price">₹1,499</div>
+                            <p class="product-description">Traditional Kerala dhoti with golden border</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajan, Kannur</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-mundu-set')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Balaramapuram Handloom -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=balaramapuram-handloom" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/4c/52/76/4c5276638c07d6762184f97418dbe015.jpg" alt="Balaramapuram Handloom">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Balaramapuram Handloom</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Traditional handwoven cotton fabric with golden zari</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Gopalan, Balaramapuram</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'balaramapuram-handloom')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kerala Set Mundu -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-set-mundu" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/aa/00/00/aa0000179adbd4bf989fa388f8415c35.jpg" alt="Kerala Set Mundu">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Set Mundu</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Traditional two-piece Kerala dress with kasavu border</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Maya, Kozhikode</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-set-mundu')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kuthampully Saree -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kuthampully-saree" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/dc/b7/63/dcb763cb257757bb697eac2ae4fc67a1.jpg" alt="Kuthampully Saree">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kuthampully Saree</h3>
+                            <div class="product-price">₹7,499</div>
+                            <p class="product-description">Traditional Kerala saree with temple border design</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sumathi, Kuthampully</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kuthampully-saree')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Jewelry</h2>
+                <p>Discover exquisite jewelry pieces from Kerala, crafted with traditional temple designs and techniques.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Temple Jewelry Set -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=temple-jewelry-set" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/36/a3/ce/36a3ced9d579d0589822850bd40173c3.jpg" alt="Temple Jewelry Set">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Temple Jewelry Set</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional Kerala temple jewelry set with antique finish</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Krishnan, Thrissur</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'temple-jewelry-set')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Palakka Mala -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=palakka-mala" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/5b/f6/46/5bf64613f4602633fcd399be42edd7f7.jpg" alt="Palakka Mala">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Palakka Mala</h3>
+                            <div class="product-price">₹25,999</div>
+                            <p class="product-description">Traditional Kerala necklace with green palakka pendant</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Gopalan, Kozhikode</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'palakka-mala')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kasu Mala -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kasu-mala" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/c3/bb/bf/c3bbbf0b797ddc4e0dfa14f81c3b10c5.jpg" alt="Kasu Mala">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kasu Mala</h3>
+                            <div class="product-price">₹35,999</div>
+                            <p class="product-description">Traditional coin necklace with antique gold finish</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Raman, Palakkad</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kasu-mala')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Chilanka -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=chilanka" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/ef/ad/c7/efadc72357fd38aab44c168bc2bac57d.jpg" alt="Chilanka">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chilanka</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional Kerala anklet with intricate design</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lakshmi, Kannur</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'chilanka')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Jhimki -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=jhimki" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/cb/8b/d2/cb8bd2324fb0db9f7db787b8e3bd0344.jpg" alt="Jhimki">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Jhimki</h3>
+                            <div class="product-price">₹15,999</div>
+                            <p class="product-description">Traditional Kerala earrings with pearl drops</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Meera, Thrissur</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'jhimki')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Explore unique handicrafts from Kerala, including traditional bell metal crafts and coconut shell art.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Bell Metal Lamp -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bell-metal-lamp" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/71/db/1d/71db1dad484a1652b34947c436351adb.jpg" alt="Bell Metal Lamp">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bell Metal Lamp</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Traditional Kerala bell metal Nilavilakku (lamp)</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Gopalakrishnan, Thiruvananthapuram</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bell-metal-lamp')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Coconut Shell Craft -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=coconut-shell-craft" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/15/f8/8b/15f88b460fb0b3c8c5e911790a590399.jpg" alt="Coconut Shell Craft">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Coconut Shell Craft</h3>
+                            <div class="product-price">₹1,499</div>
+                            <p class="product-description">Decorative items made from coconut shells</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ravi Kumar, Alappuzha</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'coconut-shell-craft')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Nettur Petti -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=nettur-petti" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/3a/f0/06/3af0062062ff4337fbdc3a5e6c5c1178.jpg" alt="Nettur Petti">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Nettur Petti</h3>
+                            <div class="product-price">₹3,499</div>
+                            <p class="product-description">Traditional Kerala jewelry box with intricate work</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sanjay Das, Thrissur</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'nettur-petti')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Screw Pine Craft -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=screw-pine-craft" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/474x/25/b7/16/25b7162ca20e9c54792fc586dd1b99d2.jpg" alt="Screw Pine Craft">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Screw Pine Craft</h3>
+                            <div class="product-price">₹999</div>
+                            <p class="product-description">Traditional mat made from screw pine leaves</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Mohan Singh, Kollam</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'screw-pine-craft')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Aranmula Kannadi -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=aranmula-kannadi" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/55/f6/4d/55f64db15059f046c3ce776faaa7bc4a.jpg" alt="Aranmula Kannadi">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Aranmula Kannadi</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional metal mirror with unique craftsmanship</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Ram Singh, Aranmula</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'aranmula-kannadi')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Food</h2>
+                <p>Experience the authentic flavors of Kerala, known for its spices and traditional snacks.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Kerala Banana Chips -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-banana-chips" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/a7/81/f5/a781f5aff97c56519ad4f58fb894a746.jpg" alt="Kerala Banana Chips">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Banana Chips</h3>
+                            <div class="product-price">₹199</div>
+                            <p class="product-description">Traditional Kerala-style banana chips in coconut oil</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Lakshmi, Kozhikode</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-banana-chips')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kerala Mixture -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-mixture" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/f2/ff/95/f2ff95e30cca51e2617539960b911c4e.jpg" alt="Kerala Mixture">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Mixture</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Spicy and crunchy traditional Kerala snack mix</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Rajan, Thrissur</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-mixture')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kerala Halwa -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-halwa" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/bb/82/40/bb824047ebe186cbf10bf7f34577a1bb.jpg" alt="Kerala Halwa">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Halwa</h3>
+                            <div class="product-price">₹249</div>
+                            <p class="product-description">Traditional Kerala-style halwa in various flavors</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Mohammed, Kozhikode</p>
+                                <p>Experience: 18 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-halwa')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Kerala Pickle -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kerala-pickle" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/8e/fa/ed/8efaede3bae942528e57336e37fd1656.jpg" alt="Kerala Pickle">
+                            <div class="product-badge">New Arrival</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kerala Pickle</h3>
+                            <div class="product-price">₹349</div>
+                            <p class="product-description">Traditional Kerala mango and lime pickles</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Saraswathy, Palakkad</p>
+                                <p>Experience: 15 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kerala-pickle')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Achappam -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=achappam" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/4e/84/16/4e841651a220455f7c899bcd3a3945bd.jpg" alt="Achappam">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Achappam</h3>
+                            <div class="product-price">₹199</div>
+                            <p class="product-description">Traditional Kerala rose cookie snack</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Mary, Kottayam</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'achappam')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/cart.js"></script>
+    <script>
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.category-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Sticky navigation
+        const nav = document.querySelector('.category-nav');
+        const navTop = nav.offsetTop;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= navTop) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                } else {
+                    entry.target.classList.remove('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .cultural-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add to cart functionality
+        function addToCart(event, productId) {
+            event.stopPropagation();
+
+            // Get existing cart from localStorage or initialize
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Find the product card element
+            const card = event.target.closest('.product-card');
+            const title = card.querySelector('.product-title').textContent;
+            const price = card.querySelector('.product-price').textContent;
+            const image = card.querySelector('.product-image img').src;
+
+            // Check if product is already in cart
+            let item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    title: title,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            // Save back to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartCount();
+            alert(`Added ${title} to cart!`);
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            var cartCountElem = document.querySelector('.cart-count');
+            if (cartCountElem) cartCountElem.textContent = count;
+        }
+
+        // Call this on page load to sync count
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html> 

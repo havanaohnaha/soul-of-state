@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meghalaya - Traditional Products | Soul of State</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-color: #E67E22;      /* Deep Orange */
+            --secondary-color: #2C3E50;    /* Dark Blue */
+            --accent-color: #D35400;       /* Burnt Orange */
+            --text-color: #2C3E50;         /* Dark Blue */
+            --text-light: #7F8C8D;         /* Gray */
+            --background-light: #FDF6E3;   /* Warm Ivory */
+            --background-dark: #F5E6D3;    /* Soft Sand */
+            --gradient-primary: linear-gradient(135deg, #E67E22, #D35400);
+            --gradient-secondary: linear-gradient(135deg, #2C3E50, #34495E);
+            --shadow-sm: 0 2px 8px rgba(230, 126, 34, 0.1);
+            --shadow-md: 0 5px 15px rgba(230, 126, 34, 0.15);
+            --shadow-lg: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+
+        /* Enhanced State Header */
+        .state-header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(44, 62, 80, 0.9)), url('../images/states/wallpapers/meghalaya.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .state-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .state-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .state-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            color: #2C3E50;
+            background: none;
+            -webkit-text-fill-color: #2C3E50;
+        }
+
+        .state-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .state-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #E67E22;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Enhanced Category Navigation */
+        .category-nav {
+            background: rgba(255,255,255,0.95);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .category-nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--background-light);
+        }
+
+        .category-nav a i {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a:hover i,
+        .category-nav a.active i {
+            color: white;
+        }
+
+        /* Enhanced Category Section */
+        .category-section {
+            padding: 8rem 0;
+            background: var(--background-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-section:nth-child(even) {
+            background: white;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.05;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .category-header h2 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .category-header p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 2rem auto 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .product-features h4 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .product-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-features li {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .product-features li i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .add-to-cart i {
+            font-size: 1.4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes patternFloat {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .state-header {
+                height: auto;
+                padding: 8rem 0;
+            }
+
+            .state-header h1 {
+                font-size: 3rem;
+            }
+
+            .state-header p {
+                font-size: 1.2rem;
+            }
+
+            .state-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .category-nav ul {
+                gap: 1rem;
+            }
+
+            .category-nav a {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .product-info {
+                padding: 2rem;
+            }
+
+            .product-title {
+                font-size: 1.4rem;
+            }
+
+            .product-price {
+                font-size: 1.6rem;
+            }
+
+            .cultural-card {
+                padding: 2rem;
+            }
+
+            .cultural-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Add these styles to your existing CSS */
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .show-more-container {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 1rem;
+        }
+
+        .show-more-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: var(--accent-color);
+        }
+
+        .show-more-btn .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .show-more-btn .btn-icon {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .show-more-btn .btn-count {
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .show-more-btn.expanded .btn-icon {
+            transform: rotate(180deg);
+        }
+
+        .additional-products {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .additional-products.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .additional-products .product-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .additional-products.visible .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .additional-products.visible .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .additional-products.visible .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .additional-products.visible .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .additional-products.visible .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .additional-products.visible .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .additional-products.visible .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .additional-products.visible .product-card:nth-child(8) { animation-delay: 0.8s; }
+        .additional-products.visible .product-card:nth-child(9) { animation-delay: 0.9s; }
+        .additional-products.visible .product-card:nth-child(10) { animation-delay: 1s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cultural Info Section Styling */
+        .cultural-info {
+            padding: 6rem 0;
+            background: var(--gradient-secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cultural-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../images/pattern.png');
+            opacity: 0.1;
+            animation: patternFloat 20s linear infinite;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+        }
+
+        .cultural-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cultural-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cultural-card p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="../index.html" class="logo">
+                    <img src="../images/logo_sos.jpg.jpg" alt="Soul of State Logo">
+                    <div class="logo-text">Soul of <span>State</span></div>
+                </a>
+                <nav>
+                    <a href="../index.html#states">All States</a>
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../index.html#stories">Cultural Stories</a>
+                    <a href="../index.html#heritage">Heritage Sites</a>
+                    <div class="auth-links">
+                        <a href="../cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="../login.html" class="btn-login">Login</a>
+                        <a href="../signup.html" class="btn-signup">Sign Up</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- State Header -->
+    <section class="state-header">
+        <div class="state-header-content">
+            <h1>Meghalaya</h1>
+            <p>Discover the unique crafts and products of Meghalaya.</p>
+            <div class="state-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Artisans</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Info Section -->
+    <section class="cultural-info">
+        <div class="container">
+            <div class="cultural-grid">
+                <div class="cultural-card">
+                    <h3>Traditional Art Forms</h3>
+                    <p>Discover the rich artistic heritage of Meghalaya, from intricate bamboo and cane crafts to traditional Khasi and Garo paintings, showcasing the state's diverse cultural expressions.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Local Festivals</h3>
+                    <p>Experience the vibrant celebrations of Nongkrem Dance Festival, Wangala, and Shad Suk Mynsiem that showcase Meghalaya's traditions, dance, music, and cultural customs throughout the year.</p>
+                </div>
+                <div class="cultural-card">
+                    <h3>Historical Significance</h3>
+                    <p>Learn about Meghalaya's rich history, from its matrilineal society to its unique living root bridges, preserved through generations of indigenous knowledge and traditional practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#traditional-art" class="active"><i class="fas fa-paint-brush"></i> Traditional Art</a></li>
+                <li><a href="#textiles"><i class="fas fa-tshirt"></i> Textiles</a></li>
+                <li><a href="#jewelry"><i class="fas fa-gem"></i> Jewelry</a></li>
+                <li><a href="#handicrafts"><i class="fas fa-hands"></i> Handicrafts</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Traditional Art Section -->
+    <section id="traditional-art" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Art</h2>
+                <p>Explore the rich artistic heritage of Meghalaya through its diverse art forms.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Khasi Painting -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=khasi-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/db/75/89/db75893b901186e596565276abf1815c.jpg" alt="Khasi Art">
+                            <div class="product-badge">Featured</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Khasi Traditional Painting</h3>
+                            <div class="product-price">₹12,500</div>
+                            <p class="product-description">Traditional Khasi art depicting folklore</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bah Hector Marwein, Shillong</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'khasi-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Garo Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=garo-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/2a/e8/81/2ae88182d4a6adc141e45bcffcafae39.jpg" alt="Garo Art">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Garo Traditional Art</h3>
+                            <div class="product-price">₹15,500</div>
+                            <p class="product-description">Traditional Garo ceremonial art</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Balsrang Marak, Tura</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'garo-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Jaintia Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=jaintia-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/f9/fd/9c/f9fd9ca62ced3f8c3b165ed03b020c00.jpg" alt="Jaintia Art">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Jaintia Wall Art</h3>
+                            <div class="product-price">₹18,500</div>
+                            <p class="product-description">Traditional Jaintia wall painting</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Philda Suting, Jowai</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'jaintia-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bamboo Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/c4/19/28/c41928257c8db707616806950b91f4c5.jpg" alt="Bamboo Art">
+                            <div class="product-badge">Cultural</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bamboo Wall Art</h3>
+                            <div class="product-price">₹9,500</div>
+                            <p class="product-description">Decorative bamboo wall art</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Mary Pariat, Nongpoh</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Living Root Art -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=root-art" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/b0/9c/46/b09c468026037967b7d03d31163a0923.jpg" alt="Living Root Art">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Living Root Art</h3>
+                            <div class="product-price">₹22,500</div>
+                            <p class="product-description">Miniature living root bridge art</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bah Kyrmen Syiem, Cherrapunji</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'root-art')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Textiles Section -->
+    <section id="textiles" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Textiles</h2>
+                <p>Experience the exquisite handloom traditions of Meghalaya, from Ryndia to Eri silk.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Ryndia Shawl -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=ryndia-shawl" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/89/74/c6/8974c6820cffd95fd17e1eab7e6a10db.jpg" alt="Ryndia Shawl">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Ryndia Shawl</h3>
+                            <div class="product-price">₹8,999</div>
+                            <p class="product-description">Traditional Khasi handwoven shawl</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Ribha Khongwir, Shillong</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'ryndia-shawl')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Eri Silk Stole -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=eri-stole" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/b5/93/24/b59324c2883e4e0b6a7695d62e2b58b1.jpg" alt="Eri Silk Stole">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Eri Silk Stole</h3>
+                            <div class="product-price">₹5,999</div>
+                            <p class="product-description">Pure Eri silk stole with traditional motifs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Daphisha Nongrum, Ri-Bhoi</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'eri-stole')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Garo Dakmanda -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=dakmanda" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/6a/21/de/6a21def80e65d963d3a478ff4a28f86d.jpg" alt="Dakmanda">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Garo Dakmanda</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Traditional Garo women's dress</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Silme Marak, Tura</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'dakmanda')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Jainsen -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=jainsen" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/e0/0d/b1/e00db157e4e8325af2f35993373c1a78.jpg" alt="Jainsen">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Jaintia Jainsen</h3>
+                            <div class="product-price">₹6,999</div>
+                            <p class="product-description">Traditional Jaintia wraparound</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Lakyntiew Suting, Jowai</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'jainsen')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Muga Silk -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=muga-silk" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/07/3e/87/073e871cac5163ba58f89a9beec0f6ed.jpg" alt="Muga Silk">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Muga Silk Fabric</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Pure Muga silk with traditional weave</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Aritha Dkhar, Nongpoh</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'muga-silk')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Handicrafts Section -->
+    <section id="handicrafts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Handicrafts</h2>
+                <p>Explore unique handicrafts from Meghalaya, including traditional bamboo and cane crafts.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Bamboo Basket -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-basket" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/7c/36/89/7c3689838fed291190a567838f4a176d.jpg" alt="Bamboo Basket">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Khasi Bamboo Basket</h3>
+                            <div class="product-price">₹1,999</div>
+                            <p class="product-description">Traditional bamboo storage basket</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bah Wanbok Syiem, Mawsynram</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-basket')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Cane Furniture -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=cane-furniture" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/2a/c3/ea/2ac3ea443b5fb1343536c2d650e65a73.jpg" alt="Cane Furniture">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Garo Cane Chair</h3>
+                            <div class="product-price">₹4,999</div>
+                            <p class="product-description">Traditional cane chair with designs</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Sengrak Sangma, Tura</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'cane-furniture')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Knup -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=knup" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/07/ef/f2/07eff21dc8b9519052c69056c83ba007.jpg" alt="Knup">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Khasi Knup</h3>
+                            <div class="product-price">₹899</div>
+                            <p class="product-description">Traditional bamboo rain shield</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Ribha Khonglam, Sohra</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'knup')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bamboo Musical Instruments -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-music" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/7d/32/57/7d3257c60e4292572ebf1e9bc83ade2d.jpg" alt="Bamboo Musical Instruments">
+                            <div class="product-badge">Cultural</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bamboo Flute Set</h3>
+                            <div class="product-price">₹1,499</div>
+                            <p class="product-description">Traditional bamboo musical instruments</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bah Phrangsngi Wahlang, Jowai</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-music')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bamboo Decor -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-decor" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/8a/03/37/8a0337c972a7f66631b72e67ec1b5938.jpg" alt="Bamboo Decor">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bamboo Wall Decor</h3>
+                            <div class="product-price">₹2,999</div>
+                            <p class="product-description">Decorative bamboo wall hanging</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Merika Syiem, Nongpoh</p>
+                                <p>Experience: 20 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-decor')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Jewelry</h2>
+                <p>Discover exquisite Meghalayan jewelry pieces, crafted with traditional techniques.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Kynjri Ksiar -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=kynjri-ksiar" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/99/94/4b/99944be120a323ac0d583dfb7a66fd11.jpg" alt="Kynjri Ksiar">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Kynjri Ksiar Necklace</h3>
+                            <div class="product-price">₹35,999</div>
+                            <p class="product-description">Traditional Khasi gold necklace</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bah Donbok Dkhar, Shillong</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'kynjri-ksiar')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Rigitok -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=rigitok" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/c1/c6/43/c1c643bbc734ae80b2e4e5ffc9323068.jpg" alt="Rigitok">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Rigitok Earrings</h3>
+                            <div class="product-price">₹12,999</div>
+                            <p class="product-description">Traditional Garo silver earrings</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Silchi Sangma, Tura</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'rigitok')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Paila -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=paila" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/c1/37/87/c13787c9b511c73f8ad7886766a1bc53.jpg" alt="Paila">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Paila Bracelet</h3>
+                            <div class="product-price">₹18,999</div>
+                            <p class="product-description">Traditional Jaintia silver bracelet</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Merika Suting, Jowai</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'paila')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Sohshkor -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=sohshkor" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/54/67/ff/5467ff896dfeea07307d1426500d8ff4.jpg" alt="Sohshkor">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Sohshkor Ring Set</h3>
+                            <div class="product-price">₹15,999</div>
+                            <p class="product-description">Traditional Khasi silver ring set</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Bah Kyrmen Lyngdoh, Sohra</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'sohshkor')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Khyrwang -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=khyrwang" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/51/ee/4b/51ee4b3cace3f1d34a36e8a4aa78fe6d.jpg" alt="Khyrwang">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Khyrwang Pendant</h3>
+                            <div class="product-price">₹22,999</div>
+                            <p class="product-description">Traditional Jaintia gold pendant</p>
+                            <div class="artisan-info">
+                                <p>Artisan: Kong Philda Pale, Jowai</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'khyrwang')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2>Traditional Food</h2>
+                <p>Experience the authentic flavors of Meghalaya through its traditional preserved foods.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Wild Honey -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=wild-honey" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/f6/5e/1d/f65e1d44448e98ca1507e5b2b63af896.jpg" alt="Wild Honey">
+                            <div class="product-badge">Best Seller</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Mawsynram Wild Honey</h3>
+                            <div class="product-price">₹599</div>
+                            <p class="product-description">Pure wild honey from Meghalaya forests</p>
+                            <div class="artisan-info">
+                                <p>Producer: Kong Ribha Khonglah, Mawsynram</p>
+                                <p>Experience: 25 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'wild-honey')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Bamboo Shoot -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=bamboo-shoot" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/10/83/7e/10837e964d28ed64f32d25a10b82f4b9.jpg" alt="Bamboo Shoot">
+                            <div class="product-badge">Traditional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Fermented Bamboo Shoot</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Traditional fermented bamboo shoot</p>
+                            <div class="artisan-info">
+                                <p>Producer: Kong Merika Syiem, Ri-Bhoi</p>
+                                <p>Experience: 30 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'bamboo-shoot')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Tungtap -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=tungtap" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/49/f6/bb/49f6bb82cb333d6c9a50b1afdf799b96.jpg" alt="Tungtap">
+                            <div class="product-badge">Heritage</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tungtap</h3>
+                            <div class="product-price">₹399</div>
+                            <p class="product-description">Traditional dried fish chutney</p>
+                            <div class="artisan-info">
+                                <p>Producer: Kong Philda Suting, Jowai</p>
+                                <p>Experience: 28 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'tungtap')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Black Pepper -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=black-pepper" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/736x/58/09/77/58097776c0a0b24be28ee2a5492017d4.jpg" alt="Black Pepper">
+                            <div class="product-badge">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Lakadong Black Pepper</h3>
+                            <div class="product-price">₹299</div>
+                            <p class="product-description">Premium black pepper from Lakadong</p>
+                            <div class="artisan-info">
+                                <p>Producer: Bah Kyrmen Shadap, Jaintia Hills</p>
+                                <p>Experience: 22 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'black-pepper')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Turmeric -->
+                <div class="product-card">
+                    <a href="../product-detail.html?id=turmeric" class="product-link">
+                        <div class="product-image">
+                            <img src="https://i.pinimg.com/1200x/3d/87/67/3d8767fd77923e6c82b511fbc3967d13.jpg" alt="Turmeric">
+                            <div class="product-badge">Exclusive</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Lakadong Turmeric</h3>
+                            <div class="product-price">₹499</div>
+                            <p class="product-description">High-curcumin Lakadong turmeric powder</p>
+                            <div class="artisan-info">
+                                <p>Producer: Kong Daphisha Lyngdoh, Lakadong</p>
+                                <p>Experience: 35 years</p>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart" onclick="addToCart(event, 'turmeric')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#states">States</a></li>
+                        <li><a href="../index.html#stories">Stories</a></li>
+                        <li><a href="../index.html#heritage">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Subscribe</h3>
+                    <p>Stay updated with our latest products and cultural stories.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Soul of State. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/cart.js"></script>
+    <script>
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.category-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Sticky navigation
+        const nav = document.querySelector('.category-nav');
+        const navTop = nav.offsetTop;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= navTop) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                } else {
+                    entry.target.classList.remove('animate'); // Optional: Remove animation if it scrolls out of view
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .cultural-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Enhanced Show More functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.show-more-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    const additionalProducts = document.getElementById(`${category}-additional`);
+                    const isExpanded = additionalProducts.classList.contains('visible');
+                    
+                    // Toggle visibility with animation
+                    additionalProducts.classList.toggle('visible');
+                    
+                    // Update button text and icon
+                    this.classList.toggle('expanded');
+                    const btnText = this.querySelector('.btn-text');
+                    btnText.textContent = isExpanded ? 
+                        `Show More ${category.charAt(0).toUpperCase() + category.slice(1)}` : 
+                        'Show Less';
+                    
+                    // Smooth scroll
+                    if (!isExpanded) {
+                        setTimeout(() => {
+                            this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // Function to add product to cart (placeholder)
+        function addToCart(event, productId) {
+            event.preventDefault();
+            alert(`Added product with ID: ${productId} to cart!`);
+            // In a real application, you would update the cart count and display it.
+            // For now, we'll just show an alert.
+        }
+    </script>
+</body>
+</html> 
